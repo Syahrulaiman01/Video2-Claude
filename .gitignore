@@ -1,0 +1,3 @@
+work/**/*.wav
+work/**/node_modules/
+work/**/stems/
