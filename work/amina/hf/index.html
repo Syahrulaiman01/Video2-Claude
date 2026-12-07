@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Fredoka"; font-weight: 500; src: url("assets/fonts/fredoka-500.woff2") format("woff2"); }
+      @font-face { font-family: "Fredoka"; font-weight: 600; src: url("assets/fonts/fredoka-600.woff2") format("woff2"); }
+      @font-face { font-family: "Fredoka"; font-weight: 700; src: url("assets/fonts/fredoka-700.woff2") format("woff2"); }
+      @font-face { font-family: "Jakarta"; font-weight: 500; src: url("assets/fonts/jakarta-500.woff2") format("woff2"); }
+      @font-face { font-family: "Jakarta"; font-weight: 700; src: url("assets/fonts/jakarta-700.woff2") format("woff2"); }
+      @font-face { font-family: "Jakarta"; font-weight: 800; src: url("assets/fonts/jakarta-800.woff2") format("woff2"); }
+      :root { --night: #120d27; --plum: #4e1747; --purple: #7c5cd6; --lav: #b9a4f0; --lilac: #e9e1ff; --gold: #f4c24d; --pink: #e05fb4; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Jakarta", sans-serif; color: #fff;
+        background: radial-gradient(120% 70% at 50% 38%, #2c2163 0%, #1a1340 45%, #110c25 100%); }
+      .abs { position: absolute; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #stars i { position: absolute; border-radius: 50%; background: #fff; }
+      #light { background: radial-gradient(90% 60% at 50% 40%, #ffffff 0%, #f6f1ff 50%, #e4d9ff 100%); clip-path: circle(0% at 50% 50%); }
+      .scene { visibility: hidden; opacity: 0; }
+      .stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 45%; }
+      .fx { font-family: "Fredoka", sans-serif; font-weight: 700; letter-spacing: -0.01em; line-height: 1.02; text-align: center; }
+      .ctr { left: 0; width: 1080px; text-align: center; }
+      .gold { color: var(--gold); }
+      .lav { color: var(--lav); }
+      .plum { color: var(--plum); }
+      .chip { position: absolute; left: 50%; transform: translateX(-50%); padding: 14px 34px; border-radius: 999px; font-family: "Fredoka"; font-weight: 600; font-size: 40px;
+        letter-spacing: 0.06em; white-space: nowrap; }
+      .chip.dark { background: rgba(124, 92, 214, 0.22); border: 2px solid rgba(185, 164, 240, 0.55); color: var(--lilac); }
+      .chip.solid { background: var(--plum); color: #fff; box-shadow: 0 12px 30px rgba(78, 23, 71, 0.3); }
+      .phone { position: absolute; padding: 14px; border-radius: 64px; background: #0b0818; border: 3px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), 0 0 90px rgba(124, 92, 214, 0.45); }
+      .phone .scr { position: relative; overflow: hidden; border-radius: 50px; background: #13102a; }
+      .phone .scr img { display: block; width: 100%; }
+      .phone .notch { position: absolute; left: 50%; top: 26px; width: 120px; height: 30px; margin-left: -60px; border-radius: 20px; background: #000; z-index: 3; }
+      .shot { position: absolute; border-radius: 34px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(185, 164, 240, 0.28); overflow: hidden; }
+      .shot img { display: block; width: 100%; }
+      .glowring { position: absolute; border-radius: 50%; box-shadow: 0 0 0 8px rgba(185, 164, 240, 0.55), 0 0 70px rgba(185, 164, 240, 0.6); }
+      .card { position: absolute; left: 90px; width: 900px; height: 230px; border-radius: 44px; display: flex; align-items: center; gap: 36px; padding: 0 44px;
+        background: linear-gradient(120deg, #8a67e3 0%, #6b4cc9 55%, #5a3cb0 100%); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.25); }
+      .card .ic { flex: 0 0 140px; height: 140px; border-radius: 36px; background: rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center; }
+      .card .t1 { font-family: "Fredoka"; font-weight: 700; font-size: 64px; line-height: 1.02; }
+      .card .t2 { font-family: "Jakarta"; font-weight: 700; font-size: 32px; color: #e9e1ff; margin-top: 8px; }
+      .step { position: absolute; left: 90px; width: 900px; height: 160px; border-radius: 40px; display: flex; align-items: center; gap: 34px; padding: 0 36px;
+        background: rgba(124, 92, 214, 0.18); border: 3px solid rgba(185, 164, 240, 0.35); }
+      .step .n { flex: 0 0 100px; height: 100px; border-radius: 50%; background: var(--gold); color: #2a1a52; font-family: "Fredoka"; font-weight: 700; font-size: 58px;
+        display: flex; align-items: center; justify-content: center; }
+      .step .lb { font-family: "Fredoka"; font-weight: 700; font-size: 70px; letter-spacing: 0.01em; }
+      #caps { z-index: 50; }
+      .cap { position: absolute; left: 0; top: 1418px; width: 1080px; text-align: center; visibility: hidden; opacity: 0; }
+      .cap span.p { display: inline-block; padding: 14px 34px 18px; border-radius: 30px; background: rgba(18, 11, 40, 0.82); font-family: "Jakarta"; font-weight: 800;
+        font-size: 58px; line-height: 1.1; color: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+      .cap b { color: var(--gold); font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="70.53" data-width="1080" data-height="1920">
+      <div id="stars" class="full"></div>
+      <div id="light" class="full"></div>
+
+      <!-- S1 hook: game phone -> learning -->
+      <div id="s1" class="full scene"><div class="stage" id="s1st">
+        <div id="s1icons" class="full"></div>
+        <div id="s1learn" class="full"></div>
+        <div id="s1slam" class="abs fx ctr" style="top: 150px; z-index: 5">
+          <div style="display: inline-flex; align-items: center; gap: 26px">
+            <svg id="clock" width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="56" fill="#fff" stroke="#f4c24d" stroke-width="10" />
+              <line id="hh" x1="65" y1="65" x2="65" y2="34" stroke="#2a1a52" stroke-width="9" stroke-linecap="round" />
+              <line id="mh" x1="65" y1="65" x2="92" y2="65" stroke="#e05fb4" stroke-width="7" stroke-linecap="round" /><circle cx="65" cy="65" r="7" fill="#2a1a52" /></svg>
+            <span class="gold" style="font-size: 112px; white-space: nowrap">BERJAM-JAM</span>
+          </div>
+        </div>
+        <div id="h1a" class="abs fx ctr" style="top: 170px; font-size: 104px">BELAJAR AGAMA</div>
+        <div id="h1b" class="abs fx ctr lav" style="top: 290px; font-size: 88px">PUN BOLEH JADI</div>
+        <div id="h1c" class="abs fx ctr gold" style="top: 390px; font-size: 230px; text-shadow: 0 14px 40px rgba(244, 194, 77, 0.35)">FUN!</div>
+        <div id="ph1" class="phone" style="left: 296px; top: 330px">
+          <div class="notch"></div>
+          <div class="scr" style="width: 460px; height: 971px">
+            <svg id="gamescr" data-layout-ignore class="abs" style="left: 0; top: 0" width="460" height="971" viewBox="0 0 460 971">
+              <defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5d8f" /><stop offset="1" stop-color="#5b2bd6" /></linearGradient></defs>
+              <rect width="460" height="971" fill="url(#gg)" />
+              <text x="230" y="170" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="64" fill="#fff">LEVEL 99</text>
+              <rect x="70" y="210" width="320" height="30" rx="15" fill="rgba(255,255,255,.3)" /><rect id="lvl" x="70" y="210" width="250" height="30" rx="15" fill="#ffe066" />
+              <g transform="translate(230 520)"><rect x="-150" y="-80" width="300" height="160" rx="80" fill="#fff" />
+                <rect x="-104" y="-12" width="70" height="24" rx="8" fill="#5b2bd6" /><rect x="-81" y="-35" width="24" height="70" rx="8" fill="#5b2bd6" />
+                <circle cx="70" cy="-22" r="17" fill="#ff5d8f" /><circle cx="104" cy="12" r="17" fill="#ffb84d" /><circle cx="44" cy="20" r="17" fill="#38c9a7" /></g>
+              <text x="230" y="760" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="50" fill="#fff">x 9,999</text>
+              <rect x="110" y="820" width="240" height="84" rx="42" fill="#ffe066" /><text x="230" y="876" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="40" fill="#5b2bd6">MAIN LAGI</text>
+            </svg>
+            <img id="ph1home" class="abs" style="left: 0; top: 0; opacity: 0" src="assets/img/screen_home.jpg" />
+          </div>
+        </div>
+      </div></div>
+
+      <!-- S2 introduce AMINA (light) -->
+      <div id="s2" class="full scene"><div class="stage" id="s2st">
+        <div id="kenali" class="chip solid" style="top: 240px; font-size: 48px">KENALI AMINA</div>
+        <img id="logo2" class="abs" src="assets/img/logo.png" style="left: 160px; top: 430px; width: 760px" />
+        <div id="ph2" class="phone" style="left: 336px; top: 660px">
+          <div class="notch"></div>
+          <div class="scr" style="width: 380px; height: 802px"><img src="assets/img/screen_home.jpg" /></div>
+        </div>
+        <img id="am2" class="abs" src="assets/img/amina.png" style="left: 40px; top: 860px; width: 270px; filter: drop-shadow(0 20px 40px rgba(78,23,71,.35))" />
+        <img id="no2" class="abs" src="assets/img/noori.png" style="left: 770px; top: 840px; width: 290px; filter: drop-shadow(0 20px 40px rgba(78,23,71,.3))" />
+      </div></div>
+
+      <!-- S3 two learning modes -->
+      <div id="s3" class="full scene"><div class="stage" id="s3st">
+        <div id="s3chip" class="chip dark" style="top: 170px">CARA BELAJAR</div>
+        <div id="c1" class="card" style="top: 380px">
+          <div class="ic"><svg width="96" height="96" viewBox="0 0 96 96"><path d="M8 20 Q28 12 48 22 Q68 12 88 20 V78 Q68 70 48 80 Q28 70 8 78Z" fill="#fff" />
+            <path d="M48 22 V80" stroke="#7c5cd6" stroke-width="5" /><path d="M18 34 H38 M18 46 H38 M58 34 H78 M58 46 H78" stroke="#b9a4f0" stroke-width="5" stroke-linecap="round" /></svg></div>
+          <div><div class="t1">Fokus Silibus <span class="gold">KAFA</span></div><div class="t2">Belajar ikut silibus KAFA</div></div>
+        </div>
+        <div id="atau" class="chip" style="top: 645px; background: var(--gold); color: #2a1a52; font-size: 36px; padding: 10px 30px">ATAU</div>
+        <div id="c2" class="card" style="top: 735px; background: linear-gradient(120deg, #e06fbf 0%, #b54fae 55%, #8d3a9a 100%)">
+          <div class="ic"><svg width="96" height="96" viewBox="0 0 96 96"><path d="M58 12 A36 36 0 1 0 84 66 A28 28 0 1 1 58 12Z" fill="#fff" />
+            <path d="M70 26 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#f4c24d" /></svg></div>
+          <div><div class="t1">Asas <span class="gold">Fardu Ain</span></div><div class="t2">Dalami ilmu asas Fardu Ain</div></div>
+        </div>
+        <div id="s3prog" class="shot" style="left: 90px; top: 1010px; width: 900px"><img src="assets/img/progress.jpg" /></div>
+        <div id="s3daily" class="shot" style="left: 90px; top: 1210px; width: 900px"><img src="assets/img/daily.jpg" /></div>
+      </div></div>
+
+      <!-- S4 ask Cikgu Amina (real chat screen, cut into pieces) -->
+      <div id="s4" class="full scene"><div class="stage" id="s4st">
+        <div id="h4" class="abs fx ctr gold" style="top: 150px; font-size: 96px">TANYA CIKGU AMINA!</div>
+        <div id="am4ring" class="glowring" style="left: 425px; top: 290px; width: 230px; height: 230px"></div>
+        <img id="am4" class="abs" src="assets/img/amina.png" style="left: 425px; top: 290px; width: 230px" />
+        <div id="am4n" class="abs fx ctr" style="top: 535px; font-size: 46px; font-weight: 600">Cikgu Amina</div>
+        <div id="q4" class="shot" style="left: 300px; top: 630px; width: 720px; border-radius: 60px; box-shadow: 0 20px 50px rgba(0,0,0,.45)"><img src="assets/img/chatq.jpg" /></div>
+        <div id="dots" class="abs" style="left: 90px; top: 800px; width: 200px; height: 96px; border-radius: 48px; background: #241b4d; border: 2px solid rgba(185,164,240,.4)">
+          <i class="abs" style="left: 44px; top: 36px; width: 24px; height: 24px; border-radius: 50%; background: #b9a4f0"></i>
+          <i class="abs" style="left: 88px; top: 36px; width: 24px; height: 24px; border-radius: 50%; background: #b9a4f0"></i>
+          <i class="abs" style="left: 132px; top: 36px; width: 24px; height: 24px; border-radius: 50%; background: #b9a4f0"></i>
+        </div>
+        <div id="a4" class="shot" style="left: 120px; top: 780px; width: 840px"><img src="assets/img/chata.jpg" /></div>
+      </div></div>
+
+      <!-- S5 Quran list -->
+      <div id="s5" class="full scene"><div class="stage" id="s5st">
+        <div id="s5chip" class="chip dark" style="top: 150px; font-size: 36px">MENGAJI &amp; HAFAZ SURAH</div>
+        <div id="ph5" class="phone" style="left: 276px; top: 260px">
+          <div class="notch"></div>
+          <div class="scr" style="width: 500px; height: 1056px"><img id="q5img" src="assets/img/screen_quran.jpg" /></div>
+        </div>
+      </div></div>
+
+      <!-- S6 listen / read / improve -->
+      <div id="s6" class="full scene"><div class="stage" id="s6st">
+        <div id="v6" class="shot" style="left: 70px; top: 210px; width: 940px"><img src="assets/img/verse.jpg" /></div>
+        <img id="am6" class="abs" src="assets/img/amina.png" style="left: 60px; top: 150px; width: 150px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5))" />
+        <svg id="wave" class="abs" style="left: 90px; top: 560px" width="900" height="180" viewBox="0 0 900 180"></svg>
+        <div id="st1" class="step" style="top: 790px"><div class="n">1</div><div class="lb">DENGAR</div></div>
+        <div id="st2" class="step" style="top: 980px"><div class="n">2</div><div class="lb">BACA</div></div>
+        <div id="st3" class="step" style="top: 1170px"><div class="n">3</div><div class="lb">PERBAIKI BACAAN</div></div>
+      </div></div>
+
+      <!-- S7 montage -->
+      <div id="s7" class="full scene"><div class="stage" id="s7st">
+        <div id="h7a" class="abs fx ctr" style="top: 130px; font-size: 88px">BELAJAR, BERMAIN</div>
+        <div id="h7b" class="abs fx ctr gold" style="top: 230px; font-size: 88px">&amp; TEROKAI!</div>
+        <div id="m1" class="shot" style="left: 160px; top: 390px; width: 760px">
+          <img src="assets/img/question.jpg" />
+          <div id="m1hl" class="abs" style="left: 0.5%; top: 85.4%; width: 99%; height: 13.8%; border-radius: 30px; border: 6px solid #f4c24d; box-shadow: 0 0 40px rgba(244,194,77,.6)"></div>
+        </div>
+        <div id="m2" class="abs" style="left: 130px; top: 520px; width: 820px; height: 640px; border-radius: 50px; background: linear-gradient(150deg, #8a67e3, #4b2f9c);
+             box-shadow: 0 30px 70px rgba(0,0,0,.5)">
+          <div id="m2play" class="abs" style="left: 310px; top: 150px; width: 200px; height: 200px; border-radius: 50%; background: #fff; box-shadow: 0 0 60px rgba(255,255,255,.4)">
+            <svg class="abs" style="left: 62px; top: 50px" width="100" height="100" viewBox="0 0 100 100"><path d="M10 0 L90 50 L10 100Z" fill="#7c5cd6" /></svg></div>
+          <div class="abs fx" style="left: 0; width: 820px; top: 400px; font-size: 64px">Video Pembelajaran</div>
+          <div class="abs" style="left: 80px; top: 530px; width: 660px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.25)"></div>
+          <div id="m2bar" class="abs" style="left: 80px; top: 530px; width: 660px; height: 14px; border-radius: 7px; background: #f4c24d; transform-origin: 0 50%"></div>
+        </div>
+        <div id="m3a" class="shot" style="left: 280px; top: 420px; width: 520px; border-radius: 120px"><img src="assets/img/noorbadge.jpg" /></div>
+        <div id="m3b" class="shot" style="left: 110px; top: 720px; width: 860px"><img src="assets/img/mastered.jpg" /></div>
+        <div id="burst" class="full"></div>
+        <img id="m4" class="abs" src="assets/img/noori.png" style="left: 250px; top: 400px; width: 580px; filter: drop-shadow(0 30px 60px rgba(244,194,77,.25))" />
+        <div id="m4n" class="chip" style="top: 1000px; background: var(--gold); color: #2a1a52; font-size: 52px">NOORI</div>
+        <div id="m5" class="shot" style="left: 40px; top: 1110px; width: 1000px"><img src="assets/img/journey.jpg" />
+          <div id="m5ring" class="abs" style="left: 0; top: 4%; width: 16.6%; height: 92%; border-radius: 30px; border: 5px solid #f4c24d; box-shadow: 0 0 30px rgba(244,194,77,.7)"></div>
+        </div>
+      </div></div>
+
+      <!-- S8 parents track progress (real progress cards) -->
+      <div id="s8" class="full scene"><div class="stage" id="s8st">
+        <div id="s8chip" class="chip dark" style="top: 150px">IBU BAPA</div>
+        <div id="h8a" class="abs fx ctr gold" style="top: 250px; font-size: 120px">PANTAU</div>
+        <div id="h8b" class="abs fx ctr" style="top: 375px; font-size: 76px">PERKEMBANGAN ANAK</div>
+        <div id="p1" class="shot" style="left: 80px; top: 510px; width: 920px"><img src="assets/img/childcard.jpg" /></div>
+        <div id="p2" class="shot" style="left: 80px; top: 690px; width: 920px"><img src="assets/img/progress.jpg" />
+          <div id="p2cover" class="abs" style="left: 6.4%; top: 66%; width: 13.5%; height: 14%; background: #1b1638; transform-origin: 100% 50%"></div></div>
+        <div id="p3" class="shot" style="left: 160px; top: 905px; width: 760px"><img src="assets/img/mastered.jpg" /></div>
+      </div></div>
+
+      <!-- S9 ten minutes a day -->
+      <div id="s9" class="full scene"><div class="stage" id="s9st">
+        <div id="timer" class="abs" style="left: 280px; top: 520px; width: 520px; height: 520px">
+          <svg class="abs" width="520" height="520" viewBox="0 0 520 520">
+            <circle cx="260" cy="260" r="225" fill="rgba(124,92,214,.15)" stroke="rgba(185,164,240,.3)" stroke-width="34" />
+            <circle id="ring" cx="260" cy="260" r="225" fill="none" stroke="#f4c24d" stroke-width="34" stroke-linecap="round" transform="rotate(-90 260 260)"
+              stroke-dasharray="1413.7 1413.7" stroke-dashoffset="1413.7" /></svg>
+          <div id="tnum" class="abs fx" style="left: 0; width: 520px; top: 120px; font-size: 220px">0</div>
+          <div class="abs fx lav" style="left: 0; width: 520px; top: 345px; font-size: 64px">MINIT</div>
+        </div>
+        <div id="h9a" class="abs fx ctr gold" style="top: 1110px; font-size: 104px">10 MINIT SEHARI</div>
+        <div id="h9b" class="abs fx ctr" style="top: 1230px; font-size: 84px">BERSAMA AMINA</div>
+        <div id="ph9" class="phone" style="left: 361px; top: 660px">
+          <div class="notch"></div>
+          <div class="scr" style="width: 330px; height: 697px"><img src="assets/img/screen_home.jpg" /></div>
+        </div>
+        <img id="am9" class="abs" src="assets/img/amina.png" style="left: 60px; top: 890px; width: 240px" />
+        <img id="no9" class="abs" src="assets/img/noori.png" style="left: 770px; top: 870px; width: 270px" />
+      </div></div>
+
+      <!-- S10 end card (light) -->
+      <div id="s10" class="full scene"><div class="stage" id="s10st">
+        <img id="logo10" class="abs" src="assets/img/logo.png" style="left: 320px; top: 90px; width: 440px" />
+        <div id="h10a" class="abs fx ctr plum" style="top: 500px; font-size: 64px">JADIKAN MASA SKRIN ANAK</div>
+        <div id="h10b" class="abs fx ctr" style="top: 580px; font-size: 96px; color: #7c3fc4">LEBIH BERMAKNA</div>
+        <div id="ph10" class="phone" style="left: 411px; top: 720px">
+          <div class="notch"></div>
+          <div class="scr" style="width: 230px; height: 486px"><img src="assets/img/screen_home.jpg" /></div>
+        </div>
+        <img id="am10" class="abs" src="assets/img/amina.png" style="left: 110px; top: 860px; width: 230px; filter: drop-shadow(0 20px 40px rgba(78,23,71,.3))" />
+        <img id="no10" class="abs" src="assets/img/noori.png" style="left: 730px; top: 840px; width: 260px; filter: drop-shadow(0 20px 40px rgba(78,23,71,.3))" />
+        <div id="cta" class="chip" style="top: 1270px; font-size: 52px; letter-spacing: 0.03em; background: linear-gradient(90deg, #7c3fc4, #4e1747); color: #fff;
+             padding: 24px 54px; box-shadow: 0 20px 50px rgba(78,23,71,.4)">MUAT TURUN <span style="color: #f4c24d">AMINA</span> SEKARANG</div>
+        <div id="web" class="abs fx ctr plum" style="top: 1405px; font-size: 50px; font-weight: 600">amina.qof.digital</div>
+        <div id="shine" class="full"></div>
+      </div></div>
+
+      <div id="caps" class="full"></div>
+      <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="70.53" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      const DUR = 70.53;
+      const $ = (id) => document.getElementById(id);
+      const tl = gsap.timeline({ paused: true });
+      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const STAR = "M0 -50 C6 -12 12 -6 50 0 C12 6 6 12 0 50 C-6 12 -12 6 -50 0 C-12 -6 -6 -12 0 -50Z"; // logo-style 4-point sparkle
+      const sparkle = (x, y, s, col = "#f4c24d") => `<svg class="abs" style="left:${x - 60}px;top:${y - 60}px" width="120" height="120" viewBox="-60 -60 120 120"><path d="${STAR}" fill="${col}" transform="scale(${s})"/></svg>`;
+
+      // ---------- background stars (seeded, gentle twinkle) ----------
+      for (let i = 0; i < 70; i++) {
+        const s = 2 + rnd() * 4, el = document.createElement("i");
+        el.style.cssText = `left:${rnd() * 1080}px;top:${rnd() * 1920}px;width:${s}px;height:${s}px;opacity:${0.15 + rnd() * 0.45}`;
+        $("stars").appendChild(el);
+        tl.to(el, { opacity: 0.08 + rnd() * 0.2, duration: 1.6 + rnd() * 2, repeat: Math.floor(DUR / 3), yoyo: true, ease: "sine.inOut" }, rnd() * 2);
+      }
+
+      // ---------- helpers ----------
+      const ALL = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"];
+      ALL.forEach((s) => gsap.set($(s), { autoAlpha: 0 }));
+      function scene(id, t0, t1, push = 0.035) {
+        tl.set($(id), { autoAlpha: 1 }, t0);
+        tl.set($(id), { autoAlpha: 0 }, t1);
+        tl.fromTo($(id + "st"), { scale: 1 }, { scale: 1 + push, duration: t1 - t0, ease: "none" }, t0); // slow push: frame never freezes
+      }
+      const IN = (el, t, from = {}, d = 0.42, ease = "back.out(1.7)") =>
+        tl.fromTo(el, { autoAlpha: 0, y: 70, scale: 0.92, ...from }, { autoAlpha: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: d, ease }, t);
+      const POP = (el, t, s0 = 0.5, d = 0.34) => tl.fromTo(el, { autoAlpha: 0, scale: s0, filter: "blur(10px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: d, ease: "back.out(2)" }, t);
+      const OUT = (el, t, to = {}, d = 0.16) => tl.to(el, { autoAlpha: 0, y: -40, duration: d, ease: "power2.in", ...to }, t);
+      const PUNCH = (el, t, s = 1.14) => { tl.to(el, { scale: s, duration: 0.11, ease: "power3.out" }, t); tl.to(el, { scale: 1, duration: 0.3, ease: "power2.out" }, t + 0.11); };
+      const FLOAT = (el, t0, t1, a = 12, p = 1.6) => tl.to(el, { y: `-=${a}`, duration: p / 2, repeat: Math.max(1, Math.floor((t1 - t0) / (p / 2)) - 1), yoyo: true, ease: "sine.inOut" }, t0);
+      // zoom-through transition: outgoing pushes past the camera, incoming lands from 1.14x
+      function zoomOut(id, t) { tl.to($(id), { scale: 1.18, autoAlpha: 0, filter: "blur(8px)", duration: 0.28, ease: "power2.in" }, t); }
+      function zoomIn(id, t) { tl.fromTo($(id), { scale: 0.86, filter: "blur(8px)" }, { scale: 1, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, t); }
+      const iris = (t, open, d = 0.45) => tl.fromTo($("light"), { clipPath: `circle(${open ? 0 : 75}% at 50% 48%)` }, { clipPath: `circle(${open ? 75 : 0}% at 50% 48%)`, duration: d, ease: open ? "power2.out" : "power2.in", immediateRender: false }, t);
+
+      // ================= S1 HOOK 0.00 - 10.0 =================
+      scene("s1", 0, 10.05);
+      const GAME = [
+        [140, 360, "#ff5d8f", "pad"], [930, 420, "#ffb84d", "trophy"], [150, 980, "#38c9a7", "heart"], [935, 1010, "#7cc7ff", "bolt"], [180, 1330, "#ffe066", "coin"], [900, 1330, "#ff8ad8", "star"],
+      ];
+      const ICON = {
+        pad: (c) => `<rect x="-58" y="-32" width="116" height="64" rx="32" fill="${c}"/><rect x="-40" y="-6" width="28" height="12" rx="4" fill="#fff"/><rect x="-32" y="-14" width="12" height="28" rx="4" fill="#fff"/><circle cx="28" cy="-8" r="8" fill="#fff"/><circle cx="42" cy="8" r="8" fill="#fff"/>`,
+        trophy: (c) => `<path d="M-34 -44 H34 V-6 A34 34 0 0 1 -34 -6Z" fill="${c}"/><rect x="-8" y="26" width="16" height="16" fill="${c}"/><rect x="-28" y="40" width="56" height="12" rx="6" fill="${c}"/><path d="M-34 -36 H-52 V-16 Q-52 4 -30 6 M34 -36 H52 V-16 Q52 4 30 6" stroke="${c}" stroke-width="8" fill="none"/>`,
+        heart: (c) => `<path d="M0 42 C-60 0 -52 -46 -22 -46 C-8 -46 0 -34 0 -28 C0 -34 8 -46 22 -46 C52 -46 60 0 0 42Z" fill="${c}"/>`,
+        bolt: (c) => `<path d="M10 -52 L-34 8 H-4 L-14 52 L34 -10 H4Z" fill="${c}"/>`,
+        coin: (c) => `<circle r="46" fill="${c}"/><circle r="32" fill="none" stroke="#fff" stroke-width="6"/><text y="16" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="44" fill="#fff">$</text>`,
+        star: (c) => `<path d="M0 -50 L14 -16 L50 -14 L22 10 L32 46 L0 26 L-32 46 L-22 10 L-50 -14 L-14 -16Z" fill="${c}"/>`,
+      };
+      GAME.forEach(([x, y, c, k], i) => {
+        $("s1icons").insertAdjacentHTML("beforeend", `<svg id="gi${i}" class="abs" style="left:${x - 70}px;top:${y - 70}px" width="140" height="140" viewBox="-70 -70 140 140"><g>${ICON[k](c)}</g></svg>`);
+        const el = $("gi" + i);
+        POP(el, 0.0 + i * 0.12, 0.3, 0.4);
+        tl.to(el, { rotation: (i % 2 ? 1 : -1) * 14, y: "-=18", duration: 0.9, repeat: 3, yoyo: true, ease: "sine.inOut" }, 0.45 + i * 0.1);
+        tl.to(el, { x: (540 - x) * 0.6, y: (760 - y) * 0.6, scale: 0.2, autoAlpha: 0, duration: 0.45, ease: "power2.in" }, 4.36 + i * 0.05); // sucked away on "bayangkan"
+      });
+      const LEARN = [
+        [130, 900, "book"], [950, 860, "moon"], [120, 1270, "spark"], [960, 1250, "book2"], [540, 1500, "spark2"],
+      ];
+      const LICON = {
+        book: `<path d="M-50 -30 Q-25 -42 0 -28 Q25 -42 50 -30 V36 Q25 26 0 40 Q-25 26 -50 36Z" fill="#fff"/><path d="M0 -28 V40" stroke="#7c5cd6" stroke-width="5"/>`,
+        book2: `<path d="M-50 -30 Q-25 -42 0 -28 Q25 -42 50 -30 V36 Q25 26 0 40 Q-25 26 -50 36Z" fill="#f2a1d6"/><path d="M0 -28 V40" stroke="#4e1747" stroke-width="5"/>`,
+        moon: `<path d="M12 -50 A50 50 0 1 0 50 26 A38 38 0 1 1 12 -50Z" fill="#f4c24d"/>`,
+        spark: `<path d="${STAR}" fill="#f4c24d" transform="scale(.9)"/>`,
+        spark2: `<path d="${STAR}" fill="#b9a4f0" transform="scale(.7)"/>`,
+      };
+      LEARN.forEach(([x, y, k], i) => {
+        $("s1learn").insertAdjacentHTML("beforeend", `<svg id="li${i}" class="abs" style="left:${x - 70}px;top:${y - 70}px" width="140" height="140" viewBox="-70 -70 140 140">${LICON[k]}</svg>`);
+        POP($("li" + i), 5.0 + i * 0.16, 0.3, 0.45);
+        FLOAT($("li" + i), 5.5 + i * 0.1, 9.6, 14, 1.8);
+      });
+      // phone: game screen at frame 0, small idle wobble, then becomes AMINA and slides down for the headline
+      tl.fromTo($("ph1"), { y: 40, rotation: -4 }, { y: 0, rotation: 3, duration: 2.0, ease: "sine.inOut" }, 0);
+      tl.to($("ph1"), { rotation: -2, duration: 2.2, ease: "sine.inOut" }, 2.0);
+      tl.fromTo($("lvl"), { attr: { width: 40 } }, { attr: { width: 320 }, duration: 3.6, ease: "power1.inOut" }, 0.2);
+      POP($("s1slam"), 1.62, 0.6, 0.3);
+      PUNCH($("s1slam"), 2.34, 1.1);
+      tl.fromTo($("mh"), { rotation: 0 }, { rotation: 360 * 6, svgOrigin: "65 65", duration: 2.6, ease: "power1.inOut" }, 1.64);
+      tl.fromTo($("hh"), { rotation: 0 }, { rotation: 180, svgOrigin: "65 65", duration: 2.6, ease: "power1.inOut" }, 1.64);
+      OUT($("s1slam"), 4.3, { y: -80 }, 0.2);
+      tl.to($("ph1"), { y: 470, scale: 0.6, rotation: 0, duration: 0.6, ease: "power3.inOut" }, 4.4);
+      tl.to($("ph1home"), { opacity: 1, duration: 0.35, ease: "none" }, 5.3);
+      tl.to($("gamescr"), { opacity: 0, duration: 0.35, ease: "none" }, 5.3);
+      tl.to($("ph1"), { rotation: 2, duration: 1.8, repeat: 1, yoyo: true, ease: "sine.inOut" }, 5.6);
+      IN($("h1a"), 6.04, { y: 60 });
+      IN($("h1b"), 7.36, { y: 60 });
+      POP($("h1c"), 8.3, 0.4, 0.36);
+      PUNCH($("h1c"), 8.95, 1.12);
+      tl.fromTo($("ph1"), { scale: 0.6 }, { scale: 0.64, duration: 1.2, ease: "sine.out", immediateRender: false }, 8.3);
+
+      // ================= S2 INTRO 9.9 - 17.25 (light) =================
+      iris(9.85, true, 0.45);
+      scene("s2", 9.9, 17.25, 0.02);
+      tl.to($("s1"), { autoAlpha: 0, duration: 0.2 }, 9.95);
+      POP($("kenali"), 10.14, 0.6);
+      tl.fromTo($("logo2"), { autoAlpha: 0, scale: 0.55, rotation: -6, filter: "blur(14px)" }, { autoAlpha: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 0.6, ease: "back.out(1.6)" }, 10.4);
+      OUT($("kenali"), 11.6);
+      tl.to($("logo2"), { y: -300, scale: 0.6, duration: 0.6, ease: "power3.inOut" }, 11.7);
+      IN($("ph2"), 11.85, { y: 900, scale: 1, rotation: 6 }, 0.6, "power3.out");
+      tl.to($("ph2"), { rotation: -1.5, duration: 2.6, repeat: 1, yoyo: true, ease: "sine.inOut" }, 12.5);
+      IN($("am2"), 14.3, { x: -260, y: 0, rotation: -12 }, 0.5);
+      IN($("no2"), 14.6, { x: 260, y: 0, rotation: 12 }, 0.5);
+      FLOAT($("am2"), 14.9, 17.0, 14, 2.0);
+      FLOAT($("no2"), 15.1, 17.0, 18, 1.6);
+      [[250, 640, 0.5], [860, 700, 0.35], [870, 520, 0.6], [180, 820, 0.3]].forEach(([x, y, s], i) => {
+        $("s2st").insertAdjacentHTML("beforeend", sparkle(x, y, s));
+        const el = $("s2st").lastElementChild; POP(el, 11.2 + i * 0.25, 0.2, 0.4);
+        tl.to(el, { rotation: 45, scale: 0.75, duration: 1.2, repeat: 3, yoyo: true, ease: "sine.inOut" }, 11.7 + i * 0.25);
+      });
+
+      // ================= S3 TWO MODES 17.2 - 25.0 =================
+      iris(16.95, false, 0.35);
+      tl.to($("s2"), { autoAlpha: 0, duration: 0.25 }, 17.05);
+      scene("s3", 17.15, 25.02);
+      IN($("s3chip"), 17.2, { y: -30 }, 0.35);
+      IN($("c1"), 18.88, { x: -1000, y: 0, rotation: -4 }, 0.45);
+      POP($("atau"), 19.9, 0.4);
+      IN($("c2"), 22.36, { x: 1000, y: 0, rotation: 4 }, 0.45);
+      PUNCH($("c1"), 19.36, 1.04);
+      PUNCH($("c2"), 22.74, 1.04);
+      IN($("s3prog"), 23.78, { y: 120 }, 0.42);
+      IN($("s3daily"), 24.2, { y: 120 }, 0.42);
+      zoomOut("s3", 24.8);
+
+      // ================= S4 TANYA CIKGU AMINA 25.06 - 32.95 =================
+      scene("s4", 25.0, 32.98);
+      zoomIn("s4", 25.0);
+      POP($("am4"), 25.1, 0.4, 0.42);
+      POP($("am4ring"), 25.18, 0.6, 0.42);
+      tl.to($("am4ring"), { scale: 1.08, opacity: 0.55, duration: 0.8, repeat: 8, yoyo: true, ease: "sine.inOut" }, 25.6);
+      tl.to($("am4"), { y: -10, rotation: 2, duration: 1.1, repeat: 6, yoyo: true, ease: "sine.inOut" }, 25.6); // gentle idle sway
+      IN($("am4n"), 25.4, { y: 30 }, 0.35);
+      POP($("h4"), 25.84, 0.5, 0.36);
+      PUNCH($("h4"), 32.04, 1.12);
+      IN($("q4"), 28.78, { x: 300, y: 0 }, 0.4);
+      POP($("dots"), 29.5, 0.5, 0.28);
+      $("dots").querySelectorAll("i").forEach((d, i) => tl.to(d, { y: -14, duration: 0.22, repeat: 3, yoyo: true, ease: "sine.inOut" }, 29.65 + i * 0.1));
+      OUT($("dots"), 30.7, { y: 0, scale: 0.6 }, 0.14);
+      IN($("a4"), 30.82, { y: 80, scale: 0.95 }, 0.45, "back.out(1.4)");
+      zoomOut("s4", 32.72);
+
+      // ================= S5 QURAN 33.0 - 36.1 =================
+      scene("s5", 32.98, 36.12);
+      zoomIn("s5", 32.98);
+      IN($("s5chip"), 33.1, { y: -30 }, 0.35);
+      IN($("ph5"), 33.0, { y: 300, rotation: -5 }, 0.5, "power3.out");
+      tl.fromTo($("q5img"), { y: 0 }, { y: -240, duration: 2.1, ease: "power2.inOut" }, 33.9);
+      tl.to($("ph5"), { rotation: 2, duration: 2.4, ease: "sine.inOut" }, 33.5);
+      [[150, 520, 0.5], [930, 420, 0.4], [960, 1180, 0.55], [130, 1220, 0.35]].forEach(([x, y, s], i) => {
+        $("s5st").insertAdjacentHTML("beforeend", sparkle(x, y, s, i % 2 ? "#b9a4f0" : "#f4c24d"));
+        const el = $("s5st").lastElementChild; POP(el, 33.5 + i * 0.2, 0.2, 0.4); tl.to(el, { rotation: 45, duration: 1, repeat: 2, yoyo: true, ease: "sine.inOut" }, 34 + i * 0.2);
+      });
+      tl.to($("s5"), { autoAlpha: 0, x: -1080, duration: 0.3, ease: "power2.in" }, 35.85); // whip left
+
+      // ================= S6 DENGAR / BACA / PERBAIKI 36.1 - 42.0 =================
+      scene("s6", 36.1, 42.02);
+      tl.fromTo($("s6"), { x: 1080 }, { x: 0, duration: 0.3, ease: "power3.out" }, 36.1);
+      IN($("v6"), 36.15, { y: 60 }, 0.4);
+      POP($("am6"), 36.4, 0.4);
+      // waveform bars: alive while the reciter is heard ("dengar"), calmer after
+      const NB = 36, wv = $("wave");
+      for (let i = 0; i < NB; i++) {
+        wv.insertAdjacentHTML("beforeend", `<rect id="wb${i}" x="${i * 25 + 3}" y="80" width="15" height="20" rx="7.5" fill="#b9a4f0"/>`);
+        const b = $("wb" + i);
+        tl.fromTo(b, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 36.3 + i * 0.01);
+        for (let k = 0; k < 14; k++) {
+          const t = 36.6 + k * 0.38, live = t < 38.2 ? 1 : 0.45, h = 20 + live * (40 + 110 * Math.abs(Math.sin(i * 0.55 + k * 1.3)) * (0.5 + rnd() * 0.5));
+          tl.to(b, { attr: { height: h, y: 90 - h / 2 }, duration: 0.36, ease: "sine.inOut" }, t);
+        }
+      }
+      tl.to("#wave rect", { fill: "#f4c24d", duration: 0.3 }, 36.9);
+      tl.to("#wave rect", { fill: "#b9a4f0", duration: 0.4 }, 38.3);
+      IN($("st1"), 36.9, { x: -200, y: 0 }, 0.4);
+      IN($("st2"), 38.02, { x: -200, y: 0 }, 0.4);
+      IN($("st3"), 39.62, { x: -200, y: 0 }, 0.4);
+      [["st1", 36.9, 38.0], ["st2", 38.02, 39.6], ["st3", 39.62, 41.9]].forEach(([s, a, b]) => {
+        tl.to($(s), { background: "rgba(244,194,77,.18)", borderColor: "#f4c24d", duration: 0.25 }, a + 0.1);
+        if (b < 41.8) tl.to($(s), { background: "rgba(124,92,214,.18)", borderColor: "rgba(185,164,240,.35)", duration: 0.3 }, b);
+      });
+      ["st1", "st2", "st3"].forEach((s, i) => PUNCH($(s).querySelector(".n"), 40.9 + i * 0.12, 1.25));
+      zoomOut("s6", 41.82);
+
+      // ================= S7 MONTAGE 42.06 - 53.0 =================
+      scene("s7", 42.02, 53.02, 0.02);
+      zoomIn("s7", 42.02);
+      IN($("h7a"), 42.06, { y: -40 }, 0.38);
+      IN($("h7b"), 42.3, { y: -40 }, 0.38);
+      // a) quiz
+      IN($("m1"), 42.76, { y: 200, rotation: 3 }, 0.45);
+      tl.fromTo($("m1hl"), { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 43.4);
+      tl.to($("m1"), { x: -1100, autoAlpha: 0, rotation: -8, duration: 0.32, ease: "power2.in" }, 44.0);
+      // b) video
+      IN($("m2"), 44.12, { x: 1100, y: 0, rotation: 8 }, 0.42);
+      POP($("m2play"), 44.45, 0.3);
+      PUNCH($("m2play"), 44.9, 1.15);
+      tl.fromTo($("m2bar"), { scaleX: 0.05 }, { scaleX: 0.6, duration: 1.4, ease: "none" }, 44.3);
+      tl.to($("m2"), { x: -1100, autoAlpha: 0, rotation: -8, duration: 0.3, ease: "power2.in" }, 45.45);
+      // c) rewards (real Noor badge + mastered quiz stars)
+      POP($("m3a"), 45.6, 0.3, 0.38);
+      IN($("m3b"), 45.85, { y: 200 }, 0.42);
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2, r = 230 + rnd() * 120;
+        $("burst").insertAdjacentHTML("beforeend", sparkle(540, 520, 0.22 + rnd() * 0.2, i % 3 ? "#f4c24d" : "#ffffff"));
+        const el = $("burst").lastElementChild;
+        tl.fromTo(el, { autoAlpha: 0, x: 0, y: 0, scale: 0.3 }, { autoAlpha: 1, x: Math.cos(a) * r, y: Math.sin(a) * r * 0.7, scale: 1, rotation: 90, duration: 0.6, ease: "power3.out" }, 45.7);
+        tl.to(el, { autoAlpha: 0, duration: 0.4 }, 46.4 + rnd() * 0.4);
+      }
+      OUT($("m3a"), 47.2, { y: -60 }, 0.2);
+      tl.to($("m3b"), { y: 600, autoAlpha: 0, duration: 0.25, ease: "power2.in" }, 47.2);
+      // d) Noori grows with the child's learning
+      tl.fromTo($("m4"), { autoAlpha: 0, y: 300, scale: 0.4 }, { autoAlpha: 1, y: 0, scale: 0.78, duration: 0.55, ease: "back.out(1.8)" }, 47.45);
+      POP($("m4n"), 47.75, 0.4);
+      tl.to($("m4"), { y: -16, duration: 0.7, repeat: 2, yoyo: true, ease: "sine.inOut" }, 48.1);
+      IN($("m5"), 49.6, { y: 150 }, 0.42);
+      OUT($("m4n"), 49.55, { y: -20 }, 0.15);
+      const STAGES = [49.9, 50.4, 50.9, 51.4, 51.9, 52.35];
+      STAGES.forEach((t, i) => {
+        tl.to($("m5ring"), { xPercent: i * 100.4, duration: 0.3, ease: "power2.inOut" }, t);
+        tl.to($("m4"), { scale: 0.78 + i * 0.055, duration: 0.3, ease: "back.out(2)" }, t);
+      });
+      POP($("m5ring"), 49.85, 0.6, 0.3);
+      zoomOut("s7", 52.78);
+
+      // ================= S8 PARENTS 53.0 - 57.6 =================
+      scene("s8", 53.0, 57.62);
+      zoomIn("s8", 53.0);
+      POP($("s8chip"), 53.04, 0.5);
+      POP($("h8a"), 54.44, 0.5, 0.36);
+      IN($("h8b"), 54.6, { y: 40 }, 0.38);
+      IN($("p1"), 53.5, { x: -1000, y: 0 }, 0.42);
+      IN($("p2"), 55.04, { x: 1000, y: 0 }, 0.42);
+      tl.fromTo($("p2cover"), { scaleX: 1 }, { scaleX: 0, duration: 0.9, ease: "power2.out" }, 55.5); // reveal the real "2 daripada 18" bar fill
+      IN($("p3"), 56.16, { y: 200 }, 0.45);
+      tl.to($("s8"), { autoAlpha: 0, y: -300, duration: 0.3, ease: "power2.in" }, 57.35);
+
+      // ================= S9 10 MINIT 57.6 - 65.4 =================
+      scene("s9", 57.6, 65.45, 0.02);
+      tl.fromTo($("s9"), { y: 400 }, { y: 0, duration: 0.35, ease: "power3.out" }, 57.6);
+      POP($("timer"), 57.65, 0.5, 0.42);
+      const cnt = { v: 0 };
+      tl.to(cnt, { v: 10, duration: 1.06, ease: "power2.in", onUpdate: () => { $("tnum").textContent = Math.round(cnt.v); } }, 58.98);
+      tl.to($("ring"), { attr: { "stroke-dashoffset": 0 }, duration: 1.06, ease: "power2.in" }, 58.98);
+      PUNCH($("timer"), 60.04, 1.12);
+      tl.fromTo($("timer"), { x: 0 }, { x: 10, duration: 0.05, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, 60.04);
+      IN($("h9a"), 61.06, { y: 60 }, 0.4);
+      IN($("h9b"), 61.3, { y: 60 }, 0.4);
+      // make room: timer and headline go up, app + Cikgu Amina + Noori arrive
+      tl.to($("timer"), { scale: 0.42, y: -490, duration: 0.6, ease: "power3.inOut" }, 62.3);
+      tl.to([$("h9a"), $("h9b")], { y: -700, scale: 0.82, duration: 0.6, ease: "power3.inOut" }, 62.3);
+      IN($("ph9"), 62.45, { y: 900, scale: 1 }, 0.55, "power3.out");
+      IN($("am9"), 62.95, { x: -300, y: 0, rotation: -10 }, 0.45);
+      IN($("no9"), 63.2, { x: 300, y: 0, rotation: 10 }, 0.45);
+      FLOAT($("am9"), 63.5, 65.3, 12, 1.6);
+      FLOAT($("no9"), 63.7, 65.3, 16, 1.4);
+
+      // ================= S10 END CARD 65.2 - 70.53 (light) =================
+      iris(65.1, true, 0.5);
+      tl.to($("s9"), { autoAlpha: 0, duration: 0.2 }, 65.3);
+      scene("s10", 65.15, DUR + 0.1, 0.02);
+      tl.fromTo($("logo10"), { autoAlpha: 0, scale: 0.6, filter: "blur(12px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.7)" }, 65.36);
+      IN($("h10a"), 66.06, { y: 40 }, 0.38);
+      IN($("h10b"), 66.64, { y: 40 }, 0.4);
+      PUNCH($("h10b"), 68.04, 1.08);
+      IN($("ph10"), 66.3, { y: 600, scale: 1 }, 0.5, "power3.out");
+      IN($("am10"), 66.6, { x: -300, y: 0 }, 0.45);
+      IN($("no10"), 66.8, { x: 300, y: 0 }, 0.45);
+      FLOAT($("am10"), 67.1, 70.4, 12, 1.6);
+      FLOAT($("no10"), 67.3, 70.4, 16, 1.4);
+      POP($("cta"), 67.0, 0.6, 0.4);
+      tl.to($("cta"), { scale: 1.05, duration: 0.5, repeat: 5, yoyo: true, ease: "sine.inOut" }, 67.6);
+      IN($("web"), 67.3, { y: 30 }, 0.35);
+      [[300, 170, 0.45], [800, 150, 0.6], [760, 430, 0.35], [280, 420, 0.3]].forEach(([x, y, s], i) => {
+        $("shine").insertAdjacentHTML("beforeend", sparkle(x, y, s));
+        const el = $("shine").lastElementChild; POP(el, 69.5 + i * 0.12, 0.1, 0.35); tl.to(el, { rotation: 45, scale: 0.8, duration: 0.5, repeat: 1, yoyo: true }, 69.9 + i * 0.12);
+      });
+      PUNCH($("logo10"), 69.54, 1.08);
+      PUNCH($("logo2"), 11.02, 1.06);
+
+      // ================= CAPTIONS (short chunks, keywords in gold) =================
+      const CAP = [
+        [0.0, 1.62, "Kalau anak boleh luangkan masa"], [2.94, 3.48, "main game"], [3.5, 4.34, "dekat telefon"], [4.36, 5.5, "bayangkan"], [5.52, 6.04, "kalau…"],
+        [11.74, 12.68, "aplikasi"], [12.7, 13.64, "pembelajaran *Islam*"], [13.66, 14.3, "yang buat"], [14.32, 14.84, "anak-anak"], [14.86, 15.9, "rasa *seronok*"], [15.92, 16.42, "nak belajar"], [16.44, 17.15, "setiap hari"],
+        [17.2, 18.88, "Anak boleh belajar mengikut"], [19.92, 20.66, "ataupun"], [20.68, 21.96, "mendalami ilmu"], [22.98, 24.2, "mengikut *tahap*"], [24.22, 25.04, "pembelajaran mereka"],
+        [25.06, 26.76, "Yang menariknya,"], [26.78, 27.64, "anak boleh"], [27.66, 28.42, "*berinteraksi*"], [28.44, 29.36, "dan bertanya"], [29.38, 30.16, "soalan tentang"], [30.18, 30.82, "agama"], [30.84, 31.72, "secara terus"],
+        [33.0, 34.24, "Nak belajar *mengaji*"], [34.26, 34.92, "dan menghafal"], [34.94, 36.05, "*surah* pun boleh"],
+        [36.1, 36.9, "Anak boleh"], [36.92, 38.02, "*dengar* bacaan"], [38.04, 38.9, "*berlatih*"], [38.92, 39.62, "dan dapat"], [39.64, 40.5, "*maklum balas*"], [40.52, 41.4, "tentang bacaan"], [41.42, 42.0, "mereka"],
+        [42.06, 42.76, "Ada juga"], [42.78, 44.12, "*kuiz* interaktif"], [44.14, 45.6, "*video* pembelajaran"], [45.62, 46.96, "*ganjaran* menarik"], [48.22, 49.4, "karakter comel"], [49.42, 50.42, "yang *membesar*"],
+        [50.44, 51.08, "seiring dengan"], [51.1, 51.84, "perkembangan"], [51.86, 52.96, "pembelajaran anak"],
+        [53.02, 54.42, "Ibu bapa pun boleh"], [56.18, 57.58, "dari semasa ke semasa"],
+        [57.6, 58.96, "Tak perlu lama-lama"], [58.98, 60.02, "Mulakan dengan"], [61.52, 62.44, "untuk membina"], [62.46, 62.94, "*rutin*"], [62.96, 64.02, "pembelajaran agama"], [64.04, 65.3, "yang *menyeronokkan*"],
+      ];
+      CAP.forEach(([a, b, txt], i) => {
+        const el = document.createElement("div");
+        el.className = "cap";
+        el.innerHTML = `<span class="p">${txt.replace(/\*([^*]+)\*/g, "<b>$1</b>")}</span>`;
+        $("caps").appendChild(el);
+        const v = i % 3; // vary the entrance between consecutive captions
+        const from = v === 0 ? { scale: 0.86, y: 0 } : v === 1 ? { y: 24, scale: 1 } : { scale: 1.08, y: 0 };
+        tl.fromTo(el, { autoAlpha: 0, ...from }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.14, ease: "power2.out" }, a);
+        tl.set(el, { autoAlpha: 0 }, b);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
