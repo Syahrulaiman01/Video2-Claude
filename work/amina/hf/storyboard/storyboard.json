@@ -1,20 +1,132 @@
-{"title": "AMINA Promo 9:16", "version": 1, "frames": [
- {"n": 1, "t": 1.0, "line": "Kalau anak boleh luangkan masa", "visual": "Hook: telefon game + ikon game terapung", "changed": false},
- {"n": 2, "t": 2.4, "line": "berjam-jam main game dekat telefon", "visual": "Slam BERJAM-JAM + jam berpusing laju", "changed": false},
- {"n": 3, "t": 9.3, "line": "belajar ilmu agama pun boleh jadi seseronok itu", "visual": "Ikon game hilang, ikon belajar masuk; tajuk FUN!", "changed": false},
- {"n": 4, "t": 11.3, "line": "Kenalkan, AMINA", "visual": "Iris ke latar cerah, logo AMINA masuk", "changed": false},
- {"n": 5, "t": 15.7, "line": "buat anak-anak rasa seronok nak belajar", "visual": "Telefon skrin Utama, Cikgu Amina & Noori di sisi", "changed": false},
- {"n": 6, "t": 20.4, "line": "silibus KAFA ataupun", "visual": "Kad Fokus Silibus KAFA + chip ATAU", "changed": false},
- {"n": 7, "t": 24.7, "line": "mengikut tahap pembelajaran mereka", "visual": "Kad Fardu Ain + kad Tahap 3 sebenar", "changed": false},
- {"n": 8, "t": 31.8, "line": "bertanya soalan secara terus dengan Cikgu Amina", "visual": "Chat sebenar: soalan + jawapan Cikgu Amina", "changed": false},
- {"n": 9, "t": 35.0, "line": "mengaji dan menghafal surah pun boleh", "visual": "Telefon skrin Quran, scroll perlahan", "changed": false},
- {"n": 10, "t": 40.6, "line": "dengar bacaan, berlatih, maklum balas", "visual": "Kad ayat asal + waveform + 3 langkah", "changed": false},
- {"n": 11, "t": 43.8, "line": "kuiz interaktif", "visual": "Soalan kuiz sebenar, jawapan D menyala", "changed": false},
- {"n": 12, "t": 45.0, "line": "video pembelajaran", "visual": "Kad ikon Video Pembelajaran (tiada screenshot)", "changed": false},
- {"n": 13, "t": 46.8, "line": "ganjaran menarik", "visual": "Lencana 6 Noor + bintang kuiz sebenar", "changed": false},
- {"n": 14, "t": 51.1, "line": "Noori membesar seiring pembelajaran", "visual": "Noori besar + baris Benih ke Bercahaya", "changed": false},
- {"n": 15, "t": 57.0, "line": "Ibu bapa pun boleh pantau perkembangan anak", "visual": "Kad kemajuan sebenar: modul, tahap, kuiz", "changed": false},
- {"n": 16, "t": 60.5, "line": "Mulakan dengan 10 minit sehari", "visual": "Jam bulat mengisi ke 10 MINIT", "changed": false},
- {"n": 17, "t": 64.3, "line": "rutin pembelajaran agama yang menyeronokkan", "visual": "10 MINIT SEHARI + app, Cikgu Amina & Noori", "changed": false},
- {"n": 18, "t": 70.0, "line": "Jom jadikan masa skrin anak lebih bermakna bersama AMINA", "visual": "End card: logo, CTA, amina.qof.digital", "changed": false}
-]}
+{
+ "title": "AMINA Promo 9:16",
+ "version": 2,
+ "frames": [
+  {
+   "n": 1,
+   "t": 1.0,
+   "line": "Kalau anak boleh luangkan masa",
+   "visual": "Hook: telefon game + ikon game terapung",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 2.4,
+   "line": "berjam-jam main game dekat telefon",
+   "visual": "Slam BERJAM-JAM + jam berpusing laju",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 9.3,
+   "line": "belajar ilmu agama pun boleh jadi seseronok itu",
+   "visual": "Ikon game hilang, ikon belajar masuk; tajuk FUN!",
+   "changed": false
+  },
+  {
+   "n": 4,
+   "t": 11.3,
+   "line": "Kenalkan, AMINA",
+   "visual": "Iris ke latar cerah, logo AMINA masuk",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 15.7,
+   "line": "buat anak-anak rasa seronok nak belajar",
+   "visual": "Telefon skrin Utama, Cikgu Amina & Noori di sisi",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 20.4,
+   "line": "silibus KAFA ataupun",
+   "visual": "Kad Fokus Silibus KAFA + chip ATAU",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 24.7,
+   "line": "mengikut tahap pembelajaran mereka",
+   "visual": "Kad Fardu Ain + kad Tahap 3 sebenar",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 31.8,
+   "line": "bertanya soalan secara terus dengan Cikgu Amina",
+   "visual": "Chat sebenar: soalan + jawapan Cikgu Amina",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 35.0,
+   "line": "mengaji dan menghafal surah pun boleh",
+   "visual": "Telefon skrin Quran, scroll perlahan",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 40.6,
+   "line": "dengar bacaan, berlatih, maklum balas",
+   "visual": "Kad ayat asal + waveform + 3 langkah",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 43.8,
+   "line": "kuiz interaktif",
+   "visual": "Soalan kuiz sebenar, jawapan D menyala",
+   "changed": false
+  },
+  {
+   "n": 12,
+   "t": 45.0,
+   "line": "video pembelajaran",
+   "visual": "Kad ikon Video Pembelajaran (tiada screenshot)",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 46.8,
+   "line": "ganjaran menarik",
+   "visual": "Lencana 6 Noor + bintang kuiz sebenar",
+   "changed": false
+  },
+  {
+   "n": 14,
+   "t": 51.1,
+   "line": "Noori membesar seiring pembelajaran",
+   "visual": "Noori besar + baris Benih ke Bercahaya",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 57.0,
+   "line": "Ibu bapa pun boleh pantau perkembangan anak",
+   "visual": "Kad kemajuan sebenar: modul, tahap, kuiz",
+   "changed": false
+  },
+  {
+   "n": 16,
+   "t": 60.5,
+   "line": "Mulakan dengan 10 minit sehari",
+   "visual": "Jam bulat mengisi ke 10 MINIT",
+   "changed": false
+  },
+  {
+   "n": 17,
+   "t": 64.3,
+   "line": "rutin pembelajaran agama yang menyeronokkan",
+   "visual": "10 MINIT SEHARI + app, Cikgu Amina & Noori",
+   "changed": false
+  },
+  {
+   "n": 18,
+   "t": 70.0,
+   "line": "Jom jadikan masa skrin anak lebih bermakna bersama AMINA",
+   "visual": "End card: logo, CTA, lencana Google Play + App Store",
+   "changed": true
+  }
+ ]
+}

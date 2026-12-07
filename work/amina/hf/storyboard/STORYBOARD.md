@@ -1,7 +1,7 @@
-# AMINA Promo 9:16 (v1)
+# AMINA Promo 9:16 (v2)
 
-![storyboard](storyboard_v1_p1.jpg)
-![storyboard](storyboard_v1_p2.jpg)
+![storyboard](storyboard_v2_p1.jpg)
+![storyboard](storyboard_v2_p2.jpg)
 
 | # | Masa | Ayat VO | Visual | Status |
 |---|---|---|---|---|
@@ -22,4 +22,4 @@
 | 15 | 0:57.0 | Ibu bapa pun boleh pantau perkembangan anak | Kad kemajuan sebenar: modul, tahap, kuiz | ok |
 | 16 | 1:00.5 | Mulakan dengan 10 minit sehari | Jam bulat mengisi ke 10 MINIT | ok |
 | 17 | 1:04.3 | rutin pembelajaran agama yang menyeronokkan | 10 MINIT SEHARI + app, Cikgu Amina & Noori | ok |
-| 18 | 1:10.0 | Jom jadikan masa skrin anak lebih bermakna bersama AMINA | End card: logo, CTA, amina.qof.digital | ok |
+| 18 | 1:10.0 | Jom jadikan masa skrin anak lebih bermakna bersama AMINA | End card: logo, CTA, lencana Google Play + App Store | diubah |

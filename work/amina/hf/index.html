@@ -229,7 +229,10 @@
         <img id="no10" class="abs" src="assets/img/noori.png" style="left: 730px; top: 840px; width: 260px; filter: drop-shadow(0 20px 40px rgba(78,23,71,.3))" />
         <div id="cta" class="chip" style="top: 1270px; font-size: 52px; letter-spacing: 0.03em; background: linear-gradient(90deg, #7c3fc4, #4e1747); color: #fff;
              padding: 24px 54px; box-shadow: 0 20px 50px rgba(78,23,71,.4)">MUAT TURUN <span style="color: #f4c24d">AMINA</span> SEKARANG</div>
-        <div id="web" class="abs fx ctr plum" style="top: 1405px; font-size: 50px; font-weight: 600">amina.qof.digital</div>
+        <div id="stores" class="abs" style="left: 0; top: 1408px; width: 1080px; display: flex; justify-content: center; gap: 30px">
+          <img id="bgp" src="assets/img/badge_gplay.png" style="height: 100px" />
+          <img id="bas" src="assets/img/badge_appstore.svg" style="height: 100px" />
+        </div>
         <div id="shine" class="full"></div>
       </div></div>
 
@@ -505,7 +508,8 @@
       FLOAT($("no10"), 67.3, 70.4, 16, 1.4);
       POP($("cta"), 67.0, 0.6, 0.4);
       tl.to($("cta"), { scale: 1.05, duration: 0.5, repeat: 5, yoyo: true, ease: "sine.inOut" }, 67.6);
-      IN($("web"), 67.3, { y: 30 }, 0.35);
+      POP($("bgp"), 67.3, 0.6, 0.38);
+      POP($("bas"), 67.45, 0.6, 0.38);
       [[300, 170, 0.45], [800, 150, 0.6], [760, 430, 0.35], [280, 420, 0.3]].forEach(([x, y, s], i) => {
         $("shine").insertAdjacentHTML("beforeend", sparkle(x, y, s));
         const el = $("shine").lastElementChild; POP(el, 69.5 + i * 0.12, 0.1, 0.35); tl.to(el, { rotation: 45, scale: 0.8, duration: 0.5, repeat: 1, yoyo: true }, 69.9 + i * 0.12);
