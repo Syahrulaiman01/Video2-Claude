@@ -211,7 +211,7 @@ export const S06Ecosystem: React.FC = () => {
         })}
       </div>
 
-      <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: "50% 75%" }}>
+      <AbsoluteFill style={{ transform: `scale(${0.88 * push})`, transformOrigin: "50% 440px" }}>
         <Connectors
           links={[
             { d: "M 620 450 V 1550", start: T_B + 0.2, len: 1100 },

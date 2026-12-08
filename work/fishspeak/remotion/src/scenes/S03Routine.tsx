@@ -96,7 +96,7 @@ const FeedPlan: React.FC<{ at: number; out: number }> = ({ at, out }) => {
       style={{
         position: "absolute",
         left: 190,
-        top: 1290,
+        top: 1250,
         width: 700,
         padding: "26px 32px",
         borderRadius: 36,
@@ -303,9 +303,9 @@ export const S03Routine: React.FC = () => {
       {[10.05, 10.55, 11.05].map((d, i) => (
         <RippleRings key={i} start={d} cx={440 + i * 100} cy={1180} rings={3} maxR={220} duration={1.3} color="#FFFFFF" width={3} />
       ))}
-      <Chip icon="thermo" label="Suhu" at={VO.pagi + 0.55} x={250} y={1400} out={T_NOON - 0.3} />
-      <Chip icon="ph" label="pH" at={VO.pagi + 0.85} x={540} y={1450} out={T_NOON - 0.3} />
-      <Chip icon="oxygen" label="Oksigen" at={VO.pagi + 1.15} x={830} y={1400} out={T_NOON - 0.3} />
+      <Chip icon="thermo" label="Suhu" at={VO.pagi + 0.55} x={250} y={1320} out={T_NOON - 0.3} />
+      <Chip icon="ph" label="pH" at={VO.pagi + 0.85} x={540} y={1370} out={T_NOON - 0.3} />
+      <Chip icon="oxygen" label="Oksigen" at={VO.pagi + 1.15} x={830} y={1320} out={T_NOON - 0.3} />
 
       {/* afternoon: feeding */}
       <Pellets from={T_NOON + 0.3} to={T_NIGHT - 0.6} />

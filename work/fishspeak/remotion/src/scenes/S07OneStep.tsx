@@ -10,11 +10,11 @@ import { Particles } from "../components/Particles";
 const MORPH = VO.ubah + 0.25; // notebook → digital
 const PATH_IN = VO.mula2 - 0.05;
 const STEPS = [
-  { n: "01", label: "Pantau air", at: VO.langkah - 0.15, x: 270, y: 1170 },
-  { n: "02", label: "Urus makanan", at: VO.langkah + 0.3, x: 690, y: 1310 },
-  { n: "03", label: "Rekod farm", at: VO.langkah + 0.7, x: 330, y: 1480 },
+  { n: "01", label: "Pantau air", at: VO.langkah - 0.15, x: 270, y: 1040 },
+  { n: "02", label: "Urus makanan", at: VO.langkah + 0.3, x: 690, y: 1180 },
+  { n: "03", label: "Rekod farm", at: VO.langkah + 0.7, x: 330, y: 1350 },
 ];
-const PATH = "M 150 1060 C 260 1060, 220 1170, 270 1170 S 560 1250, 690 1310 S 520 1460, 330 1480";
+const PATH = "M 150 930 C 260 930, 220 1040, 270 1040 S 560 1120, 690 1180 S 520 1330, 330 1350";
 
 /** Hand-drawn style notebook (the traditional way). */
 const Notebook: React.FC<{ draw: number }> = ({ draw }) => (

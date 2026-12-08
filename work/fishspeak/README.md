@@ -8,6 +8,7 @@ Output: `output/FishSpeak_BrandAwareness_9x16.mp4`
 
 ```bash
 python3 scripts/prep_assets.py      # crops products/logo from the supplied images → remotion/public
+python3 scripts/make_captions.py    # subtitles: original script wording + VO word timings → remotion/src/captions.ts
 python3 scripts/make_audio.py       # VO + synthesised score + SFX → remotion/public/mix.wav (−14 LUFS)
 cd remotion && npm install && npm run render
 ```
@@ -30,7 +31,7 @@ Preview: `cd remotion && npm run studio`.
 ## Reusable components (`remotion/src/components`)
 `theme.ts` (brand colours, easing, safe area) · `KineticText` / `Kicker` · `GlassCard` / `ProductCard` · bento grid + `Connectors` / `Node` ·
 `DayTimeline` + `AnalogClock` · `RippleReveal` / `RippleRings` · `RegionHighlight` (dashboard + chat highlights) · `PondScene` · `Particles` · `Icons` ·
-`SignatureOutro` (reuse unchanged at the end of future FishSpeak videos).
+`Subtitles` (navy pill above the bottom UI zone, spoken word lit cyan) · `SignatureOutro` (reuse unchanged at the end of future FishSpeak videos).
 
 ## Asset notes
 - Products, dashboard and WhatsApp chat are cropped from the supplied lineup image (only source available); only the white

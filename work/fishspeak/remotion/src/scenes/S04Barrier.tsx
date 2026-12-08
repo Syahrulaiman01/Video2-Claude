@@ -13,7 +13,7 @@ const ITEMS: { icon: IconName; label: string; cx: number; cy: number; rot: numbe
   { icon: "calc", label: "Kalkulator", cx: 560, cy: 1060, rot: -8 },
   { icon: "clipboard", label: "Rekod farm", cx: 190, cy: 1300, rot: 12 },
   { icon: "sensor", label: "Peranti", cx: 860, cy: 1240, rot: -20 },
-  { icon: "phone", label: "Telefon", cx: 520, cy: 1460, rot: 22 },
+  { icon: "phone", label: "Telefon", cx: 520, cy: 1380, rot: 22 },
 ];
 const SNAP = VO.mula1 - 0.1; // magnetic alignment on "mula"
 
