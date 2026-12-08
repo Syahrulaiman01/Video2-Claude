@@ -2,3 +2,5 @@ work/**/*.wav
 work/**/node_modules/
 work/**/stems/
 work/**/.hyperframes/
+work/**/out/
+work/**/storyboard/frames/
