@@ -35,8 +35,8 @@ Preview: `cd remotion && npm run studio`.
 ## Asset notes
 - Products, dashboard and WhatsApp chat are cropped from the supplied lineup image (only source available); only the white
   background around each product was made transparent. No product, screen or reading was redrawn or altered.
-- Logo: the supplied screenshot was cropped to remove its edges (phone number / side text) and the outer black background was
-  made transparent. Colours, type and proportions are untouched.
+- Logo: `src/logo_v2.webp` (supplied on white). Cropped to the artwork; only the outer white background was made transparent.
+  Colours, type and proportions are untouched. In the dark reveal scene it sits on a white brand plate.
 - No farm photography was supplied, so pond/farm scenes are illustrated (`PondScene`). To use real photos, swap the
   `<PondScene>` in scenes 01–03 for an `<Img>` with the same push-in/parallax transforms.
 - Music and SFX are synthesised in code (`scripts/make_audio.py`); the VO is the supplied file, level-matched only.

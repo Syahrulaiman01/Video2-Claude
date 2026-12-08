@@ -55,6 +55,8 @@ for k, b in boxes.items():
 L.crop((398, 520, 850, 785)).resize((452 * 4, 265 * 4), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 70, 2)).save(f"{OUT}/dash_screen.png")
 L.crop((1072, 492, 1280, 822)).resize((208 * 5, 330 * 5), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 70, 2)).save(f"{OUT}/wa_screen.png")
 
-G = Image.open(f"{P}/src/logo_src.webp").convert("RGB")
-G = G.crop((30, 40, 820, 790))  # drop the screenshot edges (phone number / side text)
-cutout(G, 40, 2, "logo", light=False)
+# Logo v2 (supplied on white): crop to the artwork with a margin, make only the white background
+# (outside only) transparent. Artwork pixels untouched.
+G = Image.open(f"{P}/src/logo_v2.webp").convert("RGB")
+G = G.crop((327, 46, 1643, 1308))
+cutout(G, 246, 1, "logo")

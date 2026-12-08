@@ -5,7 +5,7 @@ import { useTime } from "./Scene";
 import { RippleRings } from "./WaterRipple";
 import { Particles } from "./Particles";
 
-const LOGO_AR = 1500 / 1580;
+const LOGO_AR = 1262 / 1316; // logo.png height / width
 
 /**
  * FishSpeak Signature Outro — reuse unchanged at the end of every FishSpeak video.

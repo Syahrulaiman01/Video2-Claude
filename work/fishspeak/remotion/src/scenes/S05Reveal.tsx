@@ -24,7 +24,7 @@ export const S05Reveal: React.FC = () => {
   const move = tween(t, [ECO, ECO + 0.6], [0, 1], EASE_IN_OUT);
   const exit = tween(t, [26.05, 26.55], [0, 1], EASE_IN_OUT);
   const shine = tween(t, [VO.fishspeak1 - 0.05, VO.fishspeak1 + 0.6], [-0.3, 1.3]);
-  const logoW = interpolate(move, [0, 1], [760, 380]);
+  const logoW = interpolate(move, [0, 1], [640, 300]);
   const logoY = interpolate(move, [0, 1], [960, 760]);
   const hubY = logoY;
   return (
@@ -93,14 +93,24 @@ export const S05Reveal: React.FC = () => {
           style={{
             position: "absolute",
             left: 540 - logoW / 2,
-            top: logoY - (logoW * 1500) / 1580 / 2,
+            top: logoY - (logoW * 1262) / 1316 / 2,
             width: logoW,
             opacity: interpolate(logoP, [0, 0.3], [0, 1], { extrapolateRight: "clamp" }),
             transform: `scale(${interpolate(logoP, [0, 1], [0.7, 1])})`,
             filter: `blur(${interpolate(logoP, [0, 0.5], [16, 0], { extrapolateRight: "clamp" })}px) drop-shadow(0 0 40px rgba(0,212,239,0.45))`,
           }}
         >
-          <Img src={staticFile("logo.png")} style={{ width: "100%", display: "block" }} />
+          {/* white brand plate: the logo artwork is made for a light background */}
+          <div
+            style={{
+              position: "absolute",
+              inset: "-9% -9%",
+              borderRadius: logoW * 0.12,
+              background: "linear-gradient(155deg, #FFFFFF 0%, #F4FAFF 60%, #E5F5FF 100%)",
+              boxShadow: "0 30px 80px rgba(0,0,0,0.35), 0 0 0 2px rgba(255,255,255,0.6), 0 0 70px rgba(0,212,239,0.45)",
+            }}
+          />
+          <Img src={staticFile("logo.png")} style={{ width: "100%", display: "block", position: "relative" }} />
           <div
             style={{
               position: "absolute",
