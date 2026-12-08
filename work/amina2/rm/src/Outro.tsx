@@ -42,7 +42,7 @@ export const AminaSignatureOutro: React.FC<OutroProps> = ({
         style={{ left: 540 - 269, top: 330, opacity: Math.min(1, lg * 1.5), transform: `scale(${0.4 + 0.6 * lg + shine * 0.04 - (shine > 0.99 ? 0 : 0)})` }} />
       {/* Cikgu Amina enters from the left */}
       <Img src={staticFile("img/amina_model.png")}
-        style={{ position: "absolute", left: 0, top: 760, height: 660, transform: `translateX(${(1 - am) * -520}px) translateY(${bob2}px)`, opacity: Math.min(1, am * 2),
+        style={{ maskImage: "linear-gradient(to bottom, #000 72%, transparent 98%)", WebkitMaskImage: "linear-gradient(to bottom, #000 72%, transparent 98%)", position: "absolute", left: 0, top: 760, height: 660, transform: `translateX(${(1 - am) * -520}px) translateY(${bob2}px)`, opacity: Math.min(1, am * 2),
           filter: "drop-shadow(0 24px 40px rgba(10,2,30,0.55))" }} />
       {/* Noori bounces in from the right */}
       <Img src={staticFile("img/noori_model.png")}

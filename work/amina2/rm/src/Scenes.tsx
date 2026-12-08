@@ -194,7 +194,7 @@ export const S34: React.FC<{ t: number }> = ({ t }) => {
         </div>
       </div>
       {/* Cikgu Amina (model) beside the phone during the reveal */}
-      <Img src={staticFile("img/amina_model.png")} style={{ position: "absolute", left: -40, top: 1000, height: 640, opacity: Math.min(1, am * 2) * (1 - amOut),
+      <Img src={staticFile("img/amina_model.png")} style={{ maskImage: "linear-gradient(to bottom, #000 72%, transparent 98%)", WebkitMaskImage: "linear-gradient(to bottom, #000 72%, transparent 98%)", position: "absolute", left: -40, top: 1000, height: 640, opacity: Math.min(1, am * 2) * (1 - amOut),
         transform: `translateX(${(1 - am) * -400 - amOut * 400}px)`, filter: "drop-shadow(0 20px 40px rgba(10,2,30,0.5))" }} />
       {[[860, 760, 60], [930, 1120, 40], [180, 820, 46]].map(([sx, sy, s], i) => (
         <Sparkle key={i} x={sx} y={sy} size={s} rot={t * 50 + i * 40} opacity={lg * (1 - lin(t, 18.8, 19.2, 0, 1)) * (0.6 + 0.4 * Math.sin(t * 4 + i))} />
@@ -409,7 +409,7 @@ export const S7: React.FC<{ t: number }> = ({ t }) => {
       <Center top={1220}><Word t={t} at={42.7} size={108} color={C.gold}>10 MINIT SEHARI</Word></Center>
       <Center top={1350}><Word t={t} at={43.96} size={70}>belajar bersama</Word></Center>
       {/* gentle company: books, stars, Cikgu Amina and Noori */}
-      <Img src={staticFile("img/amina_model.png")} style={{ position: "absolute", left: -30, top: 330, height: 420, opacity: ch, transform: `translateX(${(1 - ch) * -300}px) translateY(${Math.sin(t * 1.6) * 8}px)` }} />
+      <Img src={staticFile("img/amina_model.png")} style={{ maskImage: "linear-gradient(to bottom, #000 72%, transparent 98%)", WebkitMaskImage: "linear-gradient(to bottom, #000 72%, transparent 98%)", position: "absolute", left: -30, top: 330, height: 420, opacity: ch, transform: `translateX(${(1 - ch) * -300}px) translateY(${Math.sin(t * 1.6) * 8}px)` }} />
       <Img src={staticFile("img/noori_model.png")} style={{ position: "absolute", left: 830, top: 420, height: 250, opacity: ch, transform: `translateX(${(1 - ch) * 300}px) translateY(${Math.sin(t * 2 + 1) * 10}px)` }} />
       {[[150, 1120, 40], [930, 1130, 50], [200, 260, 30], [880, 300, 36]].map(([x, y, s], i) => (
         <Sparkle key={i} x={x} y={y} size={s} rot={t * 25 + i * 20} opacity={c * (0.5 + 0.5 * Math.sin(t * 2 + i))} />
