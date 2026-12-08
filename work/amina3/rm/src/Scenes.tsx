@@ -346,18 +346,51 @@ export const S5: React.FC<{ t: number }> = ({ t }) => {
         <div style={{ opacity: intro * (1 - lin(t, f1 - 0.4, f1 - 0.1, 0, 1)), fontFamily: FONT_HEAD, fontWeight: 600, fontSize: 84, color: C.lav }}>Mulakan dengan</div>
         <div style={{ opacity: intro * (1 - lin(t, f1 - 0.4, f1 - 0.1, 0, 1)), fontFamily: FONT_HEAD, fontWeight: 700, fontSize: 120, color: C.gold }}>perkara kecil</div>
       </Line>
-      {/* 1 MENGENAL ALLAH: quiz dashboard + example quiz question */}
-      <div style={{ position: "absolute", inset: 0, perspective: 1600, opacity: 1 - out1 }}>
-        <div style={{ position: "absolute", left: 540 - PW / 2 - 10 - out1 * 600, top: 470 + (1 - p1) * 900,
-          transform: `rotateY(${(1 - p1) * -55 + 12 * (1 - outline)}deg) rotateX(${(1 - p1) * 25}deg)`, transformStyle: "preserve-3d" }}>
-          <Phone screen="screen_kuiz.jpg" width={PW} glow={false} style={{ position: "relative" }} />
-          {/* external golden outline around the Mengenal Allah card (UI untouched) */}
-          <div style={{ position: "absolute", left: PW * 0.03 + PW * 0.03 - 8, top: PW * 0.03 + PW * 1.017 - 8, width: PW * 0.448 + 16, height: PW * 0.543 + 16, borderRadius: 26,
-            border: `5px solid ${C.gold}`, boxShadow: `0 0 ${30 * outline}px ${C.gold}`, opacity: outline, transform: `scale(${1.15 - 0.15 * outline})` }} />
-        </div>
-        <div style={{ position: "absolute", left: 600, top: 980, width: 440, opacity: q, transform: `translateX(${(1 - q) * 200}px) rotate(${4 - 4 * q}deg)` }}>
-          <Img src={staticFile("img/question.jpg")} style={{ width: 440, borderRadius: 28, boxShadow: "0 30px 70px rgba(0,0,0,0.55), 0 0 0 3px rgba(255,211,78,0.7)" }} />
-        </div>
+      {/* 1 MENGENAL ALLAH: creation motif - sun, moon and stars orbit a geometric star of light (own motion graphics) */}
+      <div style={{ position: "absolute", inset: 0, opacity: Math.min(1, p1 * 1.4) * (1 - out1) }}>
+        {/* night sky field */}
+        {Array.from({ length: 70 }).map((_, i) => {
+          const tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 1.5 + i * 1.7));
+          return <div key={i} style={{ position: "absolute", left: rand(i + 200) * 1080, top: 420 + rand(i + 300) * 1100, width: 3 + rand(i) * 4, height: 3 + rand(i) * 4, borderRadius: "50%",
+            background: "#fff", opacity: tw * lin(t, f1 - 0.5 + rand(i) * 0.8, f1 + rand(i) * 0.8, 0, 1) }} />;
+        })}
+        {/* orbits */}
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          {[230, 330, 420].map((r, i) => <circle key={r} cx={540} cy={960} r={r} fill="none" stroke={i === 1 ? C.gold : C.lav} strokeWidth={2} strokeDasharray={i === 1 ? "none" : "6 14"}
+            opacity={0.45 * lin(t, f1 - 0.4 + i * 0.15, f1 + 0.3 + i * 0.15, 0, 1)} />)}
+        </svg>
+        {/* central 8-point star of light, unfolding */}
+        {(() => {
+          const k = lin(t, f1 - 0.3, f1 + 0.6, 0, 1, ease), spin = (t - f1) * 12;
+          return <div style={{ position: "absolute", left: 540 - 140, top: 960 - 140, width: 280, height: 280, transform: `scale(${0.3 + 0.7 * k}) rotate(${spin}deg)`, opacity: k }}>
+            <svg width={280} height={280} viewBox="-140 -140 280 280">
+              <defs><radialGradient id="core"><stop offset="0" stopColor="#fff8dc" /><stop offset="0.5" stopColor={C.gold} /><stop offset="1" stopColor={C.gold} stopOpacity={0} /></radialGradient></defs>
+              <circle r={130} fill="url(#core)" opacity={0.35} />
+              <rect x={-70} y={-70} width={140} height={140} fill="none" stroke={C.gold} strokeWidth={5} />
+              <rect x={-70} y={-70} width={140} height={140} fill="none" stroke={C.gold} strokeWidth={5} transform="rotate(45)" />
+              <circle r={44} fill="none" stroke="#fff6dc" strokeWidth={4} />
+              <circle r={16} fill="#fff6dc" />
+            </svg>
+          </div>;
+        })()}
+        {/* sun, moon and a star travelling on their orbits */}
+        {[
+          { r: 230, a0: 0.4, sp: 0.35, el: <div style={{ width: 90, height: 90, borderRadius: "50%", background: "radial-gradient(#fff3b0, #ffb83a)", boxShadow: "0 0 50px #ffcf5a" }} /> },
+          { r: 330, a0: 2.6, sp: -0.25, el: <svg width={90} height={90} viewBox="-45 -45 90 90"><path d="M10 -38 A40 40 0 1 0 10 38 A30 30 0 1 1 10 -38Z" fill="#f4ecff" /></svg> },
+          { r: 420, a0: 4.4, sp: 0.18, el: <Star s={0.8} c="#fff6dc" /> },
+        ].map((o, i) => {
+          const a = o.a0 + (t - f1) * o.sp, k = lin(t, f1 - 0.2 + i * 0.2, f1 + 0.4 + i * 0.2, 0, 1, ease);
+          return <div key={i} style={{ position: "absolute", left: 540 + Math.cos(a) * o.r, top: 960 + Math.sin(a) * o.r, transform: `translate(-50%,-50%) scale(${k})`, opacity: k }}>{o.el}</div>;
+        })}
+        {/* a question mark softly turns into light: learning brings understanding */}
+        {(() => {
+          const qa = lin(t, T.quizQ - 0.5, T.quizQ - 0.1, 0, 1, ease), qb = lin(t, T.quizQ, T.quizQ + 0.5, 0, 1, ease);
+          return <div style={{ position: "absolute", left: 540 - 100, top: 1480, width: 200, height: 200, textAlign: "center" }}>
+            <div style={{ position: "absolute", inset: 0, fontFamily: FONT_HEAD, fontWeight: 700, fontSize: 170, lineHeight: "200px", color: C.lav, opacity: qa * (1 - qb), filter: `blur(${qb * 10}px)` }}>?</div>
+            <div style={{ position: "absolute", left: 100 - 60, top: 100 - 60, width: 120, height: 120, borderRadius: "50%", background: "radial-gradient(#fffbe6, rgba(255,211,78,0.8) 40%, rgba(255,211,78,0) 70%)",
+              opacity: qb, transform: `scale(${0.4 + 0.8 * qb})` }} />
+          </div>;
+        })()}
       </div>
       {/* 2 MEMAHAMI SOLAT: (Cikgu Amina "Solat 5 waktu" screen not supplied) abstract prayer composition */}
       <div style={{ position: "absolute", inset: 0, opacity: solat * (1 - solatOut), clipPath: `circle(${solat * 80}% at 50% 55%)` }}>
@@ -377,24 +410,27 @@ export const S5: React.FC<{ t: number }> = ({ t }) => {
         <div style={{ position: "absolute", left: 540 - 250, top: 1040 - 250, width: 500, height: 500, borderRadius: "50%", border: `4px solid ${C.gold}`,
           opacity: 0.7 * lin(t, T.focus - 0.2, T.focus + 0.2, 0, 1), transform: `scale(${1 + 0.05 * Math.sin(t * 4)})`, boxShadow: `0 0 40px rgba(255,211,78,0.4)` }} />
       </div>
-      {/* 3 MEMBACA AL-QURAN: surah list -> recitation learning, mic + waveform outside the phone */}
+      {/* 3 MEMBACA AL-QURAN: a gold-patterned mushaf on a rehal opens, light rises (no letters drawn), mic + waveform */}
       <div style={{ position: "absolute", inset: 0, opacity: 1 - end3, clipPath: `inset(${(1 - in3) * 50}% 0 ${(1 - in3) * 50}% 0)` }}>
-        <div style={{ position: "absolute", left: 540 - PW / 2 - 10, top: 470, width: PW + PW * 0.06, height: PH, overflow: "hidden", borderRadius: PW * 0.14 }}>
-          <div style={{ position: "absolute", left: -cut * (PW + 40), top: 0 }}><Phone screen="screen_quran.jpg" width={PW} glow={false} style={{ position: "relative" }} /></div>
-          <div style={{ position: "absolute", left: (1 - cut) * (PW + 40), top: 0 }}><Phone screen="screen_ayat.jpg" width={PW} glow={false} style={{ position: "relative" }} /></div>
-        </div>
-        <div style={{ position: "absolute", left: 540 - PW / 2 - 14, top: 466, width: PW + PW * 0.06 + 8, height: PH + 8, borderRadius: PW * 0.15, border: "3px solid rgba(255,211,78,0.6)",
-          boxShadow: "0 0 70px rgba(196,154,245,0.5)" }} />
+        <div style={{ position: "absolute", left: 540 - 380, top: 520, width: 760, height: 760, borderRadius: "50%",
+          background: "radial-gradient(rgba(255,226,150,0.45), rgba(255,211,78,0) 65%)", opacity: cut }} />
+        <Mushaf open={cut} t={t} />
+        {/* light motes rising from the open pages */}
+        {Array.from({ length: 26 }).map((_, i) => {
+          const u = ((t - T.ayat) * (0.35 + rand(i) * 0.3) + rand(i + 40)) % 1;
+          return <div key={i} style={{ position: "absolute", left: 540 + (rand(i + 7) - 0.5) * 360, top: 960 - u * 420, width: 8, height: 8, borderRadius: "50%",
+            background: C.gold, boxShadow: `0 0 14px ${C.gold}`, opacity: cut * (1 - u) * (t > T.ayat ? 1 : 0) }} />;
+        })}
         {(() => {
           const k = lin(t, T.ayat + 0.1, T.ayat + 0.5, 0, 1, ease);
           return <>
-            <div style={{ position: "absolute", left: 60, top: 1000, width: 130, height: 130, borderRadius: "50%", opacity: k, transform: `scale(${0.5 + 0.5 * k})`,
+            <div style={{ position: "absolute", left: 90, top: 1420, width: 130, height: 130, borderRadius: "50%", opacity: k, transform: `scale(${0.5 + 0.5 * k})`,
               background: `linear-gradient(140deg, ${C.lav}, ${C.royal})`, boxShadow: `0 0 0 ${12 + Math.sin(t * 7) * 6}px rgba(196,154,245,0.25)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width={60} height={76} viewBox="0 0 80 100"><rect x={22} y={4} width={36} height={60} rx={18} fill="#fff" /><path d="M10 46 Q10 78 40 78 Q70 78 70 46" stroke="#fff" strokeWidth={7} fill="none" strokeLinecap="round" /><path d="M40 78 V96" stroke="#fff" strokeWidth={7} strokeLinecap="round" /></svg>
             </div>
-            <div style={{ position: "absolute", left: 790, top: 980, display: "flex", gap: 7, alignItems: "center", height: 170, opacity: k }}>
-              {Array.from({ length: 11 }).map((_, i) => <div key={i} style={{ width: 11, borderRadius: 6, background: i % 3 ? C.lav : C.gold,
-                height: 20 + 120 * Math.abs(Math.sin(t * 5 + i * 0.8)) * (0.5 + 0.5 * rand(i)) }} />)}
+            <div style={{ position: "absolute", left: 270, top: 1400, display: "flex", gap: 9, alignItems: "center", height: 170, opacity: k }}>
+              {Array.from({ length: 26 }).map((_, i) => <div key={i} style={{ width: 12, borderRadius: 6, background: i % 3 ? C.lav : C.gold,
+                height: 16 + 120 * Math.abs(Math.sin(t * 5 + i * 0.6)) * (0.35 + 0.65 * rand(i)) }} />)}
             </div>
           </>;
         })()}
@@ -404,6 +440,38 @@ export const S5: React.FC<{ t: number }> = ({ t }) => {
       <Line top={240}><Title t={t} at={f2 - 0.05} exit={f3 - 0.35} size={98} mode="blur" color={C.gold}>MEMAHAMI SOLAT</Title></Line>
       <Line top={240}><Title t={t} at={f3 - 0.05} exit={T.s6 - 0.3} size={90} mode="track">MEMBACA AL-QURAN</Title></Line>
     </AbsoluteFill>
+  );
+};
+
+// mushaf on a rehal (book stand). Pages carry only gold geometric ornament, no script.
+const Mushaf: React.FC<{ open: number; t: number }> = ({ open, t }) => {
+  const W = 230, H = 320, ang = 180 - 160 * open; // left cover swings open
+  const Orn: React.FC = () => (
+    <svg width={W - 40} height={H - 40} viewBox="0 0 190 280" style={{ position: "absolute", left: 20, top: 20 }}>
+      <rect x={4} y={4} width={182} height={272} rx={6} fill="none" stroke={C.gold} strokeWidth={3} />
+      <rect x={14} y={14} width={162} height={252} rx={4} fill="none" stroke="rgba(201,162,74,0.6)" strokeWidth={2} />
+      <g transform="translate(95 140)"><rect x={-34} y={-34} width={68} height={68} fill="none" stroke={C.gold} strokeWidth={3} /><rect x={-34} y={-34} width={68} height={68} fill="none" stroke={C.gold} strokeWidth={3} transform="rotate(45)" /><circle r={14} fill={C.gold} opacity={0.7} /></g>
+    </svg>
+  );
+  return (
+    <div style={{ position: "absolute", left: 540 - W, top: 700, width: W * 2, height: H + 200, perspective: 1400, transform: `translateY(${Math.sin(t * 1.2) * 6}px)` }}>
+      {/* rehal: crossed wooden stand */}
+      <svg width={W * 2 + 120} height={300} viewBox="0 0 580 300" style={{ position: "absolute", left: -60, top: H - 110 }}>
+        <path d="M60 40 L520 260 M520 40 L60 260" stroke="#8a5a2b" strokeWidth={26} strokeLinecap="round" />
+        <path d="M60 40 L520 260 M520 40 L60 260" stroke="#b07a3f" strokeWidth={10} strokeLinecap="round" />
+      </svg>
+      {/* right page (static) */}
+      <div style={{ position: "absolute", left: W, top: 0, width: W, height: H, background: "#fbf3df", borderRadius: "4px 12px 12px 4px", boxShadow: "0 20px 50px rgba(0,0,0,0.5)", transform: "rotateX(18deg)" }}><Orn /></div>
+      {/* left half: cover swinging to reveal the page */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: "rotateX(18deg)", transformStyle: "preserve-3d" }}>
+        <div style={{ position: "absolute", inset: 0, background: "#fbf3df", borderRadius: "12px 4px 4px 12px", boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}><Orn /></div>
+        <div style={{ position: "absolute", left: W, top: 0, width: W, height: H, transformOrigin: "0% 50%", transform: `rotateY(${-ang}deg)`, backfaceVisibility: "hidden",
+          background: "linear-gradient(140deg, #5b2a9e, #2c1450)", borderRadius: "4px 12px 12px 4px", border: `3px solid ${C.gold}` }}>
+          <svg width={W} height={H} viewBox="0 0 230 320"><g transform="translate(115 160)"><rect x={-48} y={-48} width={96} height={96} fill="none" stroke={C.gold} strokeWidth={4} /><rect x={-48} y={-48} width={96} height={96} fill="none" stroke={C.gold} strokeWidth={4} transform="rotate(45)" /><circle r={22} fill="none" stroke={C.gold} strokeWidth={3} /></g></svg>
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: W - 3, top: 0, width: 6, height: H, background: "#c9a24a", transform: "rotateX(18deg)" }} />
+    </div>
   );
 };
 

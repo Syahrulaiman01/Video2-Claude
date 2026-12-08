@@ -1,6 +1,6 @@
 {
  "title": "AMINA — Bekalan Sepanjang Hidup",
- "version": 2,
+ "version": 3,
  "frames": [
   {
    "n": 1,
@@ -28,7 +28,7 @@
    "t": 8.3,
    "line": "…pandai membaca",
    "visual": "MEMBACA: huruf naik dari buku terbuka",
-   "changed": true
+   "changed": false
   },
   {
    "n": 5,
@@ -90,15 +90,15 @@
    "n": 13,
    "t": 27.0,
    "line": "Belajar mengenal Allah…",
-   "visual": "Skrin Kuiz sebenar masuk 3D, garis emas luar pada kad Mengenal Allah",
+   "visual": "Grafik sendiri: langit penciptaan — matahari, bulan, bintang beredar sekeliling bintang geometri bercahaya",
    "changed": true
   },
   {
    "n": 14,
    "t": 28.15,
    "line": "…(mengenal Allah)",
-   "visual": "Contoh soalan kuiz sebenar muncul di sisi",
-   "changed": false
+   "visual": "Tanda soal lembut bertukar jadi cahaya (faham), orbit terus bergerak",
+   "changed": true
   },
   {
    "n": 15,
@@ -111,8 +111,8 @@
    "n": 16,
    "t": 30.7,
    "line": "…membaca Al-Quran",
-   "visual": "Skrin senarai surah → skrin bacaan (match cut), mikrofon + gelombang di luar UI",
-   "changed": false
+   "visual": "Grafik sendiri: mushaf berkulit corak emas di atas rehal terbuka, cahaya naik (tiada huruf), mikrofon + gelombang",
+   "changed": true
   },
   {
    "n": 17,
