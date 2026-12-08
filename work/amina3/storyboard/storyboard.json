@@ -1,0 +1,160 @@
+{
+ "title": "AMINA — Bekalan Sepanjang Hidup",
+ "version": 2,
+ "frames": [
+  {
+   "n": 1,
+   "t": 1.5,
+   "line": "Anak kita makin hari makin pandai…",
+   "visual": "Kamera terbang 3D melalui buku, nombor, huruf, pensel, bintang",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 2.7,
+   "line": "(jeda)",
+   "visual": "FREEZE: semua objek berhenti, skrin malap, impak lembut + senyap",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 4.9,
+   "line": "Tapi… macam mana pula dengan ilmu agama dia?",
+   "visual": "TAPI… lalu ILMU AGAMA? besar, putih + sorotan emas, push-in",
+   "changed": false
+  },
+  {
+   "n": 4,
+   "t": 8.3,
+   "line": "…pandai membaca",
+   "visual": "MEMBACA: huruf naik dari buku terbuka",
+   "changed": true
+  },
+  {
+   "n": 5,
+   "t": 9.0,
+   "line": "…mengira",
+   "visual": "MENGIRA: nombor berputar lalu 'kunci' jadi huruf",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 10.5,
+   "line": "…bercakap bahasa Inggeris",
+   "visual": "BAHASA INGGERIS: bubble dibuka dengan mask",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 12.4,
+   "line": "Tapi dalam kesibukan tu…",
+   "visual": "Jam laju, kalendar terkoyak, jadual harian — masa makin pantas",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 15.9,
+   "line": "…luangkan masa belajar agama bersama",
+   "visual": "Semua perlahan & gelap, ibu + anak berkongsi buku dalam cahaya lampu hangat",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 18.5,
+   "line": "Sedangkan ilmu agama itulah…",
+   "visual": "Laluan emas: kanak-kanak → remaja → dewasa → warga emas, kamera bergerak perlahan",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 20.9,
+   "line": "…bekalan dia sepanjang hidup",
+   "visual": "BEKALAN SEPANJANG HIDUP bercahaya emas, sejadah & kitab di sepanjang laluan",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 22.4,
+   "line": "Tak perlu tunggu anak besar…",
+   "visual": "Lebih cerah: jam besar, TAK PERLU TUNGGU",
+   "changed": false
+  },
+  {
+   "n": 12,
+   "t": 24.9,
+   "line": "…ada masa lapang",
+   "visual": "Bingkai jam jadi cincin emas: MULA HARI INI + partikel",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 27.0,
+   "line": "Belajar mengenal Allah…",
+   "visual": "Skrin Kuiz sebenar masuk 3D, garis emas luar pada kad Mengenal Allah",
+   "changed": true
+  },
+  {
+   "n": 14,
+   "t": 28.15,
+   "line": "…(mengenal Allah)",
+   "visual": "Contoh soalan kuiz sebenar muncul di sisi",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 29.1,
+   "line": "…memahami solat",
+   "visual": "ABSTRAK (skrin 'Solat 5 waktu' tiada): sejadah emas + 5 waktu solat + cincin fokus",
+   "changed": false
+  },
+  {
+   "n": 16,
+   "t": 30.7,
+   "line": "…membaca Al-Quran",
+   "visual": "Skrin senarai surah → skrin bacaan (match cut), mikrofon + gelombang di luar UI",
+   "changed": false
+  },
+  {
+   "n": 17,
+   "t": 32.8,
+   "line": "Dengan AMINA, kita boleh…",
+   "visual": "Skrin home + sapuan cahaya, Cikgu Amina dari kiri, Noori melantun",
+   "changed": false
+  },
+  {
+   "n": 18,
+   "t": 34.3,
+   "line": "…mulakan perjalanan tu bersama-sama",
+   "visual": "Jalur Perjalanan Noori sebenar menyala satu-satu + MULA BERSAMA AMINA",
+   "changed": false
+  },
+  {
+   "n": 19,
+   "t": 37.9,
+   "line": "…bukan sekadar untuk lulus peperiksaan",
+   "visual": "Kertas peperiksaan, topi graduasi, bintang terapung",
+   "changed": false
+  },
+  {
+   "n": 20,
+   "t": 40.9,
+   "line": "…tapi untuk menjalani kehidupan",
+   "visual": "Objek larut jadi partikel emas → laluan bercahaya, UNTUK MENJALANI KEHIDUPAN",
+   "changed": false
+  },
+  {
+   "n": 21,
+   "t": 43.0,
+   "line": "(outro)",
+   "visual": "Logo + Cikgu Amina kiri + Noori kanan + tagline",
+   "changed": false
+  },
+  {
+   "n": 22,
+   "t": 45.6,
+   "line": "(outro, chime)",
+   "visual": "Badge Google Play & App Store + Jom Muat Turun AMINA, hold",
+   "changed": false
+  }
+ ]
+}
