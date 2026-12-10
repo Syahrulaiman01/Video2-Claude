@@ -200,6 +200,7 @@ for lst in (TT["MD"], TT["XD"], TT["WD"]):
     for at in lst[1:]: sfx.add(swish(0.4), at - 0.15, -15); sfx.add(tick(), at, -22)
 for at in [TT["final1"], TT["final1"] + 0.15]: sfx.add(swish(0.4), at - 0.1, -17)
 sfx.add(swish(0.5), TT["outroLogo"] - 0.1, -16)
+for at in [TT["info1"], TT["info2"]]: sfx.add(swish(0.4), at - 0.1, -19)
 
 # ---------------- mix ----------------
 # sidechain pump on music/bass from the kick grid

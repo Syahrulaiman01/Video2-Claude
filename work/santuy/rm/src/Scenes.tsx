@@ -25,6 +25,41 @@ const Line: React.FC<{ t: number; at: number; x: number; y: number; w: number; h
     transformOrigin: from === "left" ? "0 50%" : "100% 50%", boxShadow: `0 0 18px ${color}` }} />;
 };
 
+// ---------- event details bar: date | time | venue (text exactly as supplied) ----------
+export const EVENT = [
+  { icon: "date", text: "Selasa, 15 Disember 2026" },
+  { icon: "time", text: "10.00 – 12.00 malam" },
+  { icon: "venue", text: "TLKB Metropolitan Kepong" },
+] as const;
+const Icon: React.FC<{ kind: string; size: number }> = ({ kind, size }) => {
+  const st = { stroke: C.white, strokeWidth: 2.2, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24">
+      {kind === "date" && <><rect x="3" y="5" width="18" height="16" rx="2" {...st} /><path d="M3 10h18M8 3v4M16 3v4" {...st} /></>}
+      {kind === "time" && <><circle cx="12" cy="12" r="9" {...st} /><path d="M12 7v5l3 2" {...st} /></>}
+      {kind === "venue" && <><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" {...st} /><circle cx="12" cy="9.5" r="2.5" {...st} /></>}
+    </svg>
+  );
+};
+export const InfoBar: React.FC<{ t: number; at: number; y: number }> = ({ t, at, y }) => (
+  <div style={{ position: "absolute", left: 0, width: W, top: y, display: "flex", justifyContent: "center", gap: 22 }}>
+    {EVENT.map((e, i) => {
+      const k = lin(t, at + i * 0.12, at + i * 0.12 + 0.55, 0, 1);
+      return (
+        <div key={i} style={{ position: "relative", display: "flex", alignItems: "center", gap: 14, padding: "12px 30px 12px 22px",
+          opacity: k, transform: `translateY(${(1 - k) * 30}px)` }}>
+          <div style={{ position: "absolute", inset: 0, transform: "skewX(-14deg)", background: "linear-gradient(100deg, rgba(61,15,115,0.92), rgba(13,8,22,0.92))",
+            borderLeft: `5px solid ${i === 0 ? C.pink : i === 1 ? C.pinkHot : C.violet}`, boxShadow: "0 12px 30px rgba(0,0,0,0.5)" }} />
+          <div style={{ position: "relative", width: 44, height: 44, borderRadius: "50%", background: C.pink, display: "flex", alignItems: "center", justifyContent: "center",
+            boxShadow: "0 0 16px rgba(255,46,143,0.5)" }}><Icon kind={e.icon} size={26} /></div>
+          <div style={{ position: "relative", fontFamily: DISPLAY, fontWeight: 800, fontStyle: "italic", fontSize: 36, letterSpacing: "0.05em",
+            color: C.white, textTransform: "uppercase", whiteSpace: "nowrap" }}>{e.text}</div>
+        </div>
+      );
+    })}
+  </div>
+);
+
 // ===================== SCENE 1: broadcast opening (0–5) =====================
 export const S1: React.FC<P> = ({ t }) => {
   const slabK = lin(t, 0.15, 1.0, 0, 1);
@@ -109,11 +144,7 @@ export const S2: React.FC<P> = ({ t }) => {
           <Text3D size={150} spacing={0}>VS</Text3D>
         </div>
       </div>
-      <Abs x={W / 2} y={905} center>
-        <Reveal t={t} at={TT.vs + 0.6}><Kicker size={30} color={C.white}>Friendly Match</Kicker></Reveal>
-      </Abs>
-      <Line t={t} at={TT.vs + 0.7} x={470} y={922} w={210} color={C.pink} from="right" />
-      <Line t={t} at={TT.vs + 0.7} x={1240} y={922} w={210} color={C.pink} />
+      <InfoBar t={t} at={TT.info1} y={880} />
     </Cam>
   );
 };
@@ -333,6 +364,7 @@ export const S8: React.FC<P> = ({ t }) => {
           <div style={{ fontFamily: BODY, fontWeight: 700, fontSize: 40, letterSpacing: "0.12em", color: C.pinkHot }}>santuybc.com</div>
         </Reveal>
       </Abs>
+      <InfoBar t={t} at={TT.info2} y={850} />
     </Cam>
   );
 };

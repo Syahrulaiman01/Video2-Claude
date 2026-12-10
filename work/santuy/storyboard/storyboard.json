@@ -1,18 +1,111 @@
-{"title": "Santuy BC vs McMinton BC Opener", "version": 1,
+{
+ "title": "Santuy BC vs McMinton BC Opener",
+ "version": 2,
  "frames": [
-  {"n": 1, "t": 3.2, "line": "Opening hit at 1.0 s, stab at 2.0 s", "visual": "S1: purple/pink geometric panels fly in; SANTUY BC 3D headline + FRIENDLY MATCH plate", "changed": false},
-  {"n": 2, "t": 4.86, "line": "Whoosh", "visual": "Transition style: diagonal pink/violet/black wipe (used on every scene change)", "changed": false},
-  {"n": 3, "t": 8.6, "line": "VS impact at 7.0 s", "visual": "S2: split screen, original logos untouched; SANTUY BC HOME vs McMINTON BC AWAY", "changed": false},
-  {"n": 4, "t": 17.3, "line": "Counters + swishes", "visual": "S3: 8 MATCHES / 32 PLAYERS counters, 4/2/2 category panels, 1 SET • 42 POINTS • NO DEUCE bar", "changed": false},
-  {"n": 5, "t": 19.1, "line": "Category hit at 18.2 s", "visual": "S4: MEN'S DOUBLES headline (then docks to the top bar)", "changed": false},
-  {"n": 6, "t": 21.6, "line": "MD 1", "visual": "Alep Chef / Bader vs Aboy / Syf", "changed": false},
-  {"n": 7, "t": 25.1, "line": "MD 2", "visual": "Ammar Faris / Afizul vs Sandro / Hanafy", "changed": false},
-  {"n": 8, "t": 28.6, "line": "MD 3", "visual": "Fino / Jemi vs Puja / Paen", "changed": false},
-  {"n": 9, "t": 32.1, "line": "MD 4", "visual": "Thani / Fizan vs Sukri / Afif", "changed": false},
-  {"n": 10, "t": 37.4, "line": "XD 1", "visual": "MIXED DOUBLES: Ipin / Fatin vs Ben / Ms Fai", "changed": false},
-  {"n": 11, "t": 40.4, "line": "XD 2", "visual": "Rol / Dalina vs Shibi / Neesa", "changed": false},
-  {"n": 12, "t": 45.4, "line": "WD 1", "visual": "WOMEN'S DOUBLES: Ann / Wani vs Mira / Sha", "changed": false},
-  {"n": 13, "t": 48.5, "line": "WD 2", "visual": "Mimie / Laili Khairul Anuar vs Nunad / Shii (long name auto-sized)", "changed": false},
-  {"n": 14, "t": 55.0, "line": "Build + big hit at 53.5 s", "visual": "S7: both logos, VS, 8 MATCHES. 32 PLAYERS., LET'S PLAY.", "changed": false},
-  {"n": 15, "t": 58.9, "line": "Sonic signature (3 notes + bells)", "visual": "S8: SANTUY logo centre, SANTUY BADMINTON CLUB, santuybc.com", "changed": false}
- ]}
+  {
+   "n": 1,
+   "t": 3.2,
+   "line": "Opening hit at 1.0 s, stab at 2.0 s",
+   "visual": "S1: purple/pink geometric panels fly in; SANTUY BC 3D headline + FRIENDLY MATCH plate",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 4.86,
+   "line": "Whoosh",
+   "visual": "Transition style: diagonal pink/violet/black wipe (used on every scene change)",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 9.0,
+   "line": "VS impact at 7.0 s",
+   "visual": "S2: split screen, original logos untouched; SANTUY BC HOME vs McMINTON BC AWAY; NEW: bar tarikh / masa / tempat di bawah",
+   "changed": true
+  },
+  {
+   "n": 4,
+   "t": 17.3,
+   "line": "Counters + swishes",
+   "visual": "S3: 8 MATCHES / 32 PLAYERS counters, 4/2/2 category panels, 1 SET • 42 POINTS • NO DEUCE bar",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 19.1,
+   "line": "Category hit at 18.2 s",
+   "visual": "S4: MEN'S DOUBLES headline (then docks to the top bar)",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 21.6,
+   "line": "MD 1",
+   "visual": "Alep Chef / Bader vs Aboy / Syf",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 25.1,
+   "line": "MD 2",
+   "visual": "Ammar Faris / Afizul vs Sandro / Hanafy",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 28.6,
+   "line": "MD 3",
+   "visual": "Fino / Jemi vs Puja / Paen",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 32.1,
+   "line": "MD 4",
+   "visual": "Thani / Fizan vs Sukri / Afif",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 37.4,
+   "line": "XD 1",
+   "visual": "MIXED DOUBLES: Ipin / Fatin vs Ben / Ms Fai",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 40.4,
+   "line": "XD 2",
+   "visual": "Rol / Dalina vs Shibi / Neesa",
+   "changed": false
+  },
+  {
+   "n": 12,
+   "t": 45.4,
+   "line": "WD 1",
+   "visual": "WOMEN'S DOUBLES: Ann / Wani vs Mira / Sha",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 48.5,
+   "line": "WD 2",
+   "visual": "Mimie / Laili Khairul Anuar vs Nunad / Shii (long name auto-sized)",
+   "changed": false
+  },
+  {
+   "n": 14,
+   "t": 55.0,
+   "line": "Build + big hit at 53.5 s",
+   "visual": "S7: both logos, VS, 8 MATCHES. 32 PLAYERS., LET'S PLAY.",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 59.0,
+   "line": "Sonic signature (3 notes + bells)",
+   "visual": "S8: SANTUY logo centre, SANTUY BADMINTON CLUB, santuybc.com; NEW: bar tarikh / masa / tempat",
+   "changed": true
+  }
+ ]
+}
