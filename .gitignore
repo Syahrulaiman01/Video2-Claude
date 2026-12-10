@@ -2,3 +2,4 @@ work/**/*.wav
 work/**/node_modules/
 work/**/stems/
 work/**/.hyperframes/
+work/**/node_modules
