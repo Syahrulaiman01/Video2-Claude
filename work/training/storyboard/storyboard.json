@@ -1,6 +1,6 @@
 {
   "title": "SANTUY BC Training Session 9:16",
-  "version": 2,
+  "version": 3,
   "frames": [
     {
       "n": 1,
@@ -25,63 +25,63 @@
     },
     {
       "n": 4,
-      "t": 19.2,
-      "line": "…hari Khamis 17 Disember, 10 malam hingga 12.30 malam, Dewan Serbaguna Taman Desa Bakti, Batu Caves.",
+      "t": 18.96,
+      "line": "…hari Khamis 17 Disember, 10 malam hingga 12 malam, Dewan Serbaguna Taman Desa Bakti, Batu Caves.",
       "visual": "Panel DAY / DATE / TIME / DURATION / VENUE keluar ikut perkataan",
-      "changed": false
+      "changed": true
     },
     {
       "n": 5,
-      "t": 21.1,
+      "t": 20.86,
       "line": "Mantapkan teknik permainan,",
       "visual": "IMPROVE YOUR TECHNIQUE: 2 tetingkap 16:9, demo coach + smash",
       "changed": false
     },
     {
       "n": 6,
-      "t": 22.5,
+      "t": 22.26,
       "line": "perbaiki footwork",
       "visual": "MASTER YOUR FOOTWORK: lunge di net (2 klip)",
       "changed": false
     },
     {
       "n": 7,
-      "t": 25.0,
+      "t": 24.76,
       "line": "dan tingkatkan keyakinan anda di gelanggang!",
       "visual": "BUILD YOUR CONFIDENCE: 4 klip peserta berlatih, potong berselang",
       "changed": false
     },
     {
       "n": 8,
-      "t": 28.3,
+      "t": 28.06,
       "line": "Yuran penyertaan hanya RM20…",
       "visual": "TRAINING FEE + kad RM20 besar di tengah",
       "changed": false
     },
     {
       "n": 9,
-      "t": 32.3,
+      "t": 32.06,
       "line": "…untuk yang memakai jersey Santuy, dan RM25 tanpa jersey Santuy.",
       "visual": "Jersey dipotong (tanpa background & penyangkut), terapung dengan glow; RM20 WITH SANTUY JERSEY, RM25 WITHOUT",
-      "changed": true
+      "changed": false
     },
     {
       "n": 10,
-      "t": 36.3,
+      "t": 36.06,
       "line": "Setiap penyertaan juga akan menerima satu coin reward!",
       "visual": "Syiling emas berpusing, mendarat masa 'satu': GET +1 COIN REWARD",
       "changed": false
     },
     {
       "n": 11,
-      "t": 42.8,
+      "t": 42.56,
       "line": "Jangan lepaskan peluang ini! Tempah slot latihan anda sekarang di santuybc.com!",
       "visual": "JOIN OUR TRAINING SESSION, coach kembali, BOOK YOUR SLOT NOW, santuybc.com besar",
       "changed": false
     },
     {
       "n": 12,
-      "t": 47.0,
+      "t": 46.76,
       "line": "(signature muzik)",
       "visual": "Outro hitam: logo asal SANTUY, SANTUY BADMINTON CLUB, santuybc.com",
       "changed": false

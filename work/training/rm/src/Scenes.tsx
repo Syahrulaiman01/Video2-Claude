@@ -131,7 +131,7 @@ const InfoPanel: React.FC<{ t: number; at: number; y: number; h?: number; label:
 );
 export const S3: React.FC<P> = ({ t }) => {
   const a = TT.S3;
-  const timeStr = t < TT.timeEnd ? "10:00 PM –" : "10:00 PM – 12:30 AM";
+  const timeStr = t < TT.timeEnd ? "10:00 PM –" : "10:00 PM – 12:00 AM";
   return (
     <Cam t={t} a={a} b={TT.S4} zoom={0.025}>
       <Abs y={150}>
@@ -143,7 +143,7 @@ export const S3: React.FC<P> = ({ t }) => {
       <InfoPanel t={t} at={TT.day} y={400} label="Day" icon="day" from="left"><Text3D size={86} depth={4}>Thursday</Text3D></InfoPanel>
       <InfoPanel t={t} at={TT.date} y={595} label="Date" icon="date" from="right"><Text3D size={86} depth={4}>17 December</Text3D></InfoPanel>
       <InfoPanel t={t} at={TT.time} y={790} label="Time" icon="time" from="left"><Text3D size={76} depth={4}>{timeStr}</Text3D></InfoPanel>
-      <InfoPanel t={t} at={TT.duration} y={985} label="Duration" icon="duration" from="right"><Text3D size={86} depth={4}>2.5 Hours</Text3D></InfoPanel>
+      <InfoPanel t={t} at={TT.duration} y={985} label="Duration" icon="duration" from="right"><Text3D size={86} depth={4}>2 Hours</Text3D></InfoPanel>
       <InfoPanel t={t} at={TT.venue} y={1180} h={250} label="Venue" icon="venue" from="left">
         <Text3D size={66} depth={4}>Dewan Serbaguna</Text3D>
         <div style={{ height: 6 }} />

@@ -211,7 +211,7 @@ send = verb_send.x + 0.25 * music.x + 0.15 * sfx.x + 0.08 * drums.x
 wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:N] for c in range(2)], 1)
 bed = drums.x * db(-1) + bas * db(0) + mus * db(0) + wet * db(-6)
 # ---- voiceover: placed at OFF, gain only; bed ducks under it ----
-w = wave.open(f"{P}/assets/vo_src.wav"); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(np.float32) / 32768
+w = wave.open(f"{P}/assets/vo_edit.wav"); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(np.float32) / 32768
 vo = np.zeros((N, 2), np.float32); i0 = int(TT["OFF"] * SR); v = v[: N - i0]; vo[i0:i0 + len(v)] = v
 mono = np.abs(vo.mean(1)); hop = SR // 100
 env_ = np.array([mono[i:i + hop].max() for i in range(0, N, hop)]); act = (env_ > db(-36)).astype(float)
