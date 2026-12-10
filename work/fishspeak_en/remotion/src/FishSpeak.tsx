@@ -12,6 +12,7 @@ import { S06Reveal } from "./scenes/S06Reveal";
 import { S07Support } from "./scenes/S07Support";
 import { S08Future } from "./scenes/S08Future";
 import { S09Outro } from "./scenes/S09Outro";
+import { Subtitles } from "./components/Subtitles";
 
 const LIST: [keyof typeof SCENES, string, React.FC][] = [
   ["s1", "01 Hook", S01Hook],
@@ -32,6 +33,9 @@ export const FishSpeak: React.FC<{ withAudio?: boolean }> = ({ withAudio = true 
         <Comp />
       </Scene>
     ))}
+    <Scene from={0} to={43} name="Subtitles">
+      <Subtitles />
+    </Scene>
     {withAudio && <Audio src={staticFile("mix.wav")} />}
   </AbsoluteFill>
 );

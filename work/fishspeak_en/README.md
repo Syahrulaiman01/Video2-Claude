@@ -25,6 +25,7 @@ Product images and logo are the same prepared assets as the Malay video (`work/f
 | 9 Outro | 37.5–43 | FishSpeak. Your digital farming companion. | Navy, ripples, light trails, logo, tagline, Powered by Pacton Technologies, hold, fade |
 
 ## Notes
+- Subtitles: `scripts/make_captions.py` (script wording + VO word timings) → `remotion/src/captions.ts`, shown by `Subtitles`.
 - No family/farmer footage or photos were supplied: dinner, farmer and pond scenes are illustrated.
 - No Pacton Technologies artwork was supplied: "Powered by Pacton Technologies" is set as text.
 - The logo artwork is made for a light background, so on navy it sits on a white brand plate; the file itself is unchanged.

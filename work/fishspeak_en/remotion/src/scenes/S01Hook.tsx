@@ -51,7 +51,7 @@ export const S01Hook: React.FC = () => {
       <Particles count={30} seed="h1" color={C.white} opacity={0.5} speed={50} />
       {/* headline */}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 45%, rgba(7,28,53,0.88) 100%)" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 640 }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 590 }}>
         <div style={{ display: "flex", justifyContent: "center", alignItems: "baseline", gap: 34 }}>
           <KineticText text="THE FARM" start={0.12} stagger={0.12} size={118} mode="slam" letterSpacing={-3} />
           <div

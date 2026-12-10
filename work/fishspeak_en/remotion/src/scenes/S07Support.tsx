@@ -77,14 +77,14 @@ export const S07Support: React.FC = () => {
         {join > 0 && join < 1 && <circle cx={960} cy={540} r={join * 900} fill="none" stroke={C.cyan} strokeWidth={4} opacity={1 - join} />}
       </svg>
       {/* messages */}
-      <div style={{ position: "absolute", left: 120, top: 860 }}>
+      <div style={{ position: "absolute", left: 120, top: 815 }}>
         <KineticText text="HUMAN EXPERIENCE." start={VO.experience - 0.2} stagger={0.1} size={72} align="left" letterSpacing={-2} />
       </div>
-      <div style={{ position: "absolute", left: 1060, top: 860 }}>
+      <div style={{ position: "absolute", left: 1060, top: 815 }}>
         <KineticText text="SMART TECHNOLOGY." start={VO.support} stagger={0.1} size={72} align="left" letterSpacing={-2} accent={["SMART", "TECHNOLOGY."]} />
       </div>
       {join > 0 && (
-        <div style={{ position: "absolute", left: 960 - 42, top: 870, width: 84, height: 84, borderRadius: 99, background: `linear-gradient(140deg, ${C.blue}, ${C.cyan})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: 64, color: C.white, transform: `scale(${springAt(frame, JOIN, { damping: 9, stiffness: 220 })})`, boxShadow: "0 0 40px rgba(0,212,239,0.7)" }}>
+        <div style={{ position: "absolute", left: 960 - 42, top: 825, width: 84, height: 84, borderRadius: 99, background: `linear-gradient(140deg, ${C.blue}, ${C.cyan})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: 64, color: C.white, transform: `scale(${springAt(frame, JOIN, { damping: 9, stiffness: 220 })})`, boxShadow: "0 0 40px rgba(0,212,239,0.7)" }}>
           +
         </div>
       )}
