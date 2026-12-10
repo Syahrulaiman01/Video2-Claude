@@ -1,6 +1,6 @@
 {
  "title": "Santuy BC vs McMinton BC Opener",
- "version": 2,
+ "version": 3,
  "frames": [
   {
    "n": 1,
@@ -21,7 +21,7 @@
    "t": 9.0,
    "line": "VS impact at 7.0 s",
    "visual": "S2: split screen, original logos untouched; SANTUY BC HOME vs McMINTON BC AWAY; NEW: bar tarikh / masa / tempat di bawah",
-   "changed": true
+   "changed": false
   },
   {
    "n": 4,
@@ -48,8 +48,8 @@
    "n": 7,
    "t": 25.1,
    "line": "MD 2",
-   "visual": "Ammar Faris / Afizul vs Sandro / Hanafy",
-   "changed": false
+   "visual": "Ammar / Afizul vs Sandro / Hanafy",
+   "changed": true
   },
   {
    "n": 8,
@@ -90,8 +90,8 @@
    "n": 13,
    "t": 48.5,
    "line": "WD 2",
-   "visual": "Mimie / Laili Khairul Anuar vs Nunad / Shii (long name auto-sized)",
-   "changed": false
+   "visual": "Mimie / Laili vs Nunad / Shii",
+   "changed": true
   },
   {
    "n": 14,
@@ -105,7 +105,7 @@
    "t": 59.0,
    "line": "Sonic signature (3 notes + bells)",
    "visual": "S8: SANTUY logo centre, SANTUY BADMINTON CLUB, santuybc.com; NEW: bar tarikh / masa / tempat",
-   "changed": true
+   "changed": false
   }
  ]
 }

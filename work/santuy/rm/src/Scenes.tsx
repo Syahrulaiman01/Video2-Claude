@@ -293,7 +293,7 @@ export const Lineup: React.FC<{ t: number; start: number; end: number; title: st
 
 export const MD: Match[] = [
   { code: "MD 1", home: ["Alep Chef", "Bader"], away: ["Aboy", "Syf"] },
-  { code: "MD 2", home: ["Ammar Faris", "Afizul"], away: ["Sandro", "Hanafy"] },
+  { code: "MD 2", home: ["Ammar", "Afizul"], away: ["Sandro", "Hanafy"] },
   { code: "MD 3", home: ["Fino", "Jemi"], away: ["Puja", "Paen"] },
   { code: "MD 4", home: ["Thani", "Fizan"], away: ["Sukri", "Afif"] },
 ];
@@ -303,7 +303,7 @@ export const XD: Match[] = [
 ];
 export const WD: Match[] = [
   { code: "WD 1", home: ["Ann", "Wani"], away: ["Mira", "Sha"] },
-  { code: "WD 2", home: ["Mimie", "Laili Khairul Anuar"], away: ["Nunad", "Shii"] },
+  { code: "WD 2", home: ["Mimie", "Laili"], away: ["Nunad", "Shii"] },
 ];
 
 // ===================== SCENE 7: final matchup (50–56) =====================
