@@ -1,12 +1,13 @@
 // Reusable broadcast graphics: background, 3D type, logo badges, panels, wipes, counters.
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
-import { C, DISPLAY, BODY, W, H, lin, sp, rand, EO, EIO, EI } from "./brand";
+import { AbsoluteFill, Img, staticFile, useVideoConfig } from "remotion";
+import { C, DISPLAY, BODY, lin, sp, rand, EO, EIO, EI } from "./brand";
 
 // ---------- layered background: black base, drifting purple glow, diagonal bands, court plane, dust ----------
 export const Background: React.FC<{ t: number; glowX?: number; glowY?: number; pinkAmt?: number; court?: number }> = ({
   t, glowX = 50, glowY = 45, pinkAmt = 0.35, court = 1,
 }) => {
+  const { width: W, height: H } = useVideoConfig();
   const gx = glowX + Math.sin(t * 0.21) * 6;
   const gy = glowY + Math.cos(t * 0.17) * 5;
   return (
@@ -34,6 +35,7 @@ export const Background: React.FC<{ t: number; glowX?: number; glowY?: number; p
 
 // badminton doubles court in perspective (13.4 x 6.1 m), thin violet lines
 export const CourtPlane: React.FC<{ t: number; opacity?: number }> = ({ t, opacity = 1 }) => {
+  const { width: W, height: H } = useVideoConfig();
   const L = 1340, Wd = 610;
   const ln = { stroke: C.violet, strokeWidth: 3, fill: "none" } as const;
   return (
@@ -55,7 +57,9 @@ export const CourtPlane: React.FC<{ t: number; opacity?: number }> = ({ t, opaci
   );
 };
 
-export const Dust: React.FC<{ t: number; n?: number }> = ({ t, n = 34 }) => (
+export const Dust: React.FC<{ t: number; n?: number }> = ({ t, n = 34 }) => {
+  const { width: W, height: H } = useVideoConfig();
+  return (
   <AbsoluteFill>
     {Array.from({ length: n }).map((_, i) => {
       const x = ((rand(i) * (W + 200) + t * (8 + rand(i + 4) * 20)) % (W + 200)) - 100;
@@ -68,6 +72,7 @@ export const Dust: React.FC<{ t: number; n?: number }> = ({ t, n = 34 }) => (
     })}
   </AbsoluteFill>
 );
+};
 
 // ---------- 3D extruded display type ----------
 const extrude = (depth: number, from = [92, 30, 170], to = [20, 6, 40]) => {
@@ -150,6 +155,7 @@ export const Panel: React.FC<{ x: number; y: number; w: number; h: number; t: nu
   out?: number; skew?: number; bg?: string; edge?: string; children?: React.ReactNode; sweepAt?: number[]; style?: React.CSSProperties }> = ({
   x, y, w, h, t, at, from = "left", out, skew = -12, bg, edge = C.pink, children, sweepAt = [], style,
 }) => {
+  const { width: W, height: H } = useVideoConfig();
   const k = lin(t, at, at + 0.7, 0, 1);
   const ko = out !== undefined ? lin(t, out, out + 0.4, 0, 1, EI) : 0;
   const d = 1 - k + ko;
@@ -187,6 +193,7 @@ export const Kicker: React.FC<{ children: React.ReactNode; size?: number; color?
 
 // ---------- full-screen diagonal wipe; fully covered at `at` ----------
 export const Wipe: React.FC<{ t: number; at: number; dur?: number }> = ({ t, at, dur = 0.9 }) => {
+  const { width: W, height: H } = useVideoConfig();
   if (t < at - dur / 2 - 0.2 || t > at + dur / 2 + 0.2) return null;
   const slab = (delay: number, width: number, bg: string, z: number) => {
     const p = lin(t, at - dur / 2 + delay, at + dur / 2 + delay, 0, 1, EIO);

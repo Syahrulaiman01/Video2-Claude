@@ -10,6 +10,6 @@ B=$(mktemp -d)
 mkdir -p "$OUT"
 for t in ${AT//,/ }; do
   f=$(python3 -c "print(min(3599, round($t*60)))")
-  (cd "$RM" && npx remotion still "$B" SantuyOpener "$OUT/at-${t}s.png" --frame=$f --props='{"audio":false}' --browser-executable=$BR --log=error >/dev/null)
+  (cd "$RM" && npx remotion still "$B" ${COMP:-SantuyOpener} "$OUT/at-${t}s.png" --frame=$f --props='{"audio":false}' --browser-executable=$BR --log=error >/dev/null)
 done
 rm -rf "$B"

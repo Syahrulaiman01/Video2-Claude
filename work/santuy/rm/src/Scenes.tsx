@@ -13,13 +13,13 @@ export const Cam: React.FC<{ t: number; a: number; b: number; zoom?: number; pan
   return <AbsoluteFill style={{ transform: `translateX(${x}px) scale(${s})` }}>{children}</AbsoluteFill>;
 };
 
-const Abs: React.FC<{ x: number; y: number; w?: number; center?: boolean; children: React.ReactNode; style?: React.CSSProperties }> = ({ x, y, w, center, children, style }) => (
+export const Abs: React.FC<{ x: number; y: number; w?: number; center?: boolean; children: React.ReactNode; style?: React.CSSProperties }> = ({ x, y, w, center, children, style }) => (
   <div style={{ position: "absolute", left: center ? x - (w ?? 1600) / 2 : x, top: y, width: w ?? (center ? 1600 : undefined),
     display: "flex", flexDirection: "column", alignItems: center ? "center" : undefined, ...style }}>{children}</div>
 );
 
 // thin animated accent line
-const Line: React.FC<{ t: number; at: number; x: number; y: number; w: number; h?: number; color?: string; from?: "left" | "right"; dur?: number }> = ({ t, at, x, y, w, h = 4, color = C.pink, from = "left", dur = 0.7 }) => {
+export const Line: React.FC<{ t: number; at: number; x: number; y: number; w: number; h?: number; color?: string; from?: "left" | "right"; dur?: number }> = ({ t, at, x, y, w, h = 4, color = C.pink, from = "left", dur = 0.7 }) => {
   const k = lin(t, at, at + dur, 0, 1);
   return <div style={{ position: "absolute", left: x, top: y, width: w, height: h, background: color, transform: `scaleX(${k})`,
     transformOrigin: from === "left" ? "0 50%" : "100% 50%", boxShadow: `0 0 18px ${color}` }} />;
@@ -41,8 +41,8 @@ const Icon: React.FC<{ kind: string; size: number }> = ({ kind, size }) => {
     </svg>
   );
 };
-export const InfoBar: React.FC<{ t: number; at: number; y: number }> = ({ t, at, y }) => (
-  <div style={{ position: "absolute", left: 0, width: W, top: y, display: "flex", justifyContent: "center", gap: 22 }}>
+export const InfoBar: React.FC<{ t: number; at: number; y: number; vertical?: boolean; width?: number }> = ({ t, at, y, vertical, width = W }) => (
+  <div style={{ position: "absolute", left: 0, width, top: y, display: "flex", justifyContent: "center", gap: vertical ? 16 : 22, flexDirection: vertical ? "column" : "row", alignItems: "center" }}>
     {EVENT.map((e, i) => {
       const k = lin(t, at + i * 0.12, at + i * 0.12 + 0.55, 0, 1);
       return (

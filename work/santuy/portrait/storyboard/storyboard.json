@@ -1,0 +1,83 @@
+{
+ "title": "Santuy vs McMinton (VO) 9:16",
+ "version": 1,
+ "frames": [
+  {
+   "n": 1,
+   "t": 4.0,
+   "line": "Selamat datang ke Friendly Match Santuy yang ke-24.",
+   "visual": "SANTUY BC + FRIENDLY MATCH + chip #24 (keluar tepat masa 'ke-24')",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 4.8,
+   "line": "(whoosh)",
+   "visual": "Wipe diagonal pink/ungu: transisi antara setiap scene",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 10.8,
+   "line": "Kali ini, Santuy BC bakal bertemu McMinton BC dalam kategori High Beginner.",
+   "visual": "Logo Santuy masa 'Santuy BC', VS masa 'bertemu', logo McMinton masa 'McMinton'; bar tarikh/masa/tempat; LEVEL HIGH BEGINNER masa 'High Beginner'",
+   "changed": false
+  },
+  {
+   "n": 4,
+   "t": 13.4,
+   "line": "Lapan perlawanan, 32 pemain.",
+   "visual": "Kaunter 8 MATCHES dan 32 PLAYERS ikut perkataan",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 18.4,
+   "line": "Empat beregu lelaki, dua beregu campuran dan dua beregu wanita.",
+   "visual": "Panel 4 / 2 / 2 keluar satu-satu ikut VO",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 22.1,
+   "line": "Satu set, 42 mata tanpa deuce.",
+   "visual": "Bar 1 SET • 42 POINTS • NO DEUCE, setiap bahagian ikut perkataan",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 25.6,
+   "line": "Inilah barisan pemain yang bakal mewakili kedua-dua kelab.",
+   "visual": "Papan 1: MEN'S DOUBLES, MD 1–4 serentak (baris keluar berturut)",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 28.5,
+   "line": "Siapakah yang bakal membawa pulang kemenangan?",
+   "visual": "Papan 2: XD 1–2 dan WD 1–2",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 31.7,
+   "line": "Santuy BC VS McMinton BC.",
+   "visual": "Logo Santuy, VS dan logo McMinton keluar ikut perkataan",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 33.9,
+   "line": "Selamat beraksi!",
+   "visual": "LET'S PLAY. dengan hit besar tepat masa 'Selamat beraksi'",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 38.2,
+   "line": "(muzik penutup)",
+   "visual": "Outro: logo Santuy, SANTUY BADMINTON CLUB, santuybc.com, bar tarikh/masa/tempat",
+   "changed": false
+  }
+ ]
+}
