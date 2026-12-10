@@ -1,6 +1,6 @@
-# SANTUY BC Training Session 9:16 (v4)
+# SANTUY BC Training Session 9:16 (v5)
 
-![storyboard](storyboard_v4_p1.jpg)
+![storyboard](storyboard_v5_p1.jpg)
 
 | # | Masa | Ayat VO | Visual | Status |
 |---|---|---|---|---|

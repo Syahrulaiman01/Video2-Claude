@@ -141,7 +141,7 @@ export const S3: React.FC<P> = ({ t }) => {
       </Abs>
       <Line t={t} at={TT.details + 0.3} x={CX - 70} y={350} w={140} h={5} />
       <InfoPanel t={t} at={TT.day} y={400} label="Day" icon="day" from="left"><Text3D size={86} depth={4}>Thursday</Text3D></InfoPanel>
-      <InfoPanel t={t} at={TT.date} y={595} label="Date" icon="date" from="right"><Text3D size={86} depth={4}>17 December <span style={{ color: C.pinkHot }}>2026</span></Text3D></InfoPanel>
+      <InfoPanel t={t} at={TT.date} y={595} label="Date" icon="date" from="right"><Text3D size={86} depth={4}>17 December 2026</Text3D></InfoPanel>
       <InfoPanel t={t} at={TT.time} y={790} label="Time" icon="time" from="left"><Text3D size={76} depth={4}>{timeStr}</Text3D></InfoPanel>
       <InfoPanel t={t} at={TT.duration} y={985} label="Duration" icon="duration" from="right"><Text3D size={86} depth={4}>2 Hours</Text3D></InfoPanel>
       <InfoPanel t={t} at={TT.venue} y={1180} h={250} label="Venue" icon="venue" from="left">
