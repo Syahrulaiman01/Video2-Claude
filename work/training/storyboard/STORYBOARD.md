@@ -1,13 +1,13 @@
-# SANTUY BC Training Session 9:16 (v3)
+# SANTUY BC Training Session 9:16 (v4)
 
-![storyboard](storyboard_v3_p1.jpg)
+![storyboard](storyboard_v4_p1.jpg)
 
 | # | Masa | Ayat VO | Visual | Status |
 |---|---|---|---|---|
 | 1 | 0:03.0 | Nak tingkatkan kemahiran badminton anda? | LEVEL UP / YOUR GAME (impact masa 'Nak'), SANTUY BC TRAINING SESSION masa 'anda?' | ok |
 | 2 | 0:05.6 | (whoosh) | Wipe diagonal pink/ungu antara scene | ok |
 | 3 | 0:08.4 | Jom sertai Santuy BC Training Session bersama Coach Reez dan Coach Loso! | Gambar asal coach (latar putih dibuang), plate REEZ masa 'Reez', LOSO masa 'Loso' | ok |
-| 4 | 0:19.0 | …hari Khamis 17 Disember, 10 malam hingga 12 malam, Dewan Serbaguna Taman Desa Bakti, Batu Caves. | Panel DAY / DATE / TIME / DURATION / VENUE keluar ikut perkataan | diubah |
+| 4 | 0:19.0 | …hari Khamis 17 Disember, 10 malam hingga 12 malam, Dewan Serbaguna Taman Desa Bakti, Batu Caves. | Panel DAY / DATE (17 DECEMBER 2026) / TIME / DURATION / VENUE keluar ikut perkataan | diubah |
 | 5 | 0:20.9 | Mantapkan teknik permainan, | IMPROVE YOUR TECHNIQUE: 2 tetingkap 16:9, demo coach + smash | ok |
 | 6 | 0:22.3 | perbaiki footwork | MASTER YOUR FOOTWORK: lunge di net (2 klip) | ok |
 | 7 | 0:24.8 | dan tingkatkan keyakinan anda di gelanggang! | BUILD YOUR CONFIDENCE: 4 klip peserta berlatih, potong berselang | ok |
