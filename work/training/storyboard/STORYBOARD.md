@@ -1,6 +1,6 @@
-# SANTUY BC Training Session 9:16 (v1)
+# SANTUY BC Training Session 9:16 (v2)
 
-![storyboard](storyboard_v1_p1.jpg)
+![storyboard](storyboard_v2_p1.jpg)
 
 | # | Masa | Ayat VO | Visual | Status |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 | 6 | 0:22.5 | perbaiki footwork | MASTER YOUR FOOTWORK: lunge di net (2 klip) | ok |
 | 7 | 0:25.0 | dan tingkatkan keyakinan anda di gelanggang! | BUILD YOUR CONFIDENCE: 4 klip peserta berlatih, potong berselang | ok |
 | 8 | 0:28.3 | Yuran penyertaan hanya RM20… | TRAINING FEE + kad RM20 besar di tengah | ok |
-| 9 | 0:32.3 | …untuk yang memakai jersey Santuy, dan RM25 tanpa jersey Santuy. | Jersey asal muncul masa 'jersey'; RM20 WITH SANTUY JERSEY, RM25 WITHOUT | ok |
+| 9 | 0:32.3 | …untuk yang memakai jersey Santuy, dan RM25 tanpa jersey Santuy. | Jersey dipotong (tanpa background & penyangkut), terapung dengan glow; RM20 WITH SANTUY JERSEY, RM25 WITHOUT | diubah |
 | 10 | 0:36.3 | Setiap penyertaan juga akan menerima satu coin reward! | Syiling emas berpusing, mendarat masa 'satu': GET +1 COIN REWARD | ok |
 | 11 | 0:42.8 | Jangan lepaskan peluang ini! Tempah slot latihan anda sekarang di santuybc.com! | JOIN OUR TRAINING SESSION, coach kembali, BOOK YOUR SLOT NOW, santuybc.com besar | ok |
 | 12 | 0:47.0 | (signature muzik) | Outro hitam: logo asal SANTUY, SANTUY BADMINTON CLUB, santuybc.com | ok |

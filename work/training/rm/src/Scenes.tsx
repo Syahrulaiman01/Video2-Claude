@@ -259,17 +259,11 @@ export const S5: React.FC<P> = ({ t }) => {
         <div style={{ height: 8 }} />
         <Reveal t={t} at={TT.fee + 0.12}><Text3D size={120} spacing={0.02}>Training Fee</Text3D></Reveal>
       </Abs>
-      {/* jersey product showcase */}
-      <div style={{ position: "absolute", left: CX - 300, top: 340, width: 600, height: 757, opacity: jo, transform: `perspective(1400px) rotateY(${(1 - jk) * -35}deg) translateY(${(1 - jk) * 80}px) scale(${0.85 + 0.15 * jk})` }}>
-        <div style={{ position: "absolute", inset: -60, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(244,59,155,0.45), rgba(115,40,188,0.25) 60%, rgba(0,0,0,0))" }} />
-        <div style={{ position: "absolute", inset: 0, borderRadius: 22, padding: 6, background: `linear-gradient(135deg, ${C.pink}, ${C.violet})`, boxShadow: "0 40px 80px rgba(0,0,0,0.65)" }}>
-          <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 17, overflow: "hidden" }}>
-            <Img src={staticFile("img/jersey_front.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-            <Sweep t={t} at={TT.jersey + 0.5} dur={1.0} strength={0.35} />
-            <Sweep t={t} at={TT.rm25 + 0.6} dur={1.0} strength={0.2} />
-          </div>
-        </div>
-        <div style={{ position: "absolute", right: -30, top: 30, transform: `rotate(8deg) scale(${sp(t, TT.jersey + 0.45)})` }}><Tag size={34} bg={C.white} color={C.pink}>Official Jersey</Tag></div>
+      {/* jersey product showcase: transparent cut-out, no card */}
+      <div style={{ position: "absolute", left: CX - 360, top: 345, width: 720, height: 777, opacity: jo, transform: `perspective(1400px) rotateY(${(1 - jk) * -35}deg) translateY(${(1 - jk) * 80}px) scale(${0.85 + 0.15 * jk})` }}>
+        <div style={{ position: "absolute", inset: -40, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(244,59,155,0.5), rgba(115,40,188,0.28) 60%, rgba(0,0,0,0))" }} />
+        <Img src={staticFile("img/jersey_cut.png")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", filter: "drop-shadow(0 30px 40px rgba(0,0,0,0.7)) drop-shadow(0 0 18px rgba(244,59,155,0.35))" }} />
+        <div style={{ position: "absolute", right: -20, top: 10, transform: `rotate(8deg) scale(${sp(t, TT.jersey + 0.45)})` }}><Tag size={34} bg={C.white} color={C.pink}>Official Jersey</Tag></div>
       </div>
       {/* RM20 card */}
       <div style={{ position: "absolute", left: 120, top: c20y, width: 860, height: 230, opacity: Math.min(1, pop20 * 2), transform: `scale(${c20s * (0.6 + 0.4 * pop20)})` }}>
