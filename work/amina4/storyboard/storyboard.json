@@ -1,0 +1,174 @@
+{
+ "title": "AMINA — Screen Time ke Masa Bermakna",
+ "version": 2,
+ "frames": [
+  {
+   "n": 1,
+   "t": 3.0,
+   "line": "Anak boleh fokus main game sampai sejam…",
+   "visual": "Split-screen: kiri game (controller, bintang, timer laju) 1 JAM; kanan buku + jam perlahan",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 6.6,
+   "line": "…5 minit pun dah bosan?",
+   "visual": "5 MINIT, FREEZE + kilat, skrin pudar, tanda soal besar melantun",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 9.7,
+   "line": "Mungkin kita cuma perlu ubah cara mereka belajar",
+   "visual": "Split pecah jadi partikel emas → dunia ajaib; UBAH jatuh, CARA meluncur, BELAJAR membesar",
+   "changed": false
+  },
+  {
+   "n": 4,
+   "t": 12.4,
+   "line": "Cuba kenalkan anak dengan AMINA…",
+   "visual": "Telefon naik dari platform bercahaya, logo di belakang, Cikgu Amina & Noori masuk",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 13.9,
+   "line": "…aplikasi pembelajaran Islam…",
+   "visual": "PEMBELAJARAN ISLAM, telefon berpusing 3D (nama pengguna dikaburkan)",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 16.6,
+   "line": "…interaktif dan menyeronokkan!",
+   "visual": "INTERAKTIF → MENYERONOKKAN (elastik)",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 18.9,
+   "line": "…belajar asas Fardhu Ain",
+   "visual": "Skrin Kuiz sebenar (modul Rukun Iman/Islam, Mengenal Allah) + kad topik terapung",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 20.3,
+   "line": "…ulang kaji subjek KAFA",
+   "visual": "ABSTRAK (skrin KAFA tiada): timbunan kad subjek berwarna 3D mengembang",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 21.9,
+   "line": "…jawab kuiz",
+   "visual": "Skrin soalan sebenar, cincin fokus emas di jawapan + kursor + konfeti",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 23.0,
+   "line": "…belajar mengaji",
+   "visual": "Skrin senarai surah → skrin bacaan (transisi menegak), mikrofon + gelombang",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 24.6,
+   "line": "…tanya macam-macam soalan dengan Cikgu Amina",
+   "visual": "Cikgu Amina masuk dari kiri + skrin chat sebenar + bubble hiasan",
+   "changed": false
+  },
+  {
+   "n": 12,
+   "t": 27.6,
+   "line": "Paling menarik…",
+   "visual": "Bola cahaya berdenyut di platform ajaib",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 29.6,
+   "line": "…karakter comel Noori…",
+   "visual": "Noori meletup keluar + melantun, KENALI NOORI!, cincin emas berputar",
+   "changed": false
+  },
+  {
+   "n": 14,
+   "t": 31.5,
+   "line": "…membesar seiring perkembangan pembelajaran",
+   "visual": "Jalur Perjalanan Noori sebenar, laluan emas menyala peringkat demi peringkat",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 34.2,
+   "line": "Bukan untuk anak je tau!",
+   "visual": "BUKAN UNTUK ANAK JE! + carousel telefon mula masuk (skrin Quran di tengah)",
+   "changed": true
+  },
+  {
+   "n": 16,
+   "t": 37.9,
+   "line": "…membaca Al-Quran",
+   "visual": "Carousel 3 telefon: skrin Quran sebenar di tengah",
+   "changed": false
+  },
+  {
+   "n": 17,
+   "t": 39.2,
+   "line": "…menyemak waktu solat",
+   "visual": "Kad ikon Waktu Solat (skrin tiada — abstrak)",
+   "changed": false
+  },
+  {
+   "n": 18,
+   "t": 40.6,
+   "line": "…mendalami ilmu agama",
+   "visual": "Skrin Cikgu Amina sebenar (nama dikaburkan)",
+   "changed": false
+  },
+  {
+   "n": 19,
+   "t": 41.4,
+   "line": "(penutup babak)",
+   "visual": "UNTUK SEISI KELUARGA",
+   "changed": false
+  },
+  {
+   "n": 20,
+   "t": 43.0,
+   "line": "Tak perlu terus belajar sejam",
+   "visual": "Jam 3D besar, jarum bergerak",
+   "changed": false
+  },
+  {
+   "n": 21,
+   "t": 47.7,
+   "line": "…10 minit sehari, yang penting konsisten",
+   "visual": "10 MINIT + SETIAP HARI, kalendar dengan tanda ✓, KONSISTEN + sapuan cahaya",
+   "changed": false
+  },
+  {
+   "n": 22,
+   "t": 49.6,
+   "line": "Daripada sekadar scroll…",
+   "visual": "Feed media sosial kelabu bergerak ke atas, SEKADAR SCROLL",
+   "changed": false
+  },
+  {
+   "n": 23,
+   "t": 52.6,
+   "line": "…masa skrin lebih bermakna?",
+   "visual": "Feed bertukar jadi buku/bintang/bulan, skrin AMINA sebenar, MASA SKRIN BERMAKNA",
+   "changed": false
+  },
+  {
+   "n": 24,
+   "t": 56.8,
+   "line": "Jom muat turun AMINA hari ini!",
+   "visual": "Outro: logo, Cikgu Amina kiri, Noori kanan, badge + JOM MUAT TURUN AMINA, chime",
+   "changed": false
+  }
+ ]
+}
