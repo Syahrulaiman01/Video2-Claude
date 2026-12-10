@@ -1,6 +1,6 @@
 {
  "title": "AMINA — Screen Time ke Masa Bermakna",
- "version": 2,
+ "version": 3,
  "frames": [
   {
    "n": 1,
@@ -27,57 +27,57 @@
    "n": 4,
    "t": 12.4,
    "line": "Cuba kenalkan anak dengan AMINA…",
-   "visual": "Telefon naik dari platform bercahaya, logo di belakang, Cikgu Amina & Noori masuk",
-   "changed": false
+   "visual": "ANIMASI: sinar cahaya berputar, logo AMINA naik dari platform emas, ikon ilmu mengorbit, Cikgu Amina & Noori masuk",
+   "changed": true
   },
   {
    "n": 5,
    "t": 13.9,
    "line": "…aplikasi pembelajaran Islam…",
-   "visual": "PEMBELAJARAN ISLAM, telefon berpusing 3D (nama pengguna dikaburkan)",
-   "changed": false
+   "visual": "PEMBELAJARAN ISLAM, logo di tengah, ikon (buku, bulan, titisan, sejadah) berpusing",
+   "changed": true
   },
   {
    "n": 6,
    "t": 16.6,
    "line": "…interaktif dan menyeronokkan!",
-   "visual": "INTERAKTIF → MENYERONOKKAN (elastik)",
-   "changed": false
+   "visual": "INTERAKTIF → MENYERONOKKAN (elastik), Cikgu Amina & Noori di platform",
+   "changed": true
   },
   {
    "n": 7,
    "t": 18.9,
    "line": "…belajar asas Fardhu Ain",
-   "visual": "Skrin Kuiz sebenar (modul Rukun Iman/Islam, Mengenal Allah) + kad topik terapung",
-   "changed": false
+   "visual": "ANIMASI: cakera ikon Wuduk, Solat, Puasa, Rukun Iman mengorbit cahaya",
+   "changed": true
   },
   {
    "n": 8,
    "t": 20.3,
    "line": "…ulang kaji subjek KAFA",
-   "visual": "ABSTRAK (skrin KAFA tiada): timbunan kad subjek berwarna 3D mengembang",
-   "changed": false
+   "visual": "ANIMASI: kipas kad 3D Akidah, Ibadah, Sirah, Akhlak, Jawi",
+   "changed": true
   },
   {
    "n": 9,
    "t": 21.9,
    "line": "…jawab kuiz",
-   "visual": "Skrin soalan sebenar, cincin fokus emas di jawapan + kursor + konfeti",
-   "changed": false
+   "visual": "ANIMASI: gelembung \"?\" gaya game-show, kursor tekan B → hijau ✓, konfeti, BETUL!",
+   "changed": true
   },
   {
    "n": 10,
-   "t": 23.0,
+   "t": 23.2,
    "line": "…belajar mengaji",
-   "visual": "Skrin senarai surah → skrin bacaan (transisi menegak), mikrofon + gelombang",
-   "changed": false
+   "visual": "ANIMASI: Mushaf (hiasan geometri, tiada tulisan) terbuka atas rehal, mikrofon + gelombang suara",
+   "changed": true
   },
   {
    "n": 11,
    "t": 24.6,
    "line": "…tanya macam-macam soalan dengan Cikgu Amina",
-   "visual": "Cikgu Amina masuk dari kiri + skrin chat sebenar + bubble hiasan",
-   "changed": false
+   "visual": "Cikgu Amina masuk dari kiri + gelembung soalan animasi (?, titik menaip, ★ ! buku)",
+   "changed": true
   },
   {
    "n": 12,
@@ -95,45 +95,45 @@
   },
   {
    "n": 14,
-   "t": 31.5,
+   "t": 31.8,
    "line": "…membesar seiring perkembangan pembelajaran",
-   "visual": "Jalur Perjalanan Noori sebenar, laluan emas menyala peringkat demi peringkat",
-   "changed": false
+   "visual": "Noori mengecil ke atas, laluan emas menyalakan peringkat 1→6 (dinaikkan ke zon selamat)",
+   "changed": true
   },
   {
    "n": 15,
-   "t": 34.2,
+   "t": 36.0,
    "line": "Bukan untuk anak je tau!",
-   "visual": "BUKAN UNTUK ANAK JE! + carousel telefon mula masuk (skrin Quran di tengah)",
+   "visual": "BUKAN UNTUK ANAK JE! + carousel 3 kad ilustrasi animasi mula masuk",
    "changed": true
   },
   {
    "n": 16,
    "t": 37.9,
    "line": "…membaca Al-Quran",
-   "visual": "Carousel 3 telefon: skrin Quran sebenar di tengah",
-   "changed": false
+   "visual": "Kad animasi: Mushaf terbuka (hiasan sahaja)",
+   "changed": true
   },
   {
    "n": 17,
    "t": 39.2,
    "line": "…menyemak waktu solat",
-   "visual": "Kad ikon Waktu Solat (skrin tiada — abstrak)",
-   "changed": false
+   "visual": "Kad animasi: masjid, matahari bergerak + 5 titik waktu solat",
+   "changed": true
   },
   {
    "n": 18,
    "t": 40.6,
    "line": "…mendalami ilmu agama",
-   "visual": "Skrin Cikgu Amina sebenar (nama dikaburkan)",
-   "changed": false
+   "visual": "Kad animasi: timbunan buku + bintang berputar",
+   "changed": true
   },
   {
    "n": 19,
-   "t": 41.4,
+   "t": 41.5,
    "line": "(penutup babak)",
-   "visual": "UNTUK SEISI KELUARGA",
-   "changed": false
+   "visual": "Siluet keluarga (dewasa, anak, dewasa) + UNTUK SEISI KELUARGA",
+   "changed": true
   },
   {
    "n": 20,

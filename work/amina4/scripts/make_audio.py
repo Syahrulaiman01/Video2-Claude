@@ -103,13 +103,13 @@ def thump():
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.1)).astype(np.float32)
 EV = {
     "pop": [0.05, 0.3, 0.55, 0.15, TT["jam"] - 0.15, TT["minit"] - 0.15, 0.2, 0.45, 0.7, 0.95, TT["ubah"], TT["belajar"], TT["pembelajaran"], TT["interaktif"], TT["menyeronokkan"],
-            TT['features'][0] + 0.1, TT['features'][0] + 0.25, TT['features'][0] + 0.4, TT['features'][4] + 0.3, TT['features'][4] + 0.6, TT['features'][4] + 0.9, TT["comel"], TT["s6"] + 0.05, TT["s6"] + 0.3, TT["sepuluh"] + 0.15, TT["sehari"],
+            TT['features'][0] + 0.1, TT['features'][0] + 0.25, TT['features'][0] + 0.4, TT['features'][4] + 0.45, TT['features'][4] + 0.95, TT['features'][4] + 1.6, TT['features'][4] + 2.2, TT["comel"], TT["s6"] + 0.05, TT["s6"] + 0.3, TT["sepuluh"] + 0.15, TT["sehari"],
             TT["bermakna"] - 0.25, TT["bermakna"], TT["outro"] + 0.95, TT["outro"] + 1.25, TT["outro"] + 1.4] + [TT["sehari"] + 0.15 + i * 0.16 for i in range(5)],
     "whoosh": [TT["s2"], TT["cara"], TT["s3"] - 0.6, TT['features'][0] - 0.25, TT['features'][1] - 0.25, TT['features'][2] - 0.25, TT['features'][3] - 0.25, TT['features'][3] + 0.6, TT['features'][4] - 0.25, TT["s5"], TT["s6"],
                TT["quran"] - 0.25, TT["solat"] - 0.25, TT["ilmu"] - 0.25, TT["s7"], TT["s8"], TT["bermakna"] - 0.6, TT["outro"]],
     "thump": [TT["bosan"], TT["ubah"], TT["noori"], TT["keluarga"]],
     "tick": [TT["s7"] + k * 0.25 for k in range(12)] + [TT["sehari"] + 0.35 + i * 0.16 for i in range(5)] + [TT['features'][2] + 0.4, TT['features'][2] + 0.55],
-    "chime": [TT["amina"], TT['features'][2] + 0.75, TT["membesar"], TT["sepuluh"], TT["konsisten"]],
+    "chime": [TT["amina"], TT['features'][2] + 0.62, TT["membesar"], TT["sepuluh"], TT["konsisten"]],
     "sparkle": [TT["s2"] + 0.2, TT["belajar"], TT["amina"] + 0.3, TT["comel"] + 0.2, TT["membesar"] + 0.4, TT["membesar"] + 1.4, TT["keluarga"], TT["konsisten"] + 0.4, TT["bermakna"], TT["chime"] - 0.2],
 }
 for tm in EV["pop"]: place(pop(), tm, -26, rng.uniform(-0.3, 0.3))
