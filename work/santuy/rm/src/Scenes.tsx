@@ -93,17 +93,10 @@ export const S1: React.FC<P> = ({ t }) => {
         </Reveal>
       </Abs>
       <Abs x={W / 2} y={640} center>
-        <Reveal t={t} at={TT.title2} dur={0.55} dir="left">
-          <Tag size={84}>Friendly Match</Tag>
-        </Reveal>
-      </Abs>
-      <Abs x={W / 2} y={790} center>
-        <Reveal t={t} at={TT.level} dur={0.5}>
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <Kicker size={26} color={C.white}>Level</Kicker>
-            <Tag size={40} outline>High Beginner</Tag>
-          </div>
-        </Reveal>
+        <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
+          <Reveal t={t} at={TT.title2} dur={0.55} dir="left"><Tag size={84}>Friendly Match</Tag></Reveal>
+          <Reveal t={t} at={TT.ed} dur={0.45} dir="right"><Tag size={84} bg={C.white} color={C.pink}>#24</Tag></Reveal>
+        </div>
       </Abs>
     </Cam>
   );
@@ -112,13 +105,13 @@ export const S1: React.FC<P> = ({ t }) => {
 // ===================== SCENE 2: club matchup reveal (5–12) =====================
 const TeamCol: React.FC<{ t: number; at: number; which: "santuy" | "mcminton"; cx: number; name: string; role: string }> = ({ t, at, which, cx, name, role }) => (
   <>
-    <div style={{ position: "absolute", left: cx - 190, top: 170 }}>
-      <LogoBadge which={which} size={380} t={t} at={at} from={which === "santuy" ? "left" : "right"} sweepAt={[9.6]} />
+    <div style={{ position: "absolute", left: cx - 190, top: 110 }}>
+      <LogoBadge which={which} size={380} t={t} at={at} from={which === "santuy" ? "left" : "right"} sweepAt={[TT.level]} />
     </div>
-    <Abs x={cx} y={610} w={820} center>
+    <Abs x={cx} y={545} w={820} center>
       <Reveal t={t} at={at + 0.45}><Text3D size={104} upper={false}>{name}</Text3D></Reveal>
     </Abs>
-    <Abs x={cx} y={752} w={820} center>
+    <Abs x={cx} y={682} w={820} center>
       <Reveal t={t} at={at + 0.7} dir={which === "santuy" ? "left" : "right"}>
         <Tag size={40} outline={which !== "santuy"}>{role}</Tag>
       </Reveal>
@@ -144,7 +137,7 @@ export const S2: React.FC<P> = ({ t }) => {
       <TeamCol t={t} at={TT.logoL} which="santuy" cx={480} name="SANTUY BC" role="Home" />
       <TeamCol t={t} at={TT.logoR} which="mcminton" cx={1440} name="McMINTON BC" role="Away" />
       {/* central VS */}
-      <div style={{ position: "absolute", left: 960 - 130, top: 360 - 130, width: 260, height: 260 }}>
+      <div style={{ position: "absolute", left: 960 - 130, top: 300 - 130, width: 260, height: 260 }}>
         <div style={{ position: "absolute", inset: 0, borderRadius: "50%", transform: `scale(${vsK})`,
           background: `radial-gradient(circle, ${C.ink} 55%, rgba(13,8,22,0.6))`, border: `4px solid ${C.pink}`, boxShadow: `0 0 50px rgba(255,46,143,0.6), 0 20px 50px rgba(0,0,0,0.7)` }} />
         <div style={{ position: "absolute", inset: 0, borderRadius: "50%", border: `3px solid ${C.pinkHot}`, transform: `scale(${1 + ring * 1.2})`, opacity: (1 - ring) * 0.8 * (t > TT.vs ? 1 : 0) }} />
@@ -152,7 +145,15 @@ export const S2: React.FC<P> = ({ t }) => {
           <Text3D size={150} spacing={0}>VS</Text3D>
         </div>
       </div>
-      <InfoBar t={t} at={TT.info1} y={880} />
+      <Abs x={W / 2} y={782} center>
+        <Reveal t={t} at={TT.level} dur={0.5}>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <Kicker size={28} color={C.white}>Level</Kicker>
+            <Tag size={46} bg={C.white} color={C.pink}>High Beginner</Tag>
+          </div>
+        </Reveal>
+      </Abs>
+      <InfoBar t={t} at={TT.info1} y={890} />
     </Cam>
   );
 };
@@ -172,7 +173,7 @@ const StatPanel: React.FC<{ t: number; at: number; x: number; y: number; w: numb
 export const S3: React.FC<P> = ({ t }) => {
   const rules = ["1 Set", "42 Points", "No Deuce"];
   return (
-    <Cam t={t} a={TT.S3} b={TT.S4} zoom={0.03}>
+    <Cam t={t} a={TT.S3} b={TT.B1} zoom={0.03}>
       <Abs x={W / 2} y={88} center>
         <Reveal t={t} at={TT.S3 + 0.15}><Kicker size={30} color={C.white}>Match Format</Kicker></Reveal>
       </Abs>
@@ -180,16 +181,16 @@ export const S3: React.FC<P> = ({ t }) => {
       <StatPanel t={t} at={TT.fmtStat1} x={210} y={185} w={720} h={250} value={8} label="Matches" num={210} lab={110} from="left" />
       <StatPanel t={t} at={TT.fmtStat2} x={990} y={185} w={720} h={250} value={32} label="Players" num={210} lab={110} from="right" />
       {[["Men's", 4], ["Mixed", 2], ["Women's", 2]].map(([k, v], i) => (
-        <StatPanel key={i} t={t} at={TT.fmtCats + i * 0.22} x={210 + i * 513} y={480} w={474} h={195} value={v as number}
+        <StatPanel key={i} t={t} at={TT.cats[i]} x={210 + i * 513} y={480} w={474} h={195} value={v as number}
           label={<>{k}<br />Doubles</>} num={150} lab={62} from="bottom" />
       ))}
       <Panel x={210} y={725} w={1500} h={150} t={t} at={TT.fmtRule} from="left" skew={-10} bg={`linear-gradient(100deg, rgba(255,46,143,0.95), rgba(176,24,120,0.95) 55%, rgba(61,15,115,0.95))`} edge={C.white}>
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 46 }}>
           {rules.map((r, i) => (
             <React.Fragment key={i}>
-              {i > 0 && <div style={{ width: 16, height: 16, borderRadius: "50%", background: C.white, opacity: lin(t, TT.fmtRule + 0.3 + i * 0.4, TT.fmtRule + 0.5 + i * 0.4, 0, 1) }} />}
-              <Reveal t={t} at={TT.fmtRule + 0.3 + i * 0.4}>
-                <Text3D size={92} depth={5}>{i === 1 ? `${count(t, TT.fmtRule + 0.65, 0.7, 42)} Points` : r}</Text3D>
+              {i > 0 && <div style={{ width: 16, height: 16, borderRadius: "50%", background: C.white, opacity: lin(t, TT.rule[i], TT.rule[i] + 0.2, 0, 1) }} />}
+              <Reveal t={t} at={TT.rule[i]}>
+                <Text3D size={92} depth={5}>{i === 1 ? `${count(t, TT.rule[1], 0.6, 42)} Points` : r}</Text3D>
               </Reveal>
             </React.Fragment>
           ))}
@@ -314,10 +315,57 @@ export const WD: Match[] = [
   { code: "WD 2", home: ["Mimie", "Laili"], away: ["Nunad", "Shii"] },
 ];
 
+// ===================== lineup board: 4 matchups at once, rows revealed in sequence =====================
+export const Board: React.FC<{ t: number; start: number; end: number; title: string; rows: Match[] }> = ({ t, start, end, title, rows }) => {
+  const RY = 300, RH = 128, GAP = 22;
+  return (
+    <Cam t={t} a={start} b={end} zoom={0.025}>
+      <Abs x={W / 2} y={70} center>
+        <Reveal t={t} at={start + 0.1} dur={0.5}><Text3D size={96} spacing={0.02}>{title}</Text3D></Reveal>
+      </Abs>
+      <Line t={t} at={start + 0.25} x={W / 2 - 80} y={175} w={160} h={5} />
+      {/* column heads */}
+      <div style={{ position: "absolute", left: 260, top: 186, display: "flex", alignItems: "center", gap: 18 }}>
+        <LogoBadge which="santuy" size={96} t={t} at={start + 0.2} from="left" glow={0.5} />
+        <Reveal t={t} at={start + 0.3} dir="left"><Tag size={30} upper={false}>SANTUY BC</Tag></Reveal>
+      </div>
+      <div style={{ position: "absolute", right: 260, top: 186, display: "flex", alignItems: "center", gap: 18, flexDirection: "row-reverse" }}>
+        <LogoBadge which="mcminton" size={96} t={t} at={start + 0.28} from="right" glow={0.5} />
+        <Reveal t={t} at={start + 0.38} dir="right"><Tag size={30} bg={C.violet} upper={false} style={{ boxShadow: "none" }}>McMINTON BC</Tag></Reveal>
+      </div>
+      {rows.map((m, i) => {
+        const at = start + 0.35 + i * 0.28;
+        const size = fitSize([m.home.join(" / "), m.away.join(" / ")], 510, 62);
+        return (
+          <Panel key={i} x={200} y={RY + i * (RH + GAP)} w={1520} h={RH} t={t} at={at} from={i % 2 ? "right" : "left"} skew={-10}
+            edge={m.code.startsWith("XD") ? C.violet : m.code.startsWith("WD") ? C.pinkHot : C.pink}>
+            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center" }}>
+              <div style={{ width: 170, display: "flex", justifyContent: "center" }}>
+                <Text3D size={52} depth={3} color={m.code.startsWith("MD") ? C.pinkHot : m.code.startsWith("XD") ? "#B79CFF" : C.pinkHot}>{m.code}</Text3D>
+              </div>
+              <div style={{ width: 530, display: "flex", justifyContent: "flex-end", paddingRight: 10 }}>
+                <Text3D size={size} depth={4}>{m.home.join(" / ")}</Text3D>
+              </div>
+              <div style={{ width: 120, display: "flex", justifyContent: "center" }}>
+                <div style={{ width: 70, height: 70, borderRadius: "50%", background: C.ink, border: `3px solid ${C.pink}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Text3D size={38} depth={2} spacing={0}>VS</Text3D>
+                </div>
+              </div>
+              <div style={{ width: 530, display: "flex", justifyContent: "flex-start", paddingLeft: 10 }}>
+                <Text3D size={size} depth={4}>{m.away.join(" / ")}</Text3D>
+              </div>
+            </div>
+          </Panel>
+        );
+      })}
+    </Cam>
+  );
+};
+
 // ===================== SCENE 7: final matchup (50–56) =====================
 export const S7: React.FC<P> = ({ t }) => {
   const a = TT.S7;
-  const vsK = sp(t, a + 0.7, { damping: 14, stiffness: 150 });
+  const vsK = sp(t, TT.vs2, { damping: 14, stiffness: 150 });
   const lp = sp(t, TT.letsplay, { damping: 15, stiffness: 170 });
   const flash = lin(t, TT.letsplay, TT.letsplay + 0.5, 0.5, 0, EO) * (t >= TT.letsplay ? 1 : 0);
   return (
@@ -325,9 +373,9 @@ export const S7: React.FC<P> = ({ t }) => {
       <div style={{ position: "absolute", left: 957, top: -100, width: 6, height: H + 200, transform: "skewX(-12deg)", background: C.pink,
         boxShadow: `0 0 30px ${C.pink}`, opacity: 0.6 * lin(t, a, a + 0.6, 0, 1) }} />
       <div style={{ position: "absolute", left: 520 - 160, top: 110 }}><LogoBadge which="santuy" size={320} t={t} at={TT.final1} from="left" sweepAt={[TT.letsplay]} /></div>
-      <div style={{ position: "absolute", left: 1400 - 160, top: 110 }}><LogoBadge which="mcminton" size={320} t={t} at={TT.final1 + 0.15} from="right" sweepAt={[TT.letsplay + 0.1]} /></div>
+      <div style={{ position: "absolute", left: 1400 - 160, top: 110 }}><LogoBadge which="mcminton" size={320} t={t} at={TT.final1R} from="right" sweepAt={[TT.letsplay + 0.1]} /></div>
       <Abs x={520} y={470} w={760} center><Reveal t={t} at={TT.final1 + 0.4}><Text3D size={84} upper={false}>SANTUY BC</Text3D></Reveal></Abs>
-      <Abs x={1400} y={470} w={760} center><Reveal t={t} at={TT.final1 + 0.5}><Text3D size={84} upper={false}>McMINTON BC</Text3D></Reveal></Abs>
+      <Abs x={1400} y={470} w={760} center><Reveal t={t} at={TT.final1R + 0.3}><Text3D size={84} upper={false}>McMINTON BC</Text3D></Reveal></Abs>
       <div style={{ position: "absolute", left: 960 - 100, top: 270 - 100, width: 200, height: 200, display: "flex", alignItems: "center", justifyContent: "center",
         transform: `scale(${vsK})`, borderRadius: "50%", background: C.ink, border: `4px solid ${C.pink}`, boxShadow: `0 0 50px rgba(255,46,143,0.55)` }}>
         <Text3D size={110} spacing={0}>VS</Text3D>
@@ -351,7 +399,7 @@ export const S8: React.FC<P> = ({ t }) => {
   const a = TT.S8;
   const rings = [0, 0.25, 0.5];
   return (
-    <Cam t={t} a={a} b={60} zoom={0.03}>
+    <Cam t={t} a={a} b={TT.END} zoom={0.03}>
       <AbsoluteFill style={{ background: `radial-gradient(60% 70% at 50% 40%, rgba(122,43,226,0.45), rgba(30,8,56,0.3) 45%, rgba(0,0,0,0) 75%)` }} />
       <AbsoluteFill style={{ background: `linear-gradient(160deg, rgba(0,0,0,0) 55%, rgba(255,46,143,0.22) 100%)`, opacity: lin(t, a, a + 1, 0, 1) }} />
       {rings.map((d, i) => {
@@ -360,7 +408,7 @@ export const S8: React.FC<P> = ({ t }) => {
           border: `2px solid ${i % 2 ? C.violet : C.pink}`, transform: `scale(${1 + k * 1.4})`, opacity: (1 - k) * 0.7 * (t > TT.outroLogo + d ? 1 : 0) }} />;
       })}
       <div style={{ position: "absolute", left: W / 2 - 170, top: 360 - 170 }}>
-        <LogoBadge which="santuy" size={340} t={t} at={TT.outroLogo} sweepAt={[58.4]} />
+        <LogoBadge which="santuy" size={340} t={t} at={TT.outroLogo} sweepAt={[TT.END - 0.9]} />
       </div>
       <Abs x={W / 2} y={600} center>
         <Reveal t={t} at={TT.outroText}><Text3D size={96} spacing={0.04}>Santuy Badminton Club</Text3D></Reveal>

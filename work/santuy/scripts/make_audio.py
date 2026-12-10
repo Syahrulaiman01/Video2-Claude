@@ -117,7 +117,7 @@ def chord_at(t): return PROG[int(t // BAR) % 4]
 
 # sections: (start, end, level) for each layer
 def active(t, spans): return any(a <= t < b for a, b in spans)
-FILLS = [(TT["S3"] - 0.5, TT["S3"]), (TT["S4"] - 0.5, TT["S4"]), (TT["S5"] - 0.5, TT["S5"]), (TT["S6"] - 0.5, TT["S6"]), (TT["S7"] - 0.5, TT["S7"])]
+FILLS = [(c - 0.5, c) for c in TT["CUTS"][1:]]
 KICK = [(TT["S2"], TT["S8"] - 0.5)]
 SNARE = [(TT["S3"], TT["S8"] - 0.5)]
 HATS = [(TT["S2"], TT["S8"] - 0.5)]
@@ -162,11 +162,11 @@ for b in range(int(END / BAR) + 1):
 # brass stabs on section starts + bar downbeats in the big parts
 def stab(at, g=-8, d=0.7):
     _, ch = chord_at(at + 0.01); music.add(brass([c - 12 for c in ch] + [ch[0] - 24], d), at, g); verb_send.add(brass(ch, d), at, g - 8)
-for at in [TT["title1"], TT["S2"], TT["vs"], TT["S3"], TT["S4"], TT["S5"], TT["S6"], TT["S7"], TT["letsplay"]]: stab(at, -6, 0.9)
+for at in [TT["title1"], TT["S2"], TT["vs"], TT["S3"], TT["B1"], TT["B2"], TT["S7"], TT["letsplay"]]: stab(at, -6, 0.9)
 stab(TT["title2"], -10, 0.5)
 for b in range(int(END / BAR)):
     tm = b * BAR
-    if TT["S3"] < tm < TT["S7"] and tm not in (TT["S4"], TT["S5"], TT["S6"]): stab(tm, -14, 0.35)
+    if TT["S3"] < tm < TT["S7"] and min(abs(tm - c) for c in TT["CUTS"]) > 0.6: stab(tm, -14, 0.35)
 # build: rising snare roll 52.0 -> letsplay, brass hits on beats after LET'S PLAY
 roll_a = TT["final2"]; k = 0
 while roll_a + k * BEAT / 4 < TT["letsplay"] - 0.02:
@@ -183,9 +183,9 @@ for i, (m, dt) in enumerate([(74, 0.0), (81, 0.25), (86, 0.5)]):
     music.add(bell(m + 12, 2.8), at, -18, [-0.3, 0.3, 0][i]); verb_send.add(bell(m + 12, 2.8), at, -14)
 
 # ---------------- SFX ----------------
-for w in [TT["S2"], TT["S3"], TT["S4"], TT["S5"], TT["S6"], TT["S7"]]:
+for w in TT["CUTS"]:
     sfx.add(whoosh(0.7), w - 0.4, -14)
-for at, big in [(TT["title1"], 1.0), (TT["S2"], 0.7), (TT["vs"], 1.0), (TT["S3"], 0.6), (TT["S4"] + 0.2, 0.8), (TT["S5"] + 0.2, 0.8), (TT["S6"] + 0.2, 0.8),
+for at, big in [(TT["title1"], 1.0), (TT["S2"], 0.7), (TT["vs"], 1.0), (TT["S3"], 0.6), (TT["B1"] + 0.1, 0.8), (TT["B2"] + 0.1, 0.8),
                 (TT["S7"], 0.8), (TT["letsplay"], 1.3), (TT["S8"], 1.2)]:
     sfx.add(impact(big), at, -8 if big >= 1 else -11); verb_send.add(impact(big), at, -18)
 sfx.add(riser(1.0), TT["title1"] - 1.0, -12)
@@ -195,13 +195,13 @@ sfx.add(riser(0.6), TT["S8"] - 0.6, -16)
 sfx.add(swish(), TT["title2"] - 0.15, -16)
 sfx.add(swish(0.4), TT["level"] - 0.1, -19)
 sfx.add(swish(0.45), TT["logoL"] - 0.1, -15, -0.5); sfx.add(swish(0.45), TT["logoR"] - 0.1, -15, 0.5)
-for at in [TT["fmtStat1"], TT["fmtStat2"], TT["fmtCats"], TT["fmtRule"]]: sfx.add(swish(0.4), at - 0.1, -18)
-for lst in (TT["MD"], TT["XD"], TT["WD"]):
-    sfx.add(whoosh(0.5, 400, 7000), lst[0] - 0.55, -16)  # panels slide in
-    for at in lst[1:]: sfx.add(swish(0.4), at - 0.15, -15); sfx.add(tick(), at, -22)
-for at in [TT["final1"], TT["final1"] + 0.15]: sfx.add(swish(0.4), at - 0.1, -17)
+for at in [TT["fmtStat1"], TT["fmtStat2"], *TT["cats"], TT["fmtRule"]]: sfx.add(swish(0.4), at - 0.1, -18)
+for B in (TT["B1"], TT["B2"]):
+    for i in range(4): sfx.add(swish(0.35), B + 0.3 + i * 0.28, -21, [-0.4, 0.4][i % 2])
+for at in [TT["final1"], TT["final1R"]]: sfx.add(swish(0.4), at - 0.1, -17)
 sfx.add(swish(0.5), TT["outroLogo"] - 0.1, -16)
 for at in [TT["info1"], TT["info2"]]: sfx.add(swish(0.4), at - 0.1, -19)
+sfx.add(swish(0.4), TT["ed"] - 0.1, -18)
 
 # ---------------- mix ----------------
 # sidechain pump on music/bass from the kick grid
@@ -220,7 +220,18 @@ irn = int(2.2 * SR); ir_t = np.arange(irn) / SR
 ir = np.stack([lp(rng.normal(0, 1, irn), 6000) * np.exp(-ir_t / 0.55) for _ in range(2)], 1) * 0.03
 send = verb_send.x + 0.25 * music.x + 0.15 * sfx.x + 0.08 * drums.x
 wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:N] for c in range(2)], 1)
-mix = drums.x * db(-1) + bas * db(0) + mus * db(0) + sfx.x * db(-1) + wet * db(-6)
+bed = drums.x * db(-1) + bas * db(0) + mus * db(0) + wet * db(-6)
+# ---- voiceover: placed at OFF, gain only; bed ducks under it ----
+w = wave.open(f"{P}/assets/vo_src.wav"); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(np.float32) / 32768
+vo = np.zeros((N, 2), np.float32); i0 = int(TT["OFF"] * SR); v = v[: N - i0]; vo[i0:i0 + len(v)] = v
+mono = np.abs(vo.mean(1)); hop = SR // 100
+env_ = np.array([mono[i:i + hop].max() for i in range(0, N, hop)]); act = (env_ > db(-36)).astype(float)
+act = np.repeat(np.clip(np.convolve(act, np.ones(30) / 30, "same") * 2.0, 0, 1), hop)[:N]
+vo_rms = np.sqrt(np.mean(vo[act > 0.5] ** 2))
+g_bed = vo_rms * db(-6) / (np.sqrt(np.mean(bed ** 2)) + 1e-9)
+bed *= g_bed; fx = sfx.x * g_bed  # SFX keep their level relative to the music
+mix = vo + bed * (1 - act * (1 - db(-7)))[:, None] + fx * (1 - act * (1 - db(-4)))[:, None]
+print("bed under voice: %.1f dB" % (20 * np.log10(np.sqrt(np.mean((bed * db(-7))[act > 0.5] ** 2)) / vo_rms)))
 mix[:, 0] = hp(mix[:, 0], 28); mix[:, 1] = hp(mix[:, 1], 28)
 fo = int(0.9 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
 
