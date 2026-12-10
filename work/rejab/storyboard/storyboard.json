@@ -1,0 +1,160 @@
+{
+ "title": "Amalan Bulan Rejab",
+ "version": 1,
+ "frames": [
+  {
+   "n": 1,
+   "t": 1.0,
+   "line": "Ramadan belum tiba…",
+   "visual": "Bulan sabit naik, sinar emas; RAMADAN BELUM TIBA; kad bulan REJAB → SYAABAN → RAMADAN, 'KITA DI SINI'",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 3.9,
+   "line": "…kita mula buat persediaan",
+   "visual": "MASA UNTUK BERSEDIA, garis emas bergerak dari Rejab ke Ramadan",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 7.2,
+   "line": "Dah tahu nak buat amalan apa sepanjang bulan Rejab ni?",
+   "visual": "AMALAN APA? + REJAB besar masuk (tracking), tanda soal terapung",
+   "changed": false
+  },
+  {
+   "n": 4,
+   "t": 11.6,
+   "line": "Rejab salah satu daripada empat bulan haram yang dimuliakan Allah",
+   "visual": "Roda 12 bulan Hijrah berputar; Muharam, Rejab, Zulkaedah, Zulhijah menyala emas; 4 BULAN HARAM",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 14.6,
+   "line": "Ada tiga amalan yang boleh kita mulakan",
+   "visual": "3 AMALAN + tiga kad (Doa & Istighfar, Amal Soleh, Puasa Sunat)",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 17.5,
+   "line": "Pertama, perbanyakkan doa dan istighfar",
+   "visual": "Lencana 1, DOA & ISTIGHFAR, tasbih 33 butir bercahaya bergerak",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 22.4,
+   "line": "…agar kita dipertemukan dengan Ramadan",
+   "visual": "MOGA DIPERTEMUKAN DENGAN RAMADAN, bulan sabit muncul di tengah tasbih",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 25.4,
+   "line": "Kedua, perbanyakkan amal soleh",
+   "visual": "Lencana 2, AMAL SOLEH, tiga kad masuk (malap)",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 30.9,
+   "line": "Bersedekah, jaga solat… membaca Al-Quran",
+   "visual": "Kad menyala ikut suara: SEDEKAH (syiling jatuh), SOLAT TEPAT WAKTU (masjid + jam), BACA AL-QURAN (Mushaf hiasan, tiada tulisan)",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 33.0,
+   "line": "Kalau masih belum lancar mengaji…",
+   "visual": "Cahaya zamrud + emas, Mushaf terbuka atas rehal, BELUM LANCAR MENGAJI?",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 36.5,
+   "line": "…nak perbaiki bacaan Al-Quran, jangan malu untuk belajar",
+   "visual": "NAK PERBAIKI BACAAN AL-QURAN? + JANGAN MALU UNTUK BELAJAR",
+   "changed": false
+  },
+  {
+   "n": 12,
+   "t": 40.0,
+   "line": "Sekarang ni, dengan aplikasi AMINA pun kita boleh belajar mengaji",
+   "visual": "Sapuan cahaya zamrud-emas, klip SEBENAR masuk (frame pertama), sari kata di bawah klip",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 45.5,
+   "line": "(VO berhenti — audio asal klip)",
+   "visual": "Klip membesar & dimainkan: qari bacakan ayat 1, pengguna sebut, AMINA: 'Masya Allah… Sempurna' + bingkai fokus",
+   "changed": false
+  },
+  {
+   "n": 14,
+   "t": 49.6,
+   "line": "(audio asal klip)",
+   "visual": "Ayat 2: perkataan merah ditanda AMINA, bingkai fokus emas; BELAJAR & BETULKAN BACAAN BERSAMA AMINA",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 53.8,
+   "line": "(audio asal klip)",
+   "visual": "Keputusan 86% 'Hampir tepat', Tip Cikgu Amina: Sebut 'sa', bukan 'fa' — bingkai fokus",
+   "changed": false
+  },
+  {
+   "n": 16,
+   "t": 58.5,
+   "line": "Ketiga, bagi yang mampu, amalkan puasa sunat…",
+   "visual": "Lencana 3, PUASA SUNAT, BAGI YANG MAMPU, jalur 7 hari",
+   "changed": false
+  },
+  {
+   "n": 17,
+   "t": 60.8,
+   "line": "…Isnin dan Khamis",
+   "visual": "ISN & KHA menyala ✓, ISNIN & KHAMIS",
+   "changed": false
+  },
+  {
+   "n": 18,
+   "t": 63.5,
+   "line": "…puasa Hari Putih pada 13, 14 dan 15 Rejab",
+   "visual": "Bulan purnama naik, HARI PUTIH, kad 13·14·15 REJAB muncul ikut sebutan",
+   "changed": false
+  },
+  {
+   "n": 19,
+   "t": 67.6,
+   "line": "…bersamaan 23, 24 dan 25 Disember",
+   "visual": "Kad berpusing jadi 23·24·25 DISEMBER, BERSAMAAN",
+   "changed": false
+  },
+  {
+   "n": 20,
+   "t": 71.5,
+   "line": "Ingat, tak perlu tunggu Ramadan untuk mula berubah",
+   "visual": "INGAT, TAK PERLU TUNGGU RAMADAN, anak tangga emas menyala naik",
+   "changed": false
+  },
+  {
+   "n": 21,
+   "t": 75.0,
+   "line": "Jadikan Rejab sebagai permulaan…",
+   "visual": "PERMULAAN, laluan cahaya ke masjid & bulan sabit, LEBIH DEKAT DENGAN ALLAH",
+   "changed": false
+  },
+  {
+   "n": 22,
+   "t": 79.5,
+   "line": "(penutup)",
+   "visual": "SALAM REJAB 1448H, tanglung, 'Simpan & kongsikan ilmu yang bermanfaat ini' + ikon simpan & kongsi, kilauan",
+   "changed": false
+  }
+ ]
+}
