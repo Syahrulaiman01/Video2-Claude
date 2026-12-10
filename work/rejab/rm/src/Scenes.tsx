@@ -225,7 +225,7 @@ export const S7: React.FC<P> = ({ t }) => {
   );
 };
 
-// ============ S8 REAL CLIP: AMINA Studio Surah recitation + correction (original footage, original audio) ============
+// ============ S8 REAL CLIP: AMINA Studio Surah correction (original footage, muted; narration continues) ============
 const CW = 864, CH = 1620; // cropped clip size (status bar removed, interface untouched)
 const Focus: React.FC<{ t: number; a: number; b: number; r: [number, number, number, number]; s: number; x0: number; y0: number }> = ({ t, a, b, r, s, x0, y0 }) => {
   const o = lin(t, a, a + 0.3, 0, 1) * (1 - lin(t, b - 0.3, b, 0, 1)), pulse = 0.75 + 0.25 * Math.sin((t - a) * 6), pad = 10;
@@ -244,16 +244,16 @@ const Focus: React.FC<{ t: number; a: number; b: number; r: [number, number, num
 export const S8: React.FC<P> = ({ t }) => {
   const a = T.s8, end = T.C0 + T.CLIPLEN;
   const enter = sp(t, a + 0.1, { damping: 16, stiffness: 120 });
-  const grow = lin(t, T.CUT - 0.1, T.CUT + 0.55, 0, 1, ease);
-  const s = 0.6 + 0.3 * grow, w = CW * s, h = CH * s, x0 = 540 - w / 2, y0 = 360 - 75 * grow + (1 - enter) * 300;
+  const s = 0.74, w = CW * s, h = CH * s, x0 = 540 - w / 2, y0 = 262 + (1 - enter) * 300;
   const ct = t - T.C0; // clip-local time
   const sweep = lin(t, a - 0.25, a + 0.55, -0.3, 1.3);
   return (
     <AbsoluteFill>
       <BG t={t} glow={0.6} />
       <Halo x={540} y={y0 + h / 2} r={620} o={0.45} color="19,128,95" />
-      <Row top={95}><H t={t} at={a + 0.2} size={grow > 0.5 ? 46 : 52} color={E.cream}>NAK PERBAIKI BACAAN AL-QURAN?</H></Row>
-      <Row top={178}><H t={t} at={T.C0 + 6.6} size={35} color={E.gold2} glow>BELAJAR & BETULKAN BACAAN BERSAMA AMINA</H></Row>
+      <Row top={88}><H t={t} at={a + 0.15} size={50} color={E.cream}>NAK PERBAIKI BACAAN AL-QURAN?</H></Row>
+      <Row top={170}><H t={t} at={T.malu} exit={38.25} size={40} color={E.mint}>JANGAN MALU UNTUK BELAJAR</H></Row>
+      <Row top={172}><H t={t} at={38.55} size={35} color={E.gold2} glow>BELAJAR & BETULKAN BACAAN BERSAMA AMINA</H></Row>
       <div style={{ position: "absolute", left: x0, top: y0, width: w, height: h, borderRadius: 28, overflow: "hidden", opacity: Math.min(1, enter * 1.5),
         border: `3px solid ${E.gold}`, boxShadow: "0 0 50px rgba(19,128,95,0.8), 0 0 90px rgba(232,195,106,0.3), 0 40px 80px rgba(0,0,0,0.5)" }}>
         {t < T.C0 && <Img src={staticFile("clip_first.jpg")} style={{ width: w, height: h }} />}
@@ -263,10 +263,9 @@ export const S8: React.FC<P> = ({ t }) => {
         {t >= end - 1 / FPS && <Img src={staticFile("clip_last.jpg")} style={{ position: "absolute", left: 0, top: 0, width: w, height: h }} />}
       </div>
       {/* subtle focus indicators around the app's own feedback (no overlay on the Quranic words) */}
-      <Focus t={t} a={T.C0 + 3.4} b={T.C0 + 6.3} r={[84, 690, 692, 520]} s={s} x0={x0} y0={y0} />
-      <Focus t={t} a={T.C0 + 6.95} b={T.C0 + 9.4} r={[84, 842, 696, 140]} s={s} x0={x0} y0={y0} />
-      <Focus t={t} a={T.C0 + 10.6} b={T.C0 + 11.9} r={[52, 282, 760, 282]} s={s} x0={x0} y0={y0} />
-      <Focus t={t} a={T.C0 + 11.6} b={end + 0.3} r={[52, 594, 760, 132]} s={s} x0={x0} y0={y0} />
+      <Focus t={t} a={T.C0 + 1.75} b={T.C0 + 4.2} r={[84, 842, 696, 140]} s={s} x0={x0} y0={y0} />
+      <Focus t={t} a={T.C0 + 5.4} b={T.C0 + 6.7} r={[52, 282, 760, 282]} s={s} x0={x0} y0={y0} />
+      <Focus t={t} a={T.C0 + 6.4} b={end + 0.3} r={[52, 594, 760, 132]} s={s} x0={x0} y0={y0} />
       {/* emerald + gold light sweep transition in */}
       <AbsoluteFill style={{ opacity: sweep > -0.3 && sweep < 1.3 ? 1 : 0, background: `linear-gradient(115deg, rgba(0,0,0,0) ${sweep * 100 - 25}%, rgba(127,224,189,0.55) ${sweep * 100 - 8}%, rgba(255,226,154,0.85) ${sweep * 100}%, rgba(127,224,189,0.55) ${sweep * 100 + 8}%, rgba(0,0,0,0) ${sweep * 100 + 25}%)`, mixBlendMode: "screen" }} />
     </AbsoluteFill>

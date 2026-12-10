@@ -1,5 +1,4 @@
-# Rejab mix: VO (gain only) paused at T.CUT; the supplied AMINA clip's ORIGINAL audio (gain only: no speed, pitch or edit) plays in the gap;
-# soft synthesised ambient bed + gentle SFX, both fully muted while the clip (Quran recitation + correction) plays.
+# Rejab mix: continuous VO (gain only) + soft synthesised ambient bed + gentle SFX. The AMINA clip is shown muted (user's choice).
 import numpy as np, wave, os, subprocess, json
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TT = json.load(open(f"{P}/rm/src/timing.json"))
@@ -8,17 +7,11 @@ rng = np.random.default_rng(7); db = lambda v: 10 ** (v / 20)
 def load(p):
     w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(np.float32) / 32768
     assert w.getframerate() == SR; return x if x.shape[1] == 2 else np.repeat(x, 2, 1)
-v = load(f"{A}/vo_src.wav"); cut = int(TT["CUT"] * SR)
-vo = np.zeros((N, 2), np.float32); vo[:cut] = v[:cut]; r0 = int(TT["R"] * SR); rest = v[cut:][:N - r0]; vo[r0:r0 + len(rest)] = rest
+v = load(f"{A}/vo_src.wav")[:N]; vo = np.zeros((N, 2), np.float32); vo[:len(v)] = v  # continuous narration (clip is muted)
 mono = np.abs(vo.mean(1)); hop = SR // 100
 env = np.array([mono[i:i + hop].max() for i in range(0, N, hop)]); act = (env > db(-38)).astype(float)
 act = np.repeat(np.clip(np.convolve(act, np.ones(25) / 25, "same") * 1.8, 0, 1), hop)[:N]
 vo_rms = np.sqrt(np.mean(vo[act > 0.5] ** 2))
-# clip audio: match its speech level to the VO's speech level (single gain)
-c = load(f"{A}/clip_audio.wav"); cm = np.abs(c.mean(1)); ce = np.repeat([cm[i:i + hop].max() for i in range(0, len(c), hop)], hop)[:len(c)]
-c_rms = np.sqrt(np.mean(c[ce > db(-38)] ** 2)); c = c * (vo_rms / c_rms) * db(-0.5)
-clip = np.zeros((N, 2), np.float32); c0 = int(TT["C0"] * SR); clip[c0:c0 + len(c)] = c[:N - c0]
-print("clip gain %.1f dB" % (20 * np.log10(vo_rms / c_rms)))
 # ---------- ambient bed: slow pad chords (D minor-ish, calm), soft bells; no drums ----------
 t = np.arange(N) / SR; music = np.zeros(N, np.float32)
 def note(m): return 440 * 2 ** ((m - 69) / 12)
@@ -57,16 +50,12 @@ def sparkle():
     for k in range(6):
         cc = chime(1568 * 2 ** (rng.integers(0, 8) / 12))[: int(0.4 * SR)] * 0.5; i = int(k * 0.06 * SR); o[i:i + len(cc)] += cc[: len(o) - i]
     return o
-for tm in [TT["s2"], TT["s3"], TT["s4"], TT["s5"], TT["s6"], TT["s7"], TT["s8"], TT["R"] - 0.2, TT["s10"], TT["s11"], TT["outro"]]: place(whoosh(), tm - 0.15, -30)
+for tm in [TT["s2"], TT["s3"], TT["s4"], TT["s5"], TT["s6"], TT["s7"], TT["s8"], TT["s9"], TT["s10"], TT["s11"], TT["outro"]]: place(whoosh(), tm - 0.15, -30)
 for tm in [TT["tiga"] + 0.1, TT["tiga"] + 0.3, TT["tiga"] + 0.5, TT["sedekah"], TT["solat"], TT["quran"] - 0.3, TT["isnin"], TT["khamis"], TT["d13"], TT["d14"], TT["d15"], TT["d23"], TT["d24"], TT["d25"]]: place(soft(), tm, -28, rng.uniform(-.3, .3))
 for tm in [TT["empat"], TT["s5"], TT["s6"], TT["s9"], TT["putih"]]: place(chime(880), tm, -30)
 for tm in [0.3, TT["ramadan1"], TT["s7"] + 0.2, TT["allah"], TT["chime"]]: place(sparkle(), tm, -32, 0.1)
 sfx *= vo_rms / 0.1 * (1 - act * (1 - db(-3)))[:, None]
-# ---------- mute music & SFX around the clip (recitation + correction) ----------
-g = np.ones(N, np.float32); a, b = int((TT["CUT"] - 0.35) * SR), int((TT["R"] - 0.1) * SR); fade = int(0.35 * SR)
-g[a:a + fade] = np.linspace(1, 0, fade); g[a + fade:b] = 0; g[b:b + fade] = np.linspace(0, 1, fade)
-music *= g[:, None]; sfx *= g[:, None]
-mix = vo + clip + music + sfx; fo = int(0.4 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
+mix = vo + music + sfx; fo = int(0.4 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 def wr(p, x):
     w = wave.open(p, "w"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 os.makedirs(f"{P}/stems", exist_ok=True); pre = f"{P}/stems/premaster.wav"; wr(pre, mix * 0.5)
@@ -78,4 +67,3 @@ subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", pre,
 r = subprocess.run(["ffmpeg", "-hide_banner", "-i", OUT, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 print([l.strip() for l in r.splitlines() if l.strip().startswith(("I:", "Peak:"))][-2:])
 print("music under voice: %.1f dB" % (20 * np.log10(np.sqrt(np.mean(music[act > 0.5] ** 2)) / vo_rms)))
-print("music+sfx max during clip:", float(np.abs((music + sfx)[int(TT['C0'] * SR):int((TT['C0'] + TT['CLIPLEN']) * SR)]).max()))

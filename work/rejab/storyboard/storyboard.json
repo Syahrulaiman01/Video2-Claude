@@ -1,6 +1,6 @@
 {
  "title": "Amalan Bulan Rejab",
- "version": 1,
+ "version": 2,
  "frames": [
   {
    "n": 1,
@@ -67,91 +67,84 @@
   },
   {
    "n": 10,
-   "t": 33.0,
+   "t": 33.5,
    "line": "Kalau masih belum lancar mengaji…",
    "visual": "Cahaya zamrud + emas, Mushaf terbuka atas rehal, BELUM LANCAR MENGAJI?",
-   "changed": false
+   "changed": true
   },
   {
    "n": 11,
-   "t": 36.5,
-   "line": "…nak perbaiki bacaan Al-Quran, jangan malu untuk belajar",
-   "visual": "NAK PERBAIKI BACAAN AL-QURAN? + JANGAN MALU UNTUK BELAJAR",
-   "changed": false
+   "t": 35.6,
+   "line": "…nak perbaiki bacaan Al-Quran,",
+   "visual": "Sapuan cahaya, klip SEBENAR masuk & dimainkan SENYAP; NAK PERBAIKI BACAAN AL-QURAN?; narator terus bercakap",
+   "changed": true
   },
   {
    "n": 12,
-   "t": 40.0,
-   "line": "Sekarang ni, dengan aplikasi AMINA pun kita boleh belajar mengaji",
-   "visual": "Sapuan cahaya zamrud-emas, klip SEBENAR masuk (frame pertama), sari kata di bawah klip",
-   "changed": false
+   "t": 37.5,
+   "line": "…jangan malu untuk belajar.",
+   "visual": "JANGAN MALU UNTUK BELAJAR; klip: perkataan merah ditanda AMINA + bingkai fokus emas",
+   "changed": true
   },
   {
    "n": 13,
-   "t": 45.5,
-   "line": "(VO berhenti — audio asal klip)",
-   "visual": "Klip membesar & dimainkan: qari bacakan ayat 1, pengguna sebut, AMINA: 'Masya Allah… Sempurna' + bingkai fokus",
-   "changed": false
+   "t": 39.5,
+   "line": "Sekarang ni, dengan aplikasi AMINA pun…",
+   "visual": "BELAJAR & BETULKAN BACAAN BERSAMA AMINA; klip: keputusan 86%",
+   "changed": true
   },
   {
    "n": 14,
-   "t": 49.6,
-   "line": "(audio asal klip)",
-   "visual": "Ayat 2: perkataan merah ditanda AMINA, bingkai fokus emas; BELAJAR & BETULKAN BACAAN BERSAMA AMINA",
-   "changed": false
+   "t": 41.3,
+   "line": "…kita boleh belajar mengaji.",
+   "visual": "Klip: Tip Cikgu Amina 'Sebut sa, bukan fa' + bingkai fokus",
+   "changed": true
   },
   {
    "n": 15,
-   "t": 53.8,
-   "line": "(audio asal klip)",
-   "visual": "Keputusan 86% 'Hampir tepat', Tip Cikgu Amina: Sebut 'sa', bukan 'fa' — bingkai fokus",
-   "changed": false
-  },
-  {
-   "n": 16,
-   "t": 58.5,
+   "t": 44.6,
    "line": "Ketiga, bagi yang mampu, amalkan puasa sunat…",
    "visual": "Lencana 3, PUASA SUNAT, BAGI YANG MAMPU, jalur 7 hari",
    "changed": false
   },
   {
-   "n": 17,
-   "t": 60.8,
+   "n": 16,
+   "t": 46.9,
    "line": "…Isnin dan Khamis",
    "visual": "ISN & KHA menyala ✓, ISNIN & KHAMIS",
    "changed": false
   },
   {
-   "n": 18,
-   "t": 63.5,
+   "n": 17,
+   "t": 49.6,
    "line": "…puasa Hari Putih pada 13, 14 dan 15 Rejab",
    "visual": "Bulan purnama naik, HARI PUTIH, kad 13·14·15 REJAB muncul ikut sebutan",
    "changed": false
   },
   {
-   "n": 19,
-   "t": 67.6,
+   "n": 18,
+   "t": 53.7,
    "line": "…bersamaan 23, 24 dan 25 Disember",
    "visual": "Kad berpusing jadi 23·24·25 DISEMBER, BERSAMAAN",
    "changed": false
   },
   {
-   "n": 20,
-   "t": 71.5,
+   "n": 19,
+   "t": 57.6,
    "line": "Ingat, tak perlu tunggu Ramadan untuk mula berubah",
    "visual": "INGAT, TAK PERLU TUNGGU RAMADAN, anak tangga emas menyala naik",
    "changed": false
   },
   {
-   "n": 21,
-   "t": 75.0,
+   "n": 20,
+   "t": 61.1,
    "line": "Jadikan Rejab sebagai permulaan…",
    "visual": "PERMULAAN, laluan cahaya ke masjid & bulan sabit, LEBIH DEKAT DENGAN ALLAH",
    "changed": false
   },
   {
-   "n": 22,
-   "t": 79.5,
+   "n": 21,
+   "t": 65.8,
    "line": "(penutup)",
    "visual": "SALAM REJAB 1448H, tanglung, 'Simpan & kongsikan ilmu yang bermanfaat ini' + ikon simpan & kongsi, kilauan",
    "changed": false
