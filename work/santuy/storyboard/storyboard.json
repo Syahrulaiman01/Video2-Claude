@@ -1,13 +1,13 @@
 {
  "title": "Santuy BC vs McMinton BC Opener",
- "version": 3,
+ "version": 4,
  "frames": [
   {
    "n": 1,
    "t": 3.2,
    "line": "Opening hit at 1.0 s, stab at 2.0 s",
-   "visual": "S1: purple/pink geometric panels fly in; SANTUY BC 3D headline + FRIENDLY MATCH plate",
-   "changed": false
+   "visual": "S1: purple/pink geometric panels fly in; SANTUY BC 3D headline + FRIENDLY MATCH plate; NEW: LEVEL · HIGH BEGINNER",
+   "changed": true
   },
   {
    "n": 2,
@@ -49,7 +49,7 @@
    "t": 25.1,
    "line": "MD 2",
    "visual": "Ammar / Afizul vs Sandro / Hanafy",
-   "changed": true
+   "changed": false
   },
   {
    "n": 8,
@@ -91,7 +91,7 @@
    "t": 48.5,
    "line": "WD 2",
    "visual": "Mimie / Laili vs Nunad / Shii",
-   "changed": true
+   "changed": false
   },
   {
    "n": 14,

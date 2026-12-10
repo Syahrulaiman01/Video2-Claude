@@ -193,6 +193,7 @@ sfx.add(riser(1.2), TT["S2"] - 1.2, -18)
 sfx.add(riser(1.5), TT["letsplay"] - 1.5, -12)
 sfx.add(riser(0.6), TT["S8"] - 0.6, -16)
 sfx.add(swish(), TT["title2"] - 0.15, -16)
+sfx.add(swish(0.4), TT["level"] - 0.1, -19)
 sfx.add(swish(0.45), TT["logoL"] - 0.1, -15, -0.5); sfx.add(swish(0.45), TT["logoR"] - 0.1, -15, 0.5)
 for at in [TT["fmtStat1"], TT["fmtStat2"], TT["fmtCats"], TT["fmtRule"]]: sfx.add(swish(0.4), at - 0.1, -18)
 for lst in (TT["MD"], TT["XD"], TT["WD"]):

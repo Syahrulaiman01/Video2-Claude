@@ -74,7 +74,7 @@ export const S1: React.FC<P> = ({ t }) => {
         <Sweep t={t} at={3.4} dur={1.0} strength={0.18} />
       </div>
       <div style={{ position: "absolute", left: 240 + (1 - lin(t, 0.3, 1.0, 0, 1)) * -1600, top: 270, width: 520, height: 14, background: C.pink, transform: "skewX(-16deg)", boxShadow: `0 0 26px ${C.pink}` }} />
-      <div style={{ position: "absolute", left: 1150 + (1 - lin(t, 0.4, 1.1, 0, 1)) * 1400, top: 786, width: 540, height: 14, background: C.pink, transform: "skewX(-16deg)", boxShadow: `0 0 26px ${C.pink}` }} />
+      <div style={{ position: "absolute", left: 1330 + (1 - lin(t, 0.4, 1.1, 0, 1)) * 1400, top: 786, width: 400, height: 14, background: C.pink, transform: "skewX(-16deg)", boxShadow: `0 0 26px ${C.pink}` }} />
       <div style={{ position: "absolute", left: 120, top: 230 + (1 - lin(t, 0.35, 1.05, 0, 1)) * -700, width: 260, height: 620, transform: "skewX(-16deg)",
         border: `3px solid ${C.violet}`, opacity: 0.7 }} />
       <div style={{ position: "absolute", left: 1540, top: 230 + (1 - lin(t, 0.5, 1.2, 0, 1)) * 900, width: 260, height: 620, transform: "skewX(-16deg)",
@@ -82,7 +82,7 @@ export const S1: React.FC<P> = ({ t }) => {
       <div style={{ position: "absolute", left: W / 2 - 330, top: H / 2 - 330, width: 660, height: 660, opacity: 0.35 * frameK,
         border: `2px solid ${C.violet}`, transform: `rotate(${45 + (1 - frameK) * 90}deg) scale(${0.4 + 0.6 * frameK})` }} />
       {[0, 1, 2, 3, 4].map((i) => (
-        <Line key={i} t={t} at={0.55 + i * 0.07} x={360 + i * 40} y={850 + i * 14} w={1200 - i * 80} h={2} color={i % 2 ? C.violet : "rgba(255,255,255,0.6)"} from={i % 2 ? "right" : "left"} />
+        <Line key={i} t={t} at={0.55 + i * 0.07} x={360 + i * 40} y={905 + i * 12} w={1200 - i * 80} h={2} color={i % 2 ? C.violet : "rgba(255,255,255,0.6)"} from={i % 2 ? "right" : "left"} />
       ))}
       {/* headline */}
       <Abs x={W / 2} y={355} center>
@@ -95,6 +95,14 @@ export const S1: React.FC<P> = ({ t }) => {
       <Abs x={W / 2} y={640} center>
         <Reveal t={t} at={TT.title2} dur={0.55} dir="left">
           <Tag size={84}>Friendly Match</Tag>
+        </Reveal>
+      </Abs>
+      <Abs x={W / 2} y={790} center>
+        <Reveal t={t} at={TT.level} dur={0.5}>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <Kicker size={26} color={C.white}>Level</Kicker>
+            <Tag size={40} outline>High Beginner</Tag>
+          </div>
         </Reveal>
       </Abs>
     </Cam>
