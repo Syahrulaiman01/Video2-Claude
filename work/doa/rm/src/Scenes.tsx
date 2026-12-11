@@ -34,7 +34,7 @@ export const Subs: React.FC<P> = ({ t }) => {
 // ============ reusable pieces ============
 const Divider: React.FC<{ t: number; at: number; o?: number; top?: number }> = ({ t, at, o = 1, top = 560 }) => {
   const k = lin(t, at, at + 0.8, 0, 1, inout);
-  return <div style={{ position: "absolute", left: 538, top, width: 4, height: (1420 - top) * k, opacity: o, background: `linear-gradient(180deg, ${K.gold2}, ${K.gold})`, boxShadow: `0 0 24px ${K.gold}` }} />;
+  return <div style={{ position: "absolute", left: 538, top, width: 4, height: (1420 - top) * k, opacity: Math.min(0.999, o), background: `linear-gradient(180deg, ${K.gold2}, ${K.gold})`, boxShadow: `0 0 24px ${K.gold}` }} />;
 };
 // premium gold numeral with a light sweep
 const NumBadge: React.FC<{ t: number; at: number; n: string; top?: number; size?: number; exit?: number }> = ({ t, at, n, top = 110, size = 150, exit }) => {
@@ -409,9 +409,9 @@ export const S7: React.FC<P> = ({ t }) => {
   return (
     <AbsoluteFill style={{ background: K.black }}>
       <Cam s={lin(t, a, T.s8 + 0.3, 1.04, 1.0, inout)}>
-        <div style={{ position: "absolute", inset: 0, opacity: 1 - 0.75 * merge }}>
+        <div style={{ position: "absolute", inset: 0, opacity: Math.min(0.999, 1 - 0.75 * merge) }}>
           {/* modest home */}
-          <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: 1920, overflow: "hidden", background: "linear-gradient(180deg, #1d2430 0%, #2a2a30 60%, #0a0b0e 100%)", filter: `brightness(${dimL})`, transform: `translateX(${-merge * 120}px)` }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: 1920, overflow: "hidden", background: "linear-gradient(180deg, #1d2430 0%, #2a2a30 60%, #0a0b0e 100%)", filter: `brightness(${dimL})`, transform: `translate3d(${-merge * 120}px, 0, 0)`, willChange: "transform" }}>
             <div style={{ position: "absolute", left: 190, top: 640, width: 160, height: 180, background: "#5a7090", border: "8px solid #1a1f28", opacity: 0.8 }} />
             <div style={{ position: "absolute", left: 0, right: 0, top: 1150, bottom: 0, background: "#16161a" }} />
             <div style={{ position: "absolute", left: 130, top: 1110, width: 280, height: 40, background: "#5a4a38", borderRadius: 6 }} />
@@ -419,7 +419,7 @@ export const S7: React.FC<P> = ({ t }) => {
             <div style={{ position: "absolute", left: 230, top: 1150 - 250 }}><Person h={250} /></div>
           </div>
           {/* comfortable home */}
-          <div style={{ position: "absolute", left: 540, top: 0, width: 540, height: 1920, overflow: "hidden", background: "linear-gradient(180deg, #2c2238 0%, #3c2c44 60%, #0c0a0e 100%)", filter: `brightness(${dimR})`, transform: `translateX(${merge * 120}px)` }}>
+          <div style={{ position: "absolute", left: 540, top: 0, width: 540, height: 1920, overflow: "hidden", background: "linear-gradient(180deg, #2c2238 0%, #3c2c44 60%, #0c0a0e 100%)", filter: `brightness(${dimR})`, transform: `translate3d(${merge * 120}px, 0, 0)`, willChange: "transform" }}>
             <div style={{ position: "absolute", left: 60, top: 560, width: 420, height: 380, background: "linear-gradient(180deg, #13203a, #2a3c5a)", border: "8px solid #1a1422" }}>
               {Array.from({ length: 18 }).map((_, i) => <div key={i} style={{ position: "absolute", left: rand(i) * 400, top: 200 + rand(i + 3) * 160, width: 6, height: 10, background: "rgba(255,210,140,0.7)" }} />)}
             </div>
