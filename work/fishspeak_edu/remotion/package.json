@@ -1,0 +1,16 @@
+{
+  "name": "fishspeak-video-edu",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render FishSpeak ../output/FishSpeak_Edu_AirNampakBersih_9x16.mp4 --codec h264 --audio-codec aac --crf 16 --audio-bitrate 320k --concurrency 4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@types/react": "^18.3.32",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549",
+    "typescript": "^7.0.2"
+  }
+}
