@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { FPS, lin, useFonts } from "./brand";
-import { Finish } from "./kit";
+import { Finish, inout } from "./kit";
 import { Outro, S1, S10, S11, S2, S3, S4, S5, S6, S7, S8, S9, Subs, T } from "./Scenes";
 export const DURATION = T.END;
 const SC: [number, number, React.FC<{ t: number }>, number][] = [
@@ -16,7 +16,7 @@ export const Video: React.FC = () => {
       {SC.map(([a, b, S, x], i) => {
         const nx = i + 1 < SC.length ? SC[i + 1][3] : 0;
         if (t < a - x / 2 || t > b + nx / 2) return null;
-        const o = x ? lin(t, a - x / 2, a + x / 2, 0, 1) : 1;
+        const o = x ? lin(t, a - x / 2, a + x / 2 - 1.5 / FPS, 0, 1, inout) : 1; // eased, and fully opaque before the outgoing scene unmounts
         return <AbsoluteFill key={i} style={{ opacity: o }}><S t={t} /></AbsoluteFill>;
       })}
       {t < T.outro + 0.3 && <Finish t={t} />}

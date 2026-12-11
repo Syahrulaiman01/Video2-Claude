@@ -375,7 +375,7 @@ export const S9: React.FC<P> = ({ t }) => {
 
 // ============ S10 KEEP DOING GOOD: (a) food at a closed door, (b) a sapling that grows ============
 export const S10: React.FC<P> = ({ t }) => {
-  const a = T.s10, b = T.s10b, bo = lin(t, b - 0.3, b + 0.3, 0, 1);
+  const a = T.s10, b = T.s10b, bo = lin(t, b - 0.35, b + 0.35, 0, 1, inout);
   const wx = lin(t, a + 0.3, b, 600, 140, (x) => x);
   return (
     <AbsoluteFill style={{ background: K.black }}>
