@@ -17,7 +17,7 @@ export const Video: React.FC = () => {
         const nx = i + 1 < SC.length ? SC[i + 1][3] : 0;
         if (t < a - x / 2 || t > b + nx / 2) return null;
         const o = x ? lin(t, a - x / 2, a + x / 2 - 1.5 / FPS, 0, 1, inout) : 1; // eased, and fully opaque before the outgoing scene unmounts
-        return <AbsoluteFill key={i} style={{ opacity: o }}><S t={t} /></AbsoluteFill>;
+        return <AbsoluteFill key={i} style={{ opacity: Math.min(o, 0.999), isolation: "isolate" /* always composited the same way, so no 1-px snap when a fade ends */ }}><S t={t} /></AbsoluteFill>;
       })}
       {t < T.outro + 0.3 && <Finish t={t} />}
       <Subs t={t} />
