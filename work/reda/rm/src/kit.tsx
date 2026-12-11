@@ -98,8 +98,8 @@ export const Cine: React.FC<{ t: number; at: number; exit?: number; size: number
   if (o <= 0.001) return null;
   return (
     <div style={{ position: "absolute", left: 30, right: 30, top, textAlign: "center", opacity: o * (1 - d), filter: `blur(${(1 - k) * 10 + d * 14}px)`,
-      transform: `translateY(${(1 - k) * 26 - d * 40}px) scale(${1 + d * 0.08})` }}>
-      <span style={{ fontFamily: SERIF, fontWeight: weight, fontSize: size, lineHeight: 1.12, letterSpacing: `${ls + (1 - k) * 0.25}em`, whiteSpace: "pre-wrap" }}>
+      transform: `translateY(${(1 - k) * 26 - d * 40}px) scale(${1 + (1 - k) * 0.06 + d * 0.08})` }}>
+      <span style={{ fontFamily: SERIF, fontWeight: weight, fontSize: size, lineHeight: 1.12, letterSpacing: `${ls}em`, whiteSpace: "pre-wrap" }}>
         {parts.map(([s, g], i) => <span key={i} style={{ color: g ? K.gold2 : color, textShadow: g ? "0 0 30px rgba(212,175,55,0.6), 0 0 70px rgba(212,175,55,0.3)" : "0 6px 30px rgba(0,0,0,0.6)" }}>{s}</span>)}
       </span>
     </div>

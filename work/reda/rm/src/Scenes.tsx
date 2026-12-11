@@ -17,10 +17,11 @@ export const Subs: React.FC<P> = ({ t }) => {
     if (t >= st && t < en) { i = k; break; }
   }
   if (i < 0) return null;
-  const ph = CAP[i], outro = t >= T.outro, gold = outro ? C.gold : K.gold2, k0 = lin(t, ph[0][0] - 0.08, ph[0][0] + 0.25, 0, 1, ease);
+  const en0 = i + 1 < CAP.length ? CAP[i + 1][0][0] - 0.08 : 1e9, out = 1 - lin(t, en0 - 0.14, en0, 0, 1);
+  const ph = CAP[i], outro = t >= T.outro, gold = outro ? C.gold : K.gold2, k0 = lin(t, ph[0][0] - 0.08, ph[0][0] + 0.16, 0, 1, ease);
   const endO = 1 - lin(t, ph[ph.length - 1][1] + 0.6, ph[ph.length - 1][1] + 0.9, 0, 1);
   return (
-    <div style={{ position: "absolute", left: 70, right: 70, top: outro ? 1530 : 1450, textAlign: "center", opacity: k0 * endO, transform: `translateY(${(1 - k0) * 14}px)` }}>
+    <div style={{ position: "absolute", left: 70, right: 70, top: outro ? 1530 : 1450, textAlign: "center", opacity: k0 * endO * out, transform: `translateY(${(1 - k0) * 14}px)` }}>
       {ph.map(([a, , w, key], j) => {
         const on = lin(t, a - 0.05, a + 0.12, 0, 1);
         return <span key={j} style={{ display: "inline-block", margin: "0 9px", fontFamily: FONT_BODY, fontWeight: 800, fontSize: 52, lineHeight: 1.3, color: key ? gold : K.white,
@@ -365,7 +366,7 @@ export const S9: React.FC<P> = ({ t }) => {
       <Dust t={t} amount={0.6 + 0.4 * ik} />
       <Cine t={t} at={T.kebaikan - 0.3} exit={T.ikhlas - 0.4} top={220} size={54} parts={[["BUAT KEBAIKAN\nKERANA "], ["ALLAH", true]]} />
       <Small t={t} at={T.bukan9 - 0.1} exit={T.ikhlas - 0.4} top={380} size={34}>BUKAN KERANA NAK DIPUJI</Small>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 700, textAlign: "center", opacity: ik, filter: `blur(${(1 - ik) * 12}px)`, transform: `scale(${1.1 - 0.1 * ik})` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 700, textAlign: "center", opacity: ik, filter: `blur(${(1 - ik) * 12}px)`, transform: `scale(${1.1 - 0.1 * ik + 0.05 * lin(t, T.ikhlas + 0.8, T.s10 + 0.6, 0, 1)})` }}>
         <span style={{ fontFamily: "Cinzel", fontWeight: 800, fontSize: 210, letterSpacing: "0.06em", color: K.gold2, textShadow: "0 0 50px rgba(212,175,55,0.7), 0 0 120px rgba(212,175,55,0.35)" }}>IKHLAS</span>
       </div>
     </AbsoluteFill>
@@ -435,7 +436,7 @@ export const S11: React.FC<P> = ({ t }) => {
       <Cine t={t} at={T.siapa - 0.2} dissolve={T.diss11} top={300} size={56} parts={[["SIAPA PALING RAMAI\nMENYUKAI KITA"]]} />
       <Cine t={t} at={T.tetapi - 0.1} top={220} size={52} parts={[["TETAPI BAGAIMANA KITA"]]} />
       <Cine t={t} at={T.mencari - 0.15} top={310} size={44} parts={[["MENCARI"]]} />
-      <Cine t={t} at={T.reda11 - 0.25} top={380} size={132} parts={[["REDA ALLAH", true]]} />
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${1 + 0.05 * lin(t, T.reda11 + 0.9, T.outro + 0.7, 0, 1)})`, transformOrigin: "50% 450px" }}><Cine t={t} at={T.reda11 - 0.25} top={380} size={132} parts={[["REDA ALLAH", true]]} /></div>
     </AbsoluteFill>
   );
 };

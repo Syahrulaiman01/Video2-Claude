@@ -11,7 +11,10 @@ def load(p):
     return x if x.shape[1] == 2 else np.repeat(x, 2, 1)
 v = load(f"{A}/vo_src.wav"); vo = np.zeros((N, 2), np.float32); src = 0; dst = 0
 for at, d in TT["GAPS"] + [[1e9, 0]]:
-    e = min(int(at * SR), len(v)); seg = v[src:e][:N - dst]; vo[dst:dst + len(seg)] = seg; dst += len(seg) + int(d * SR); src = e
+    e = min(int(at * SR), len(v)); seg = v[src:e][:N - dst].copy(); F = int(0.012 * SR)
+    if src > 0: seg[:F] *= np.linspace(0, 1, F)[:, None]          # soft edge after an inserted pause
+    if d > 0 and len(seg) > F: seg[-F:] *= np.linspace(1, 0, F)[:, None]  # soft edge into the pause (cut sits in a silence between words)
+    vo[dst:dst + len(seg)] = seg; dst += len(seg) + int(d * SR); src = e
     if src >= len(v): break
 mono = np.abs(vo.mean(1)); hop = SR // 100
 env = np.array([mono[i:i + hop].max() for i in range(0, N, hop)]); act = (env > db(-38)).astype(float)
