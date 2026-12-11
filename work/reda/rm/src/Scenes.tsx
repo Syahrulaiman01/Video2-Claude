@@ -380,7 +380,7 @@ export const S10: React.FC<P> = ({ t }) => {
   return (
     <AbsoluteFill style={{ background: K.black }}>
       {/* (a) dusk street door */}
-      <AbsoluteFill style={{ opacity: 1 - bo }}>
+      <AbsoluteFill style={{ opacity: Math.min(0.999, 1 - bo), isolation: "isolate" }}>
         <Cam s={lin(t, a, b, 1.0, 1.05)}>
           <AbsoluteFill style={{ background: "linear-gradient(180deg, #1a2338 0%, #3a3346 55%, #120f14 56%)" }} />
           <div style={{ position: "absolute", left: 640, top: 760, width: 300, height: 320, background: "#241c22" }} />
@@ -391,7 +391,7 @@ export const S10: React.FC<P> = ({ t }) => {
         </Cam>
       </AbsoluteFill>
       {/* (b) sapling grows in dawn light */}
-      <AbsoluteFill style={{ opacity: bo }}>
+      <AbsoluteFill style={{ opacity: Math.min(0.999, bo), isolation: "isolate" }}>
         <Cam s={lin(t, b, T.s11, 1.08, 1.0, inout)}>
           <Sky light={lin(t, b, T.s11, 0.6, 1)} horizon={60} />
           <Sun x={540} y={1150} r={70} o={1} />
