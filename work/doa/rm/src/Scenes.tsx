@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { Background, C, FONT_BODY, LogoGlow, Sparkle, lin, rand, sp } from "./brand";
-import { Back, Beams, Cam, Cine, Dust, Fog, K, Lattice, Mosque, Mushaf, Person, Ridge, Sky, Small, Sun, Walker, DuaHands, Footprint, PrayerMat, Tasbih, ease, inout, mix } from "./kit";
+import { Back, Beams, Cam, Cine, Dust, Fog, K, Lattice, Mosque, Mushaf, Person, Ridge, Sky, Small, Sun, Walker, Footprint, PrayerMat, Tasbih, ease, inout, mix } from "./kit";
 import TJ from "./timing.json";
 import CAPS from "./captions.json";
 export const T = TJ as unknown as Record<string, number>;
@@ -194,6 +194,11 @@ const Scale: React.FC<{ w: number; tilt: number; glow: number }> = ({ w, tilt, g
   </svg>
 );
 
+// hands raised in du'a (user-supplied silhouette), with a soft rim light
+const Hands: React.FC<{ w: number; rim: string; glow: number }> = ({ w, rim, glow }) => (
+  <Img src={staticFile("img/dua_hands.png")} style={{ width: w, height: w * 1.17, filter: `drop-shadow(0 0 3px rgba(${rim},${0.9 * glow})) drop-shadow(0 0 18px rgba(${rim},${0.5 * glow}))` }} />
+);
+
 // ============ S1 HOOK: years of du'a by a rainy window ============
 export const S1: React.FC<P> = ({ t }) => {
   const push = lin(t, 0, T.s2 + 0.3, 1.0, 1.12, (x) => x), cal = Math.min(23, t * 4.4 * lin(t, 0, 4.2, 0.6, 1.2));
@@ -216,7 +221,7 @@ export const S1: React.FC<P> = ({ t }) => {
         <div style={{ position: "absolute", left: 40, top: 520, opacity: lin(t, 0.3, 1.0, 0, 1) }}><Clock r={70} t={t} spin={t * 3.2} /></div>
         <div style={{ position: "absolute", left: 900, top: 520, opacity: lin(t, 0.6, 1.3, 0, 1) }}><Calendar w={130} p={cal} /></div>
         {/* hands raised */}
-        <div style={{ position: "absolute", left: 540 - 230, top: 940 - lin(t, 0, 2, 0, 30, ease), opacity: lin(t, 0, 0.8, 0, 1) }}><DuaHands w={460} rim={0.55} color="#04070c" /></div>
+        <div style={{ position: "absolute", left: 540 - 210, top: 950 - lin(t, 0, 2, 0, 30, ease), opacity: lin(t, 0, 0.8, 0, 1) }}><Hands w={420} rim="150,190,240" glow={0.8} /></div>
       </Cam>
       <Cine t={t} at={0.0} exit={T.s2 - 3.4} top={170} size={62} parts={[["DAH BERTAHUN-TAHUN\nBER"], ["DOA", true], ["…"]]} />
       <Cine t={t} at={1.75} top={170} size={56} parts={[["TAPI KENAPA MASIH\n"], ["BELUM DIMAKBULKAN?", true]]} />
@@ -461,7 +466,7 @@ export const S8: React.FC<P> = ({ t }) => {
           return <div key={i} style={{ position: "absolute", left: q[0] - 14 + (i % 2 ? 16 : -16) * (1 - i / 16), top: q[1] - 30, transform: `scale(${1 - (i / 8) * 0.55})`, opacity: lit }}><Footprint s={60} lit={lit} left={i % 2 === 0} /></div>; })}
         <div style={{ position: "absolute", left: p[0] - 50 * sc, top: p[1] - 250 * sc, transform: `scale(${sc})`, transformOrigin: "0 0", opacity: lin(t, T.teruskan2 - 0.2, T.teruskan2 + 0.3, 0, 1) }}><Back h={250} phase={(t - a) * 5} /></div>
       </Cam>
-      <div style={{ position: "absolute", left: 540 - 240, top: 880, opacity: hands, transform: `translateY(${(1 - hands) * 40}px)` }}><DuaHands w={480} rim={0.9} /></div>
+      <div style={{ position: "absolute", left: 540 - 210, top: 900, opacity: hands, transform: `translateY(${(1 - hands) * 40}px)` }}><Hands w={420} rim="255,214,140" glow={1} /></div>
       <Dust t={t} amount={0.4 + 0.6 * l} />
       <Cine t={t} at={a + 0.0} exit={T.teruskan2 - 0.2} top={230} size={64} parts={[["TERUSKAN "], ["BERDOA", true]]} />
       <Cine t={t} at={T.teruskan2 - 0.1} exit={T.jangan8 - 0.1} top={230} size={64} parts={[["TERUSKAN "], ["BERUSAHA", true]]} />
