@@ -1,13 +1,13 @@
 {
  "title": "Santuy BC vs McMinton BC Opener (VO)",
- "version": 6,
+ "version": 7,
  "frames": [
   {
    "n": 1,
    "t": 4.67,
    "line": "Mempersembahkan Friendly Match Santuy yang ke-24.",
    "visual": "SANTUY BC + FRIENDLY MATCH + chip #24 (keluar tepat masa 'ke-24')",
-   "changed": true
+   "changed": false
   },
   {
    "n": 2,
@@ -53,28 +53,28 @@
   },
   {
    "n": 8,
-   "t": 29.17,
-   "line": "Siapakah yang bakal membawa pulang kemenangan?",
-   "visual": "Papan 2: XD 1–2 dan WD 1–2",
-   "changed": false
+   "t": 30.4,
+   "line": "Siapakah yang bakal membawa pulang kemenangan? (jeda 2 saat)",
+   "visual": "Papan 2: XD 1–2 dan WD 1–2, kekal ~4.6 s; VO berhenti 2 s, muzik naik",
+   "changed": true
   },
   {
    "n": 9,
-   "t": 32.37,
+   "t": 34.37,
    "line": "Santuy BC VS McMinton BC.",
    "visual": "Logo Santuy, VS dan logo McMinton keluar ikut perkataan",
    "changed": false
   },
   {
    "n": 10,
-   "t": 34.57,
+   "t": 36.57,
    "line": "Selamat beraksi!",
    "visual": "LET'S PLAY. dengan hit besar tepat masa 'Selamat beraksi'",
    "changed": false
   },
   {
    "n": 11,
-   "t": 38.87,
+   "t": 40.87,
    "line": "(muzik penutup)",
    "visual": "Outro: logo Santuy, SANTUY BADMINTON CLUB, santuybc.com, bar tarikh/masa/tempat",
    "changed": false
