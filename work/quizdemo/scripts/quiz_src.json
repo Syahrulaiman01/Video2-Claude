@@ -1,0 +1,19 @@
+{
+  "outroHead": ["UJI ", "ILMU"], "outroSub": "AGAMA ANDA",
+  "hook": ["Ramai Muslim *tersangkut* di soalan 3…", "dan hampir tiada yang lepas *soalan 5.*", "Jom uji *ilmu* anda!"],
+  "levels": [
+    {"theme": "book", "say": "Level 1.", "q": "Berapakah jumlah *surah* dalam al-Quran?", "opts": ["110 surah", "114 surah", "116 surah", "120 surah"], "correct": 1,
+     "count": "Tiga, dua, satu.", "ans": "*114* surah.", "ar": "", "ref": ""},
+    {"theme": "night", "say": "Level 2.", "q": "Surah manakah yang *tidak* dimulakan dengan basmalah?", "opts": ["al-Fatihah", "Yasin", "at-Taubah", "al-Mulk"], "correct": 2,
+     "count": "Tiga, dua, satu.", "ans": "Surah *at-Taubah.*", "ar": "", "ref": "Surah ke-9"},
+    {"theme": "sea", "say": "Level 3.", "q": "Nabi manakah yang ditelan oleh *ikan* yang besar?", "opts": ["Nabi Musa", "Nabi Yunus", "Nabi Nuh", "Nabi Isa"], "correct": 1,
+     "count": "Tiga, dua, satu.", "ans": "Nabi *Yunus.*", "ar": "فَالْتَقَمَهُ الْحُوتُ", "ref": "Surah as-Saffat 37:142"},
+    {"theme": "desert", "say": "Level 4.", "q": "Apakah surah yang *paling panjang* dalam al-Quran?", "opts": ["Ali Imran", "an-Nisa'", "al-Baqarah", "al-Ma'idah"], "correct": 2,
+     "count": "Tiga, dua, satu.", "ans": "Surah *al-Baqarah,* 286 ayat.", "ar": "", "ref": "Surah ke-2"},
+    {"theme": "clouds", "say": "Level 5.", "q": "Siapakah satu-satunya *wanita* yang disebut namanya dalam al-Quran?", "opts": ["Khadijah", "Asiyah", "Hawa", "Maryam"], "correct": 3,
+     "count": "Tiga, dua, satu.", "ans": "*Maryam,* ibu Nabi Isa.", "ar": "مَرْيَم", "ref": "Surah Maryam (19)"}
+  ],
+  "mid": {"after": 3, "lines": ["Masih *betul* semua?", "Dua soalan terakhir ni *paling susah.*"]},
+  "cta": ["Tulis *skor* anda di komen…", "dan *cabar* kawan anda!"],
+  "outroVO": "Nak kukuhkan asas ilmu agama? Jom muat turun AMINA sekarang!"
+}
