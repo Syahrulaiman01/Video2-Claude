@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render FishSpeak ../output/FishSpeak_KRI_AquacultureRecord_EN_16x9.mp4 --codec h264 --audio-codec aac --crf 16 --audio-bitrate 320k --concurrency 4"
+    "render": "remotion render FishSpeak ../output/FishSpeak_KRI_AquacultureRecord_EN_16x9_Bilingual.mp4 --codec h264 --audio-codec aac --crf 16 --audio-bitrate 320k --concurrency 4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.549",
