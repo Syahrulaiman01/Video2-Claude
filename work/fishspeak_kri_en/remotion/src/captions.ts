@@ -4,7 +4,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 0,
   "end": 0.92,
-  "bm": "Tahukah anda, Malaysia",
+  "bm": "Korang tahu tak, Malaysia",
   "words": [
    {
     "t": 0.0,
@@ -54,7 +54,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 2.24,
   "end": 3.56,
-  "bm": "rekod pengeluaran akuakultur",
+  "bm": "rekod pengeluaran aquaculture",
   "words": [
    {
     "t": 2.28,
@@ -96,7 +96,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 5.04,
   "end": 7.37,
-  "bm": "Itu lebih 13 tahun yang lalu!",
+  "bm": "Dah lebih 13 tahun!",
   "words": [
    {
     "t": 5.08,
@@ -230,7 +230,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 15.7,
   "end": 17.79,
-  "bm": "hasil akuakultur pada tahun 2012.",
+  "bm": "hasil aquaculture pada tahun 2012.",
   "words": [
    {
     "t": 15.74,
@@ -257,7 +257,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 17.88,
   "end": 19.21,
-  "bm": "Tetapi pada tahun 2025,",
+  "bm": "Tapi pada tahun 2025,",
   "words": [
    {
     "t": 17.92,
@@ -276,7 +276,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 19.44,
   "end": 20.8,
-  "bm": "jumlah itu hanya sekitar",
+  "bm": "jumlah tu hanya sekitar",
   "words": [
    {
     "t": 19.48,
@@ -322,7 +322,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 22.86,
   "end": 25.2,
-  "bm": "Itu 21.2 peratus lebih rendah",
+  "bm": "Masih 21.2 peratus lebih rendah",
   "words": [
    {
     "t": 22.9,
@@ -345,7 +345,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 25.2,
   "end": 26.44,
-  "bm": "berbanding rekod kita sebelum ini.",
+  "bm": "berbanding rekod sebelum ni.",
   "words": [
    {
     "t": 25.24,
@@ -368,7 +368,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 26.44,
   "end": 28.08,
-  "bm": "Tetapi kenapa perkara ini penting?",
+  "bm": "Tapi kenapa perkara ni penting?",
   "words": [
    {
     "t": 26.48,
@@ -395,7 +395,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 28.08,
   "end": 30.18,
-  "bm": "Kerana akuakultur bukan sekadar",
+  "bm": "Sebab aquaculture bukan sekadar",
   "words": [
    {
     "t": 28.12,
@@ -445,7 +445,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 31.88,
   "end": 33.72,
-  "bm": "Ia juga memainkan peranan penting",
+  "bm": "Industri ni juga penting",
   "words": [
    {
     "t": 31.92,
@@ -476,7 +476,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 33.72,
   "end": 35.48,
-  "bm": "dalam menyokong keselamatan makanan negara",
+  "bm": "untuk memastikan bekalan makanan negara",
   "words": [
    {
     "t": 33.76,
@@ -507,7 +507,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 35.48,
   "end": 37.31,
-  "bm": "dan pendapatan para penternak.",
+  "bm": "dan menyokong pendapatan para penternak.",
   "words": [
    {
     "t": 35.52,
@@ -534,7 +534,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 37.62,
   "end": 39.5,
-  "bm": "Kajian KRI turut meneliti",
+  "bm": "Kajian KRI turut melihat",
   "words": [
    {
     "t": 37.66,
@@ -652,7 +652,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 45.62,
   "end": 47.48,
-  "bm": "Jadi, persoalannya,",
+  "bm": "Persoalannya sekarang,",
   "words": [
    {
     "t": 45.66,
@@ -679,7 +679,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 47.48,
   "end": 48.98,
-  "bm": "bagaimana kita membina industri",
+  "bm": "macam mana kita nak bina industri",
   "words": [
    {
     "t": 47.52,
@@ -733,7 +733,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 50.42,
   "end": 51.56,
-  "bm": "tetapi kekal mampan",
+  "bm": "tetapi mampu bertahan",
   "words": [
    {
     "t": 50.46,
@@ -775,7 +775,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 52.82,
   "end": 54.24,
-  "bm": "Bayangkan seorang penternak mencapai",
+  "bm": "Bayangkan seorang farmer dapat",
   "words": [
    {
     "t": 52.86,
@@ -798,7 +798,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 54.24,
   "end": 56.16,
-  "bm": "hasil yang cemerlang musim ini.",
+  "bm": "hasil yang tinggi musim ni.",
   "words": [
    {
     "t": 54.28,
@@ -825,7 +825,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 56.16,
   "end": 58.02,
-  "bm": "Tetapi mampukah dia mengekalkan kejayaan itu",
+  "bm": "Tapi adakah dia mampu kekalkannya",
   "words": [
    {
     "t": 56.2,
@@ -925,7 +925,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 61.66,
   "end": 63.51,
-  "bm": "Dari sudut pengurusan ladang,",
+  "bm": "Dari sudut pengurusan farm,",
   "words": [
    {
     "t": 61.7,
@@ -1039,7 +1039,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 69.04,
   "end": 71.27,
-  "bm": "ialah aspek penting untuk diberi tumpuan.",
+  "bm": "ialah perkara penting untuk diberi perhatian.",
   "words": [
    {
     "t": 69.08,
@@ -1097,7 +1097,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 73.0,
   "end": 74.5,
-  "bm": "membantu penternak lebih memahami",
+  "bm": "membantu farmer lebih memahami",
   "words": [
    {
     "t": 73.04,
@@ -1120,7 +1120,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 74.5,
   "end": 75.26,
-  "bm": "keadaan ladang mereka",
+  "bm": "keadaan farm mereka",
   "words": [
    {
     "t": 74.54,
@@ -1139,7 +1139,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 75.26,
   "end": 77.29,
-  "bm": "dan membuat keputusan yang lebih tepat.",
+  "bm": "dan membuat keputusan dengan lebih baik.",
   "words": [
    {
     "t": 75.3,
@@ -1166,7 +1166,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 77.36,
   "end": 79.26,
-  "bm": "Kerana kejayaan akuakultur",
+  "bm": "Sebab kejayaan aquaculture",
   "words": [
    {
     "t": 77.4,
@@ -1308,7 +1308,7 @@ export const CAPTIONS: Cap[] = [
  {
   "start": 85.78,
   "end": 87.6,
-  "bm": "Kenali dunia akuakultur",
+  "bm": "Kenali dunia aquaculture",
   "words": [
    {
     "t": 85.82,
