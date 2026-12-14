@@ -1,0 +1,146 @@
+{
+ "title": "FishSpeak · 13 Tahun Belum Pecah Rekod",
+ "version": 1,
+ "frames": [
+  {
+   "n": 1,
+   "t": 2.4,
+   "line": "Korang tahu tak? Dah lebih 13 tahun…",
+   "visual": "Hook: headline besar 13 TAHUN, MASIH BELUM PECAH REKOD! (dalam 3 s pertama)",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 9.0,
+   "line": "…pada tahun 2012!",
+   "visual": "Paksi tahun 2012→2025, pin REKOD di 2012, label 13+ TAHUN",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 14.2,
+   "line": "Khazanah Research Institute, atau KRI",
+   "visual": "Kad laporan KRI (tajuk + tarikh terbit) + nota sumber di bawah",
+   "changed": false
+  },
+  {
+   "n": 4,
+   "t": 21.2,
+   "line": "lebih 634 ribu tan metrik",
+   "visual": "Angka kira naik 634 RIBU, chip TAHUN 2012 + REKOD TERTINGGI",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 27.8,
+   "line": "2025… sekitar 500 ribu tan metrik",
+   "visual": "Graf bar 2012 vs 2025 (ketinggian ikut nisbah sebenar)",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 33.2,
+   "line": "21.2 peratus lebih rendah",
+   "visual": "Garis rekod putus-putus + jurang merah −21.2%",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 38.0,
+   "line": "Tapi kenapa perkara ni penting?",
+   "visual": "Soalan besar, tanda soal di belakang",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 43.2,
+   "line": "bukan sekadar ternak ikan dan udang",
+   "visual": "Ikan + udang garisan",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 49.9,
+   "line": "bekalan makanan… pendapatan penternak",
+   "visual": "2 kad kesan: bekalan makanan, pendapatan",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 59.1,
+   "line": "termasuk sektor penternakan udang",
+   "visual": "Halaman kandungan kajian A/B/C + udang, highlight ikut VO",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 67.9,
+   "line": "bukan sekadar berkembang, tetapi mampu bertahan",
+   "visual": "BERKEMBANG malap → BERTAHAN menyala + anak panah jangka panjang",
+   "changed": false
+  },
+  {
+   "n": 12,
+   "t": 72.4,
+   "line": "hasil yang tinggi untuk satu musim",
+   "visual": "Senario: bar Musim 1 + farmer (ilustrasi konsep, tiada angka)",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 77.5,
+   "line": "musim-musim seterusnya?",
+   "visual": "Musim 2 & 3 kosong bertanda ?",
+   "changed": false
+  },
+  {
+   "n": 14,
+   "t": 79.7,
+   "line": "Itulah cabaran yang perlu kita fikirkan",
+   "visual": "Slam ITULAH CABARANNYA",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 91.2,
+   "line": "kualiti air, pemakanan, pemantauan… bertindak awal",
+   "visual": "4 panel HUD atas latar bawah air",
+   "changed": false
+  },
+  {
+   "n": 16,
+   "t": 99.7,
+   "line": "teknologi dan data… keputusan lebih baik",
+   "visual": "Kamera + dashboard FishSpeak asal (tak diubah) + 2 chip manfaat",
+   "changed": false
+  },
+  {
+   "n": 17,
+   "t": 107.2,
+   "line": "berapa banyak hasil… hari ini",
+   "visual": "Graf konsep: hasil tinggi sekali (merah)",
+   "changed": false
+  },
+  {
+   "n": 18,
+   "t": 111.4,
+   "line": "mengekalkan pengeluaran untuk masa depan",
+   "visual": "Garis biru mampan + tajuk KEKALKAN",
+   "changed": false
+  },
+  {
+   "n": 19,
+   "t": 115.7,
+   "line": "Kenali industri aquaculture… bersama FishSpeak",
+   "visual": "Headline penutup",
+   "changed": false
+  },
+  {
+   "n": 20,
+   "t": 120.2,
+   "line": "Teman digital untuk farm anda.",
+   "visual": "Logo FishSpeak + tagline (signature outro)",
+   "changed": false
+  }
+ ]
+}
