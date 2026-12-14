@@ -48,7 +48,18 @@ export const Subtitles: React.FC<{ y?: number }> = ({ y = 908 }) => {
             );
           })}
           {/* Malay translation line */}
-          <div style={{ marginTop: 4, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 31, lineHeight: 1.2, letterSpacing: 0, color: "rgba(229,245,255,0.82)" }}>{cap.bm}</div>
+          <div style={{ marginTop: 4, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 31, lineHeight: 1.2, letterSpacing: 0, color: "rgba(229,245,255,0.82)" }}>
+            {cap.bmw.map((w, i) => {
+              const next = cap.bmw[i + 1]?.t ?? cap.end;
+              const on = t >= w.t && t < next;
+              return (
+                <span key={i} style={{ color: on ? C.cyan : undefined }}>
+                  {w.w}
+                  {i < cap.bmw.length - 1 ? " " : ""}
+                </span>
+              );
+            })}
+          </div>
         </div>
       </div>
     </AbsoluteFill>

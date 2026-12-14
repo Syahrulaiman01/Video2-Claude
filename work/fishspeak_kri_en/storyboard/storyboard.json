@@ -1,12 +1,12 @@
 {
  "title": "FishSpeak EN · 13 Years, Record Unbroken (16:9)",
- "version": 3,
+ "version": 4,
  "frames": [
   {
    "n": 1,
    "t": 2.4,
    "line": "Did you know that Malaysia still hasn't broken…",
-   "visual": "Hook + subtitle dwibahasa (EN atas, BM santai bawah)",
+   "visual": "Hook + subtitle dwibahasa; perkataan BM menyala serentak dengan EN",
    "changed": true
   },
   {
@@ -21,7 +21,7 @@
    "t": 11.6,
    "line": "Khazanah Research Institute, or KRI",
    "visual": "Kad laporan KRI (kiri) + nota sumber",
-   "changed": false
+   "changed": true
   },
   {
    "n": 4,
@@ -35,7 +35,7 @@
    "t": 22.4,
    "line": "2025… around 500,000 metric tonnes",
    "visual": "Graf bar 2012 vs 2025 ikut nisbah sebenar",
-   "changed": false
+   "changed": true
   },
   {
    "n": 6,
@@ -70,14 +70,14 @@
    "t": 44.9,
    "line": "including those in the shrimp farming sector",
    "visual": "Kad kandungan kajian A/B/C + udang",
-   "changed": false
+   "changed": true
   },
   {
    "n": 11,
    "t": 52.0,
    "line": "doesn't just grow, but remains sustainable",
    "visual": "GROW malap → SUSTAINABLE + anak panah long run",
-   "changed": false
+   "changed": true
   },
   {
    "n": 12,
@@ -91,14 +91,14 @@
    "t": 59.2,
    "line": "in the following seasons?",
    "visual": "Season 2 & 3 bertanda ?",
-   "changed": false
+   "changed": true
   },
   {
    "n": 14,
    "t": 61.3,
    "line": "That's the challenge we need to think about",
    "visual": "Slam THAT'S THE CHALLENGE",
-   "changed": false
+   "changed": true
   },
   {
    "n": 15,
@@ -119,28 +119,28 @@
    "t": 81.6,
    "line": "how much we can produce today",
    "visual": "Graf konsep: hasil tinggi sekali (merah)",
-   "changed": false
+   "changed": true
   },
   {
    "n": 18,
    "t": 85.4,
    "line": "sustain that production for the future",
    "visual": "Garis biru mampan + headline",
-   "changed": false
+   "changed": true
   },
   {
    "n": 19,
    "t": 87.8,
    "line": "Discover the world of aquaculture with FishSpeak",
    "visual": "Headline penutup",
-   "changed": false
+   "changed": true
   },
   {
    "n": 20,
    "t": 92.2,
    "line": "Your digital farming companion.",
    "visual": "Logo FishSpeak + tagline",
-   "changed": false
+   "changed": true
   }
  ]
 }
