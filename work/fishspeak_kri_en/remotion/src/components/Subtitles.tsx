@@ -1,14 +1,14 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { CAPTIONS } from "../captions";
-import { C, FONT_DISPLAY, tween } from "../theme";
+import { C, FONT_BODY, FONT_DISPLAY, tween } from "../theme";
 import { useTime } from "./Scene";
 
 // Important words stay cyan once spoken; every other word is cyan only while it is being spoken.
 const KEY = new Set(["13", "record", "634,000", "500,000", "21.2", "percent", "sustainable", "consistently", "FishSpeak.", "digital"]);
 
-/** Subtitle band: short phrases on a navy glass pill; the word being spoken lights up cyan. */
-export const Subtitles: React.FC<{ y?: number }> = ({ y = 940 }) => {
+/** Bilingual subtitle band (EN + BM): short phrases on a navy glass pill; the word being spoken lights up cyan. */
+export const Subtitles: React.FC<{ y?: number }> = ({ y = 908 }) => {
   const { t } = useTime();
   const cap = CAPTIONS.find((c) => t >= c.start && t < c.end);
   if (!cap) return null;
@@ -30,8 +30,8 @@ export const Subtitles: React.FC<{ y?: number }> = ({ y = 940 }) => {
             transform: `translateY(${(1 - p) * 12}px) scale(${0.94 + p * 0.06})`,
             fontFamily: FONT_DISPLAY,
             fontWeight: 800,
-            fontSize: 46,
-            lineHeight: 1.2,
+            fontSize: 42,
+            lineHeight: 1.15,
             letterSpacing: -0.5,
             textAlign: "center",
             color: C.white,
@@ -47,6 +47,8 @@ export const Subtitles: React.FC<{ y?: number }> = ({ y = 940 }) => {
               </span>
             );
           })}
+          {/* Malay translation line */}
+          <div style={{ marginTop: 4, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 31, lineHeight: 1.2, letterSpacing: 0, color: "rgba(229,245,255,0.82)" }}>{cap.bm}</div>
         </div>
       </div>
     </AbsoluteFill>

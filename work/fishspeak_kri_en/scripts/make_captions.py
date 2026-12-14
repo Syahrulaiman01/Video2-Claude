@@ -41,34 +41,80 @@ for i in range(len(tim)):
         tim[i] = (prv[1], prv[1] + 0.2)
 words = [[a, b, s] for (a, b), s in zip(tim, sw)]
 json.dump({f"{i}:{w[2]}": round(w[0], 2) for i, w in enumerate(words)}, open(f"{P}/scripts/word_times.json", "w"), ensure_ascii=False, indent=0)
-chunks, cur = [], []
-isnum = lambda w: bool(re.match(r"^[\d.,]+$", w))
-PUN = r"[.,?!…]$"
-for i, wd in enumerate(words):
-    # flush before a word that would push the line past ~30 chars (never strand a number from its unit)
-    L = len(" ".join(x[2] for x in cur + [wd]))
-    if cur and len(cur) >= 2 and not isnum(cur[-1][2]) and ((L > 30 and not re.search(PUN, wd[2])) or L > 40):
-        chunks.append(cur); cur = []
-    cur.append(wd)
-    txt = " ".join(x[2] for x in cur)
-    nxt = words[i + 1] if i + 1 < len(words) else None
-    gap = nxt[0] - wd[1] if nxt else 9
-    rest = 0
-    for x in words[i + 1:]:
-        rest += 1
-        if re.search(PUN, x[2]): break
-    soft = (len(cur) >= 5 or len(txt) >= 22) and rest > 1 and not isnum(wd[2])
-    if re.search(PUN, wd[2]) or soft or (gap > 0.35 and not isnum(wd[2])):
-        chunks.append(cur); cur = []
-if cur: chunks.append(cur)
+# Bilingual units: (English phrase in script order, Malay translation). EN words keep the VO timings.
+UNITS = [
+ ("Did you know that Malaysia", "Tahukah anda, Malaysia"),
+ ("still hasn't broken its", "masih belum memecahkan"),
+ ("aquaculture production record", "rekod pengeluaran akuakultur"),
+ ("set back in 2012?", "yang dicatat pada tahun 2012?"),
+ ("That's more than 13 years ago!", "Itu lebih 13 tahun yang lalu!"),
+ ("According to a recent publication", "Menurut penerbitan terbaru"),
+ ("by Khazanah Research Institute,", "oleh Khazanah Research Institute,"),
+ ("or KRI,", "atau KRI,"),
+ ("Malaysia produced over", "Malaysia menghasilkan lebih"),
+ ("634,000 metric tonnes", "634,000 tan metrik"),
+ ("of aquaculture products in 2012.", "hasil akuakultur pada tahun 2012."),
+ ("But in 2025,", "Tetapi pada tahun 2025,"),
+ ("that number stood at around", "jumlah itu hanya sekitar"),
+ ("500,000 metric tonnes.", "500,000 tan metrik."),
+ ("That's 21.2 percent lower", "Itu 21.2 peratus lebih rendah"),
+ ("than our previous record.", "berbanding rekod kita sebelum ini."),
+ ("But why does this matter?", "Tetapi kenapa perkara ini penting?"),
+ ("Because aquaculture isn't just", "Kerana akuakultur bukan sekadar"),
+ ("about farming fish and shrimp.", "tentang ternak ikan dan udang."),
+ ("It also plays an important role", "Ia juga memainkan peranan penting"),
+ ("in supporting our nation's food security", "dalam menyokong keselamatan makanan negara"),
+ ("and the livelihoods of farmers.", "dan pendapatan para penternak."),
+ ("KRI's research also explores", "Kajian KRI turut meneliti"),
+ ("the industry's development,", "perkembangan industri,"),
+ ("government policies", "dasar kerajaan"),
+ ("and production challenges,", "dan cabaran pengeluaran,"),
+ ("including those in", "termasuk dalam"),
+ ("the shrimp farming sector.", "sektor penternakan udang."),
+ ("So, the big question is,", "Jadi, persoalannya,"),
+ ("how can we build an industry", "bagaimana kita membina industri"),
+ ("that doesn't just grow,", "yang bukan sekadar berkembang,"),
+ ("but remains sustainable", "tetapi kekal mampan"),
+ ("in the long run?", "untuk jangka panjang?"),
+ ("Imagine a farmer achieving", "Bayangkan seorang penternak mencapai"),
+ ("an excellent harvest this season.", "hasil yang cemerlang musim ini."),
+ ("But can they maintain that success", "Tetapi mampukah dia mengekalkan kejayaan itu"),
+ ("in the following seasons?", "pada musim-musim seterusnya?"),
+ ("That's the challenge", "Itulah cabaran"),
+ ("we need to think about.", "yang perlu kita fikirkan."),
+ ("From a farm management perspective,", "Dari sudut pengurusan ladang,"),
+ ("water quality,", "kualiti air,"),
+ ("feeding management,", "pengurusan pemakanan,"),
+ ("livestock health monitoring", "pemantauan kesihatan ternakan"),
+ ("and early detection of", "dan pengesanan awal"),
+ ("potential problems", "masalah yang mungkin timbul"),
+ ("are important areas to focus on.", "ialah aspek penting untuk diberi tumpuan."),
+ ("Technology and data can also", "Teknologi dan data juga boleh"),
+ ("help farmers better understand", "membantu penternak lebih memahami"),
+ ("their farm conditions", "keadaan ladang mereka"),
+ ("and make more informed decisions.", "dan membuat keputusan yang lebih tepat."),
+ ("Because the success of aquaculture", "Kerana kejayaan akuakultur"),
+ ("isn't just about how much", "bukan sekadar berapa banyak"),
+ ("we can produce today,", "yang mampu kita hasilkan hari ini,"),
+ ("but how consistently we can", "tetapi sejauh mana kita mampu"),
+ ("sustain that production", "mengekalkan pengeluaran itu"),
+ ("for the future.", "untuk masa depan."),
+ ("Discover the world of aquaculture", "Kenali dunia akuakultur"),
+ ("with FishSpeak.", "bersama FishSpeak."),
+ ("Your digital farming companion.", "Teman digital untuk farm anda."),
+]
+assert " ".join(u[0] for u in UNITS).split() == sw, "units must cover the script exactly"
+chunks, bm, k = [], [], 0
+for en, ms in UNITS:
+    n = len(en.split()); chunks.append(words[k:k + n]); bm.append(ms); k += n
 out = []
 for k, c in enumerate(chunks):
     start = max(0, c[0][0] - 0.04)
     end = c[-1][1] + 0.25
     if k + 1 < len(chunks): end = min(end, chunks[k + 1][0][0] - 0.04)
-    out.append({"start": round(start, 2), "end": round(end, 2), "words": [{"t": round(w[0], 2), "w": w[2]} for w in c]})
+    out.append({"start": round(start, 2), "end": round(end, 2), "bm": bm[k], "words": [{"t": round(w[0], 2), "w": w[2]} for w in c]})
 open(f"{P}/remotion/src/captions.ts", "w").write(
     "// Generated by scripts/make_captions.py — original script wording, VO word timings.\n"
-    "export type Cap = { start: number; end: number; words: { t: number; w: string }[] };\n"
+    "export type Cap = { start: number; end: number; bm: string; words: { t: number; w: string }[] };\n"
     f"export const CAPTIONS: Cap[] = {json.dumps(out, ensure_ascii=False, indent=1)};\n")
-for c in out: print(c["start"], c["end"], " ".join(w["w"] for w in c["words"]))
+for c in out: print(c["start"], c["end"], " ".join(w["w"] for w in c["words"]), "|", c["bm"])

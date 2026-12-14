@@ -38,7 +38,7 @@ export const SourceNote: React.FC<{ from: number; to: number; light?: boolean; t
   const { t } = useTime();
   const o = tween(t, [from, from + 0.5], [0, 1]) * (1 - tween(t, [to - 0.3, to], [0, 1]));
   return (
-    <div style={{ position: "absolute", left: 90, right: 90, top: 1032, opacity: o * 0.85, fontFamily: MONO, fontSize: 17, lineHeight: 1.4, color: light ? "rgba(7,28,53,0.7)" : "rgba(229,245,255,0.75)", borderTop: `1px solid ${light ? "rgba(7,28,53,0.2)" : "rgba(229,245,255,0.25)"}`, paddingTop: 6, whiteSpace: "nowrap" }}>
+    <div style={{ position: "absolute", left: 90, right: 90, top: 100, opacity: o * 0.85, fontFamily: MONO, fontSize: 16, lineHeight: 1.4, textAlign: "right", color: light ? "rgba(7,28,53,0.7)" : "rgba(229,245,255,0.75)", whiteSpace: "nowrap" }}>
       {text}
     </div>
   );
