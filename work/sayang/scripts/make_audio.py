@@ -9,6 +9,9 @@ OUT = f"{P}/rm/public/mix.wav"; SR = 48000; N = int(SR * TT["END"])
 rng = np.random.default_rng(3); db = lambda v: 10 ** (v / 20)
 w = wave.open(f"{P}/assets/vo_src.wav"); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(np.float32) / 32768
 vo = np.zeros((N, 2), np.float32); vo[:len(v)] = v[:N]
+# AMINA CTA: the user's own approved Zain line from the "Perbaiki Solat" VO (46.75–51.72 s), whole, unchanged
+c = wave.open(f"{P}/assets/cta_src.wav"); cv = np.frombuffer(c.readframes(c.getnframes()), np.int16).reshape(-1, 2).astype(np.float32) / 32768
+i0 = int(TT["cta"] * SR); vo[i0:i0 + len(cv)] += cv[:N - i0] * db(4)
 fx = np.zeros((N, 2), np.float32)
 def place(sig, at, g):
     i = int(at * SR); sig = sig[:N - i] * db(g); fx[i:i + len(sig)] += sig[:, None] if sig.ndim == 1 else sig
@@ -44,8 +47,8 @@ for k in range(26): place(tick(), 38.6 + k * 0.053 * (1 - k / 40), -40)
 place(shimmer(3.0), 40.5, -32)
 place(whoosh(1.2), 42.4, -36)           # old stones crumble
 place(shimmer(3.0), 44.2, -34)          # flowers bloom
-o = TT["outro"]; place(pad([60, 64, 67, 72], TT["END"] - o), o, -30); place(pad([48, 55], TT["END"] - o), o, -34)
-place(chime(), TT["chime"], -24); place(chime(1318.5), TT["chime"] + 0.12, -30)
+o = TT["outro"]; place(pad([60, 64, 67, 72], TT["END"] - o), o, -34); place(pad([48, 55], TT["END"] - o), o, -38)
+place(chime(), TT["chime"], -26); place(chime(1318.5), TT["chime"] + 0.12, -32)
 
 mix = vo + fx
 tmp = OUT + ".tmp.wav"
