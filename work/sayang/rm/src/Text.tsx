@@ -33,7 +33,7 @@ export const Lines: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const REFS: [number, number, string, string][] = [
-  [0.4, 4.1, "", "Petikan ceramah · sumber: @muslimifymy"],
+  [0.4, 4.1, "", "Sumber audio: Ustaz Azhar Idrus"],
   [26.0, 31.1, "", "Kata Imam an-Nawawi, seperti dipetik penceramah"],
 ];
 export const Refs: React.FC<{ t: number }> = ({ t }) => (
