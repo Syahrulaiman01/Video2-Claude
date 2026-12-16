@@ -29,10 +29,10 @@ export const MATCHES: Record<"MD" | "XD" | "WD", Match[]> = {
   ],
 };
 const WINNERS = [
-  { img: "w_md1", id: "MD1", cat: "Men's Doubles", names: "Bader & Alep", score: "42 – 33" },
-  { img: "w_md2", id: "MD2", cat: "Men's Doubles", names: "Ammar & Afizul", score: "42 – 27" },
-  { img: "w_xd1", id: "XD1", cat: "Mixed Doubles", names: "Ipin & Rani", score: "42 – 32" },
-  { img: "w_xd2", id: "XD2", cat: "Mixed Doubles", names: "Rol & Fatin", score: "42 – 33" },
+  { img: "wc_md1", id: "MD1", cat: "Men's Doubles", names: "Bader & Alep", score: "42 – 33" },
+  { img: "wc_md2", id: "MD2", cat: "Men's Doubles", names: "Ammar & Afizul", score: "42 – 27" },
+  { img: "wc_xd1", id: "XD1", cat: "Mixed Doubles", names: "Ipin & Rani", score: "42 – 32" },
+  { img: "wc_xd2", id: "XD2", cat: "Mixed Doubles", names: "Rol & Fatin", score: "42 – 33" },
 ];
 
 // ---------- shared helpers ----------
@@ -287,50 +287,68 @@ export const S4: React.FC<P> = ({ t }) => {
   );
 };
 
-// ===================== SCENE 5: winning pair showcases =====================
+// ===================== SCENE 5: winning pair showcases (cut-out overlay) =====================
 const WinnerCard: React.FC<{ t: number; i: number }> = ({ t, i }) => {
   const w = WINNERS[i];
   const a = TT.S5 + i * TT.SLOT, b = a + TT.SLOT;
   const outK = lin(t, b - 0.35, b, 0, 1, EI);
-  const head = sp(t, a + 0.55, { damping: 12, stiffness: 170 });
+  const side = i % 2 ? 1 : -1;
   const fromSide = i % 2 ? "right" : "left";
+  const head = sp(t, a + 0.25, { damping: 13, stiffness: 160 });
+  const pk = sp(t, a + 0.15, { damping: 19, stiffness: 110 });
+  const po = lin(t, a + 0.15, a + 0.45, 0, 1);
+  const drift = lin(t, a, b, 0, 1, (q) => q);
+  const ring = lin(t, a + 0.3, a + 1.4, 0, 1, EO);
   return (
-    <AbsoluteFill style={{ transform: `translateX(${outK * (i % 2 ? 1300 : -1300)}px)`, opacity: 1 - outK * 0.6 }}>
-      <Slab t={t} at={a} x={-150} y={360} w={1380} h={900} from={fromSide} bg={`linear-gradient(${i % 2 ? 240 : 120}deg, rgba(115,40,188,0.8), rgba(58,18,102,0.5) 60%, rgba(16,16,20,0))`} />
-      <Abs y={150}>
-        <Reveal t={t} at={a + 0.1} dir={fromSide === "left" ? "left" : "right"}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <Tag size={52} bg={GOLD} color={C.black}>{w.id}</Tag>
-            <Text3D size={64} depth={3}>{w.cat}</Text3D>
-          </div>
-        </Reveal>
-      </Abs>
-      <PhotoFrame t={t} at={a + 0.15} src={w.img} x={130} y={290} w={820} h={930} pos="50% 30%" from={fromSide} zoom={0.07} dur={TT.SLOT}
-        border={`linear-gradient(135deg, ${GOLD}, #E9A93A 30%, ${C.pink} 65%, ${C.violet})`}
-        label={<>
-          <Brackets w={820} h={930} color={GOLD} />
-          <div style={{ position: "absolute", right: -26, top: -30, transform: `rotate(6deg)` }}><LogoBadge which="santuy" size={150} t={t} at={a + 0.7} glow={0.6} /></div>
-        </>} />
-      <Abs y={1140}>
+    <AbsoluteFill style={{ transform: `translateX(${outK * side * 1300}px)`, opacity: 1 - outK * 0.6 }}>
+      {/* back layer: slabs, glow, giant outline category */}
+      <Slab t={t} at={a} x={-150} y={520} w={1380} h={760} from={fromSide} bg={`linear-gradient(${i % 2 ? 240 : 120}deg, rgba(115,40,188,0.85), rgba(58,18,102,0.5) 60%, rgba(16,16,20,0))`} />
+      <Slab t={t} at={a + 0.06} x={-150} y={1180} w={1380} h={240} from={i % 2 ? "left" : "right"} bg={`linear-gradient(${i % 2 ? 120 : 240}deg, rgba(244,59,155,0.55), rgba(58,18,102,0.25) 60%, rgba(16,16,20,0))`} />
+      <div style={{ position: "absolute", left: CX - 470, top: 800 - 470, width: 940, height: 940, borderRadius: "50%", opacity: 0.85 * ring,
+        background: "radial-gradient(closest-side, rgba(242,193,78,0.35), rgba(244,59,155,0.25) 45%, rgba(115,40,188,0.12) 70%, rgba(0,0,0,0))", transform: `scale(${0.7 + 0.3 * ring})` }} />
+      <div style={{ position: "absolute", left: CX - 380, top: 800 - 380, width: 760, height: 760, borderRadius: "50%", border: `3px solid rgba(242,193,78,${0.5 * ring})`, transform: `scale(${0.8 + 0.2 * ring + 0.03 * drift})` }} />
+      <div style={{ position: "absolute", left: 0, width: W, top: 620, display: "flex", justifyContent: "center", opacity: 0.16 * po,
+        transform: `translateX(${side * (60 - 120 * drift)}px)` }}>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontStyle: "italic", fontSize: 560, lineHeight: 0.8, color: "transparent", WebkitTextStroke: `4px ${C.white}`, whiteSpace: "nowrap" }}>{w.id}</div>
+      </div>
+      {/* WINNER headline sits behind the players' heads */}
+      <Abs y={250}>
         <div style={{ transform: `scale(${0.5 + 0.5 * head})`, opacity: Math.min(1, head * 2) }}>
-          <Text3D size={200} spacing={0.04} color={GOLD} style={{ textShadow: GOLD_EXTRUDE }}>Winner</Text3D>
+          <Text3D size={250} spacing={0.04} color={GOLD} style={{ textShadow: GOLD_EXTRUDE }}>Winner</Text3D>
         </div>
       </Abs>
-      <Glints t={t} at={a + 0.55} cx={CX} cy={1230} n={18} spread={500} />
-      <Abs y={1365}>
-        <Reveal t={t} at={a + 0.85} dir={fromSide === "left" ? "left" : "right"}>
-          <div style={{ position: "relative", padding: "14px 50px 8px" }}>
-            <div style={{ position: "absolute", inset: 0, transform: "skewX(-14deg)", background: `linear-gradient(100deg, ${C.pink}, #C42A85)`, boxShadow: "0 18px 44px rgba(0,0,0,0.55)" }} />
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: -10, height: 8, transform: "skewX(-14deg)", background: C.violet }} />
-            <div style={{ position: "relative" }}><Text3D size={fitSize([w.names], 860, 104)} spacing={0.03}>{w.names}</Text3D></div>
-            <Sweep t={t} at={a + 1.3} strength={0.3} />
+      <Glints t={t} at={a + 0.25} cx={CX} cy={380} n={20} spread={560} />
+      {/* players: background removed, anchored to the bottom, soft fade into the lower-third */}
+      <div style={{ position: "absolute", left: CX - 520, top: 380, width: 1040, height: 1100, opacity: po,
+        transform: `translateY(${(1 - pk) * 160}px) scale(${(0.92 + 0.08 * pk) * (1 + 0.035 * drift)})`, transformOrigin: "50% 100%",
+        WebkitMaskImage: "linear-gradient(180deg, #000 82%, transparent 100%)" }}>
+        <Img src={staticFile(`img/${w.img}.png`)} style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "50% 100%",
+          filter: "drop-shadow(0 0 2px rgba(255,255,255,0.35)) drop-shadow(0 24px 40px rgba(0,0,0,0.55)) drop-shadow(0 0 40px rgba(244,59,155,0.28))" }} />
+      </div>
+      {/* front layer */}
+      <Abs y={130}>
+        <Reveal t={t} at={a + 0.1} dir={fromSide === "left" ? "left" : "right"}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <Tag size={48} bg={GOLD} color={C.black}>{w.id}</Tag>
+            <Text3D size={58} depth={3}>{w.cat}</Text3D>
           </div>
         </Reveal>
       </Abs>
-      <Abs y={1545}>
-        <Reveal t={t} at={a + 1.15}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <Kicker size={26} color={C.mist}>Won</Kicker>
+      <Abs y={1370}>
+        <Reveal t={t} at={a + 0.7} dir={fromSide === "left" ? "left" : "right"}>
+          <div style={{ position: "relative", padding: "14px 54px 8px" }}>
+            <div style={{ position: "absolute", inset: 0, transform: "skewX(-14deg)", background: `linear-gradient(100deg, ${C.pink}, #C42A85)`, boxShadow: "0 18px 44px rgba(0,0,0,0.6)" }} />
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: -10, height: 8, transform: "skewX(-14deg)", background: GOLD }} />
+            <div style={{ position: "relative" }}><Text3D size={fitSize([w.names], 860, 108)} spacing={0.03}>{w.names}</Text3D></div>
+            <Sweep t={t} at={a + 1.2} strength={0.3} />
+          </div>
+        </Reveal>
+      </Abs>
+      <Abs y={1520}>
+        <Reveal t={t} at={a + 1.0} pad={24}>
+          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+            <LogoBadge which="santuy" size={84} t={t} at={a + 0.95} glow={0.5} />
+            <Kicker size={26} color={C.mist}>Santuy BC Won</Kicker>
             <Text3D size={62} depth={3}>{w.score}</Text3D>
           </div>
         </Reveal>
@@ -343,7 +361,6 @@ export const S5: React.FC<P> = ({ t }) => {
   return (
     <Cam t={t} a={TT.S5} b={TT.S6} zoom={0.02}>
       <WinnerCard key={i} t={t} i={i} />
-      {/* progress dots */}
       <div style={{ position: "absolute", left: 0, width: W, top: 1650, display: "flex", justifyContent: "center", gap: 14 }}>
         {WINNERS.map((_, j) => <div key={j} style={{ width: j === i ? 56 : 18, height: 10, borderRadius: 5, background: j === i ? GOLD : "rgba(255,255,255,0.3)" }} />)}
       </div>
