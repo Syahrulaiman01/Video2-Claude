@@ -66,3 +66,24 @@ def swap_sides(k):
     out[:, :R.shape[1]] = R; out[:, R.shape[1] + gap:] = np.maximum(out[:, R.shape[1] + gap:], L)
     Image.fromarray(out).save(p); print(k, "swapped at", j, "gap", gap)
 for k in ("xd1", "xd2"): swap_sides(k)
+
+# XD2: replace Rol with the solo photo supplied by the user (assets/rol_solo.jpg), keep Fatin from the pair photo.
+from PIL import ImageFile
+ImageFile.LOAD_TRUNCATED_IMAGES = True
+def replace_xd2_man(scale=0.9, gap=20):
+    p = f"{P}/rm/public/img/wc_xd2.png"; im = np.array(Image.open(p)); H = im.shape[0]
+    col = (im[..., 3] > 30).sum(0); w = len(col); j = min(range(int(w * 0.3), int(w * 0.7)), key=lambda x: col[x])
+    F = im[:, j:]; c = np.where((F[..., 3] > 30).any(0))[0]; F = F[:, c.min():c.max() + 1]      # Fatin
+    src = Image.open(f"{P}/assets/rol_solo.jpg").convert("RGB").crop((0, 0, 508, 926))           # drop grey bar at bottom
+    cut = remove(src, session=ses, alpha_matting=True, alpha_matting_foreground_threshold=240, alpha_matting_background_threshold=15)
+    a = np.array(cut); R_, G_, B_ = [a[..., i].astype(int) for i in range(3)]
+    a[..., 3][(G_ > R_ + 12) & (G_ > B_ + 8)] = 0                                                 # green court showing between arm and torso
+    lab, n = ndimage.label(a[..., 3] > 30); s = ndimage.sum(np.ones(lab.shape), lab, range(1, n + 1))
+    a[..., 3][np.isin(lab, [i for i, v in enumerate(s, 1) if v < 2000])] = 0
+    cut = Image.fromarray(a); cut = cut.crop(cut.getchannel("A").point(lambda v: 255 if v > 30 else 0).getbbox())
+    cut = cut.resize((round(cut.width * scale), round(cut.height * scale)), Image.LANCZOS)
+    if cut.height > H: cut = cut.crop((0, 0, cut.width, H))
+    out = Image.new("RGBA", (cut.width + gap + F.shape[1], H), (0, 0, 0, 0))
+    out.alpha_composite(cut, (0, H - cut.height)); out.alpha_composite(Image.fromarray(F), (cut.width + gap, 0))
+    out.save(p); print("xd2 man replaced", out.size)
+replace_xd2_man()
