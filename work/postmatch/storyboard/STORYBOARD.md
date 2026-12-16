@@ -1,7 +1,7 @@
-# SANTUY BC 24th FM Post-Match 9:16 (v3)
+# SANTUY BC 24th FM Post-Match 9:16 (v4)
 
-![storyboard](storyboard_v3_p1.jpg)
-![storyboard](storyboard_v3_p2.jpg)
+![storyboard](storyboard_v4_p1.jpg)
+![storyboard](storyboard_v4_p2.jpg)
 
 | # | Masa | Ayat VO | Visual | Status |
 |---|---|---|---|---|
@@ -11,9 +11,9 @@
 | 4 | 0:21.0 | …keputusan keseluruhan berakhir seri, empat sama! | Papan skor FULL TIME: 4 – 4, MATCH DRAW (kedua-dua kelab sama besar) | ok |
 | 5 | 0:25.6 | Tahniah kepada semua pasangan yang berjaya mencatat kemenangan! | SANTUY BC WINNING PAIRS, 4 MATCH WINS (aksen emas). VO berhenti selepas ini | ok |
 | 6 | 0:29.6 | (muzik sahaja) | Overlay: pemain dipotong (tanpa background), WINNER emas di belakang kepala, MD1 BADER & ALEP, 42–33 | ok |
-| 7 | 0:34.6 | (muzik sahaja) | Overlay MD2 AFIZUL & AMMAR (potongan lelaki kiri dibetulkan), 42–27 | diubah |
-| 8 | 0:39.6 | (muzik sahaja) | Overlay XD1 IPIN & RANI: lelaki kiri, perempuan kanan, 42–32 | diubah |
-| 9 | 0:44.6 | (muzik sahaja) | Overlay XD2 ROL & FATIN: lelaki kiri, perempuan kanan, 42–33 | diubah |
+| 7 | 0:34.6 | (muzik sahaja) | Overlay MD2 AFIZUL & AMMAR (potongan lelaki kiri dibetulkan), 42–27 | ok |
+| 8 | 0:39.6 | (muzik sahaja) | Overlay XD1 IPIN & RANI: lelaki kiri, perempuan kanan, 42–32 | ok |
+| 9 | 0:44.6 | (muzik sahaja) | Overlay XD2 ROL & FATIN: lelaki kiri, perempuan kanan, siku lelaki dikemaskan, 42–33 | diubah |
 | 10 | 0:47.9 | (muzik sahaja) | Tajuk FULL MATCH RESULTS | ok |
 | 11 | 0:54.6 | (muzik sahaja) | Men's Doubles MD1–MD4: skor, tag WIN pada pasangan menang, running score 2–2 | ok |
 | 12 | 0:59.6 | (muzik sahaja) | Mixed Doubles XD1–XD2: running score 4–2 | ok |

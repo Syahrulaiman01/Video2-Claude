@@ -1,6 +1,6 @@
 {
  "title": "SANTUY BC 24th FM Post-Match 9:16",
- "version": 3,
+ "version": 4,
  "frames": [
   {
    "n": 1,
@@ -49,20 +49,20 @@
    "t": 34.6,
    "line": "(muzik sahaja)",
    "visual": "Overlay MD2 AFIZUL & AMMAR (potongan lelaki kiri dibetulkan), 42–27",
-   "changed": true
+   "changed": false
   },
   {
    "n": 8,
    "t": 39.6,
    "line": "(muzik sahaja)",
    "visual": "Overlay XD1 IPIN & RANI: lelaki kiri, perempuan kanan, 42–32",
-   "changed": true
+   "changed": false
   },
   {
    "n": 9,
    "t": 44.6,
    "line": "(muzik sahaja)",
-   "visual": "Overlay XD2 ROL & FATIN: lelaki kiri, perempuan kanan, 42–33",
+   "visual": "Overlay XD2 ROL & FATIN: lelaki kiri, perempuan kanan, siku lelaki dikemaskan, 42–33",
    "changed": true
   },
   {

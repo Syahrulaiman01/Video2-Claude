@@ -5,6 +5,16 @@ from rembg import remove, new_session
 import numpy as np
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ses = new_session("isnet-general-use")
+# XD2: Rol's right elbow touches the next player's arm. Cut along a smooth contour: sleeve edge, then a
+# rounded elbow cap, with a soft 2 px edge (photo coords, before the bbox crop).
+def shape_xd2(a):
+    h, w = a.shape; yy = np.arange(h)[:, None].astype(float); xx = np.arange(w)[None, :].astype(float)
+    bound = np.full(h, 1e9)
+    bound[300:428] = 697
+    ys = np.arange(428, 502); bound[428:502] = 688 + 13 * np.sqrt(np.clip(1 - ((ys - 465) / 37.0) ** 2, 0, 1))
+    bound[502:620] = 688
+    k = np.clip((bound[:, None] - xx) / 2.0 + 0.5, 0, 1)
+    a[:] = (a * k).astype(np.uint8)
 # MD2: colour keys inside small boxes (photo coords before the bbox crop is applied below)
 def key_md2(a, rgb):
     R, G, B = [rgb[..., i].astype(int) for i in range(3)]
@@ -24,6 +34,8 @@ for k in ["md1", "md2", "xd1", "xd2"]:
     cut = remove(im, session=ses, alpha_matting=True, alpha_matting_foreground_threshold=240, alpha_matting_background_threshold=15)
     if k == "md2":
         arr = np.array(cut); key_md2(arr[..., 3], np.array(im)); cut = Image.fromarray(arr)
+    if k == "xd2":
+        arr = np.array(cut); shape_xd2(arr[..., 3]); cut = Image.fromarray(arr)
     bb = cut.getchannel("A").point(lambda v: 255 if v > 30 else 0).getbbox()
     cut.crop(bb).save(f"{P}/rm/public/img/wc_{k}.png")
     print(k, im.size, bb)
@@ -32,8 +44,7 @@ for k in ["md1", "md2", "xd1", "xd2"]:
 # a sliver of the next player at the XD2 edge, a stray blob by Ammar's ear. Then drop tiny islands.
 import numpy as np
 from scipy import ndimage
-ERASE = {"md1": [(60, 0, 148, 160), (300, 392, 368, 412), (688, 400, 715, 425)],
-         "xd2": [(672, 330, 703, 475)]}
+ERASE = {"md1": [(60, 0, 148, 160), (300, 392, 368, 412), (688, 400, 715, 425)]}
 for k, boxes in ERASE.items():
     p = f"{P}/rm/public/img/wc_{k}.png"; im = np.array(Image.open(p))
     for x0, y0, x1, y1 in boxes: im[y0:y1, x0:x1, 3] = 0
