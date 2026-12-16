@@ -1,6 +1,6 @@
 {
  "title": "SANTUY BC 24th FM Post-Match 9:16",
- "version": 2,
+ "version": 3,
  "frames": [
   {
    "n": 1,
@@ -42,27 +42,27 @@
    "t": 29.6,
    "line": "(muzik sahaja)",
    "visual": "Overlay: pemain dipotong (tanpa background), WINNER emas di belakang kepala, MD1 BADER & ALEP, 42–33",
-   "changed": true
+   "changed": false
   },
   {
    "n": 7,
    "t": 34.6,
    "line": "(muzik sahaja)",
-   "visual": "Overlay: pemain dipotong (tanpa background), WINNER emas di belakang kepala, MD2 AMMAR & AFIZUL, 42–27",
+   "visual": "Overlay MD2 AFIZUL & AMMAR (potongan lelaki kiri dibetulkan), 42–27",
    "changed": true
   },
   {
    "n": 8,
    "t": 39.6,
    "line": "(muzik sahaja)",
-   "visual": "Overlay: pemain dipotong (tanpa background), WINNER emas di belakang kepala, XD1 IPIN & RANI, 42–32",
+   "visual": "Overlay XD1 IPIN & RANI: lelaki kiri, perempuan kanan, 42–32",
    "changed": true
   },
   {
    "n": 9,
    "t": 44.6,
    "line": "(muzik sahaja)",
-   "visual": "Overlay: pemain dipotong (tanpa background), WINNER emas di belakang kepala, XD2 ROL & FATIN, 42–33",
+   "visual": "Overlay XD2 ROL & FATIN: lelaki kiri, perempuan kanan, 42–33",
    "changed": true
   },
   {

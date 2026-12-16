@@ -30,7 +30,7 @@ export const MATCHES: Record<"MD" | "XD" | "WD", Match[]> = {
 };
 const WINNERS = [
   { img: "wc_md1", id: "MD1", cat: "Men's Doubles", names: "Bader & Alep", score: "42 – 33" },
-  { img: "wc_md2", id: "MD2", cat: "Men's Doubles", names: "Ammar & Afizul", score: "42 – 27" },
+  { img: "wc_md2", id: "MD2", cat: "Men's Doubles", names: "Afizul & Ammar", score: "42 – 27" },
   { img: "wc_xd1", id: "XD1", cat: "Mixed Doubles", names: "Ipin & Rani", score: "42 – 32" },
   { img: "wc_xd2", id: "XD2", cat: "Mixed Doubles", names: "Rol & Fatin", score: "42 – 33" },
 ];
