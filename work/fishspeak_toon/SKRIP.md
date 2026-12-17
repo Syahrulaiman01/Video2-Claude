@@ -22,13 +22,13 @@ Anggaran VO: ~75–85 s, BM santai. Subtitle dwibahasa (EN atas, BM bawah).
 | 13 | CERITA MINI | Satu pagi, seorang farmer buat round macam biasa. Ikan tak naik makan. Ada yang dah terapung tepi kolam. | Pagi berkabus, farmer di tebing, beberapa ikan terapung (tidak grafik) |
 | 14 | PUNCA | Malam tadi, takde siapa tahu apa yang jadi dalam air. | Imbas balik pantas: malam, air gelap, tanda "?" |
 | 15 | PENYELESAIAN | Masalahnya, semua ni berlaku dalam air, waktu korang tidur. | Cutaway dalam air, bulan di atas |
-| 16 | FISHSPEAK | FishSpeak pantau kualiti air kolam 24 jam, dan hantar amaran terus ke telefon bila bacaan mula bahaya. | Produk FishSpeak asal dalam kolam → telefon dengan dashboard asal (tiada bacaan rekaan) |
+| 16 | FISHSPEAK | FishSpeak pantau oksigen, ammonia, pH, suhu dan salinity air kolam 24 jam, dan hantar amaran terus ke telefon bila bacaan mula bahaya. | Produk FishSpeak asal dalam kolam → 5 label parameter muncul satu-satu (O₂, NH₃, pH, °C, salinity) → telefon dengan dashboard asal (tiada bacaan rekaan) |
 | 17 | HASIL | Jadi korang sempat bertindak, sebelum ikan terapung. | Farmer bangun, hidupkan kincir. Lencana ✓ |
 | 18 | LABEL | Itulah FishSpeak. | Tag: **Itulah FishSpeak** |
 | 19 | PAYOFF | Satu kolam, satu teman digital. FishSpeak, teman digital untuk farm anda. | Kolam pagi cerah, logo FishSpeak + "Powered by Pacton Technologies" |
 
-## Perlu disahkan sebelum rakam VO
-- Bab 16: parameter apa yang FishSpeak ukur (oksigen terlarut? pH? suhu? ammonia?) dan sama ada amaran memang dihantar ke telefon.
-  Kalau FishSpeak tak ukur ammonia, bab 7–10 kekal sebagai tip pengurusan, bukan ciri produk.
+## Disahkan
+- FishSpeak mengukur oksigen terlarut, ammonia, pH, suhu dan salinity (disahkan oleh klien). Bab 1–3 kini dikaitkan terus
+  dengan parameter yang FishSpeak pantau.
 - Sains bab 3–4 (oksigen paling rendah menjelang subuh kerana alga dan ikan guna oksigen waktu malam) ialah pengetahuan
   akuakultur asas; tiada angka mg/L digunakan supaya tiada dakwaan yang tak disokong.
