@@ -9,7 +9,9 @@ OUT = f"{P}/rm/public/mix.wav"; SR = 48000; N = int(SR * TT["END"])
 rng = np.random.default_rng(3); db = lambda v: 10 ** (v / 20)
 w = wave.open(f"{P}/assets/vo_src.wav"); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(np.float32) / 32768
 vo = np.zeros((N, 2), np.float32); vo[:len(v)] = v[:N]
-vo[len(v) - 960:len(v)] *= np.linspace(1, 0, 960)[:, None]   # 20 ms de-click where the source clip is cut
+# The speech ends ~46.1 s; after it the clip's own music bed runs into a bass hit and is cut at 47.07 s.
+# Fade that music tail out (46.25 → 47.07 s, equal-power) so it melts into the outro pad instead of stopping dead.
+f0, f1 = int(46.25 * SR), len(v); vo[f0:f1] *= (np.cos(np.linspace(0, np.pi / 2, f1 - f0)) ** 1.6)[:, None]
 # AMINA CTA: the user's own approved Zain line from the "Perbaiki Solat" VO (46.75–51.72 s), whole, unchanged
 c = wave.open(f"{P}/assets/cta_src.wav"); cv = np.frombuffer(c.readframes(c.getnframes()), np.int16).reshape(-1, 2).astype(np.float32) / 32768
 i0 = int(TT["cta"] * SR); vo[i0:i0 + len(cv)] += cv[:N - i0] * db(4)
@@ -44,7 +46,9 @@ place(chime(1046.5, 2.2), 32.5, -34)    # card 2: ZIKIR
 for b in (33.9, 34.6, 35.2, 35.8, 36.4): place(shimmer(1.4), b + 1.0, -40)   # zikir into the pan
 place(thud(), 37.5, -32)                # the scale settles, full
 place(shimmer(3.0), 43.0, -34)          # flowers bloom
-o = TT["outro"]; place(pad([60, 64, 67, 72], TT["END"] - o), o, -34); place(pad([48, 55], TT["END"] - o), o, -38)
+o = TT["outro"] - 0.6   # outro pad starts under the fading tail (crossfade), with a soft swell into the outro
+place(pad([60, 64, 67, 72], TT["END"] - o), o, -23); place(pad([48, 55], TT["END"] - o), o, -27)
+place(whoosh(1.4), TT["outro"] - 0.5, -34); place(shimmer(3.0), TT["outro"] + 0.2, -32)
 place(chime(), TT["chime"], -26); place(chime(1318.5), TT["chime"] + 0.12, -32)
 
 mix = vo + fx
