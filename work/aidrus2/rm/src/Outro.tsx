@@ -21,17 +21,22 @@ export const Outro: React.FC<P> = ({ t }) => {
         <div style={{ fontFamily: FONT_BODY, fontWeight: 800, fontSize: 66, lineHeight: 1.1, color: C.gold, textShadow: "0 0 30px rgba(255,211,78,0.45)" }}>ILMU AGAMA</div>
       </div>
       {/* new official AMINA logo (supplied square artwork, shown whole and unmodified) */}
-      <div style={{ position: "absolute", left: 540 - 220, top: 290, width: 440, height: 440, borderRadius: 48, overflow: "hidden", opacity: Math.min(1, lg * 1.5), transform: `scale(${0.3 + 0.7 * lg})`,
+      <div style={{ position: "absolute", left: 540 - 175, top: 280, width: 350, height: 350, borderRadius: 40, overflow: "hidden", opacity: Math.min(1, lg * 1.5), transform: `scale(${0.3 + 0.7 * lg})`,
         boxShadow: "0 0 70px rgba(255,211,78,0.35), 0 24px 60px rgba(20,5,40,0.55)", border: "4px solid rgba(255,255,255,0.7)" }}>
-        <Img src={staticFile("img/logo_new.png")} style={{ width: 440, height: 440, display: "block" }} />
-        {shine > 0 && shine < 1 && <div style={{ position: "absolute", top: 0, left: -260 + shine * 760, width: 150, height: "100%",
+        <Img src={staticFile("img/logo_new.png")} style={{ width: 350, height: 350, display: "block" }} />
+        {shine > 0 && shine < 1 && <div style={{ position: "absolute", top: 0, left: -200 + shine * 600, width: 120, height: "100%",
           background: "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,250,225,0.7) 50%, rgba(255,255,255,0) 100%)", mixBlendMode: "screen" }} />}
+      </div>
+      {/* the real app icon as it appears on the phone */}
+      <div style={{ position: "absolute", left: 540 - 85, top: 660, width: 170, height: 170, borderRadius: 38, overflow: "hidden", opacity: Math.min(1, b(0) * 2), transform: `scale(${0.5 + 0.5 * b(0)})`,
+        boxShadow: "0 0 40px rgba(255,211,78,0.35), 0 16px 36px rgba(20,5,40,0.55)" }}>
+        <Img src={staticFile("img/app_icon.png")} style={{ width: 170, height: 170, display: "block" }} />
       </div>
       <Img src={staticFile("img/amina_model.png")} style={{ position: "absolute", left: -10, top: 760, height: 600, maskImage: "linear-gradient(to bottom, #000 74%, transparent 98%)", WebkitMaskImage: "linear-gradient(to bottom, #000 74%, transparent 98%)",
         transform: `translateX(${(1 - am) * -480}px) translateY(${bob2}px)`, opacity: Math.min(1, am * 2), filter: "drop-shadow(0 20px 36px rgba(10,2,30,0.55))" }} />
       <Img src={staticFile("img/noori_model.png")} style={{ position: "absolute", left: 790, top: 880, height: 330, transform: `translateX(${(1 - Math.min(1, no)) * 420}px) translateY(${bob - Math.abs(Math.sin(no * Math.PI)) * 50}px) scale(${0.85 + 0.15 * no})`,
         opacity: Math.min(1, no * 2), filter: "drop-shadow(0 20px 36px rgba(10,2,30,0.5))" }} />
-      <div style={{ position: "absolute", left: 0, width: 1080, top: 860, display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
+      <div style={{ position: "absolute", left: 0, width: 1080, top: 870, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
         <Img src={staticFile("img/badge_gplay.png")} style={{ height: 92, opacity: Math.min(1, b(0) * 2), transform: `scale(${0.5 + 0.5 * b(0)})` }} />
         <Img src={staticFile("img/badge_appstore.svg")} style={{ height: 92, opacity: Math.min(1, b(1) * 2), transform: `scale(${0.5 + 0.5 * b(1)})` }} />
       </div>
