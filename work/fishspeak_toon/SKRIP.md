@@ -3,7 +3,7 @@
 Gaya: 3D stylized / toon-shaded 2.5D explainer. Satu dunia tetap: kolam tanah dengan kincir air dan pondok,
 dari senja → malam → subuh → pagi. Kamera zoom dan cutaway ke dalam air.
 Formula: hook → setup → (masalah → sebab → fix → "Itulah ___") x3 → cerita mini → penyelesaian → payoff.
-Anggaran VO: ~75–85 s, BM santai. Subtitle dwibahasa (EN atas, BM bawah).
+Format: 9:16 (1080×1920) untuk Reels/TikTok. Anggaran VO: ~75–85 s, BM santai. Subtitle dwibahasa (EN atas, BM bawah).
 
 | # | Bab | VO (BM) | Visual / tag atas skrin |
 |---|-----|---------|-------------------------|
