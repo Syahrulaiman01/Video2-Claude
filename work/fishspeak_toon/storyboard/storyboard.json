@@ -1,0 +1,167 @@
+{
+ "title": "FishSpeak · Kolam Nampak Tenang, Tapi… (Toon 2.5D)",
+ "version": 1,
+ "frames": [
+  {
+   "n": 1,
+   "t": 4.5,
+   "line": "Tapi malam ni, ikan dalam tu boleh lemas.",
+   "visual": "HOOK: kolam waktu senja, kamera zoom keluar perlahan. Headline 'Ikan boleh LEMAS' (oren).",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 7.6,
+   "line": "Ada air, ada ikan…",
+   "visual": "SETUP: siang, satu dunia kolam tanah (keratan rentas 2.5D). Label penunjuk 'air', 'ikan'.",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 10.4,
+   "line": "Siang, semua nampak okay.",
+   "visual": "Lencana ✓ + label 'makanan' (guni dedak di tebing, farmer).",
+   "changed": false
+  },
+  {
+   "n": 4,
+   "t": 13.0,
+   "line": "Siang, alga dalam air hasilkan oksigen.",
+   "visual": "BAB 1 · OKSIGEN: kamera masuk ke dalam air. Alga keluarkan gelembung O₂, meter O₂ (ilustrasi) naik.",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 20.6,
+   "line": "Bila nak subuh, oksigen dalam kolam paling rendah.",
+   "visual": "Langit subuh, chip jam '5:00 pagi', meter O₂ jatuh ke merah.",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 24.0,
+   "line": "Ikan naik ke permukaan, tercungap-cungap.",
+   "visual": "Ikan naik ke permukaan dengan mulut terbuka. Lencana ✗ 'tercungap-cungap'.",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 25.6,
+   "line": "Itulah oksigen jatuh waktu subuh.",
+   "visual": "Tag ITULAH: 'Oksigen jatuh waktu subuh'.",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 29.4,
+   "line": "…sebelum oksigen jatuh.",
+   "visual": "Kincir air berputar, gelembung banyak, meter O₂ naik. Lencana ✓ 'O₂ naik balik'.",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 34.6,
+   "line": "reput, dan jadi ammonia.",
+   "visual": "BAB 2 · AMMONIA: dedak tenggelam & reput di dasar, molekul NH₃ naik. Label 'NH₃ ammonia'.",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 37.6,
+   "line": "tapi ammonia tak nampak dengan mata.",
+   "visual": "Air nampak jernih. Kanta pembesar dedahkan NH₃. Chip 'tak nampak dengan mata'.",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 39.5,
+   "line": "Itulah racun senyap.",
+   "visual": "Tag ITULAH: 'Racun senyap'.",
+   "changed": false
+  },
+  {
+   "n": 12,
+   "t": 43.7,
+   "line": "…betul-betul habiskan.",
+   "visual": "Dedak sikit-sikit, ikan habiskan. Lencana ✓ 'habis dimakan'.",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 48.3,
+   "line": "Suhu dan pH air boleh berubah mendadak.",
+   "visual": "BAB 3 · CUACA: hujan lebat. Chip 'suhu ↓' dan 'pH naik turun?'.",
+   "changed": false
+  },
+  {
+   "n": 14,
+   "t": 49.9,
+   "line": "Itulah kejutan cuaca.",
+   "visual": "Tag ITULAH: 'Kejutan cuaca' (guruh).",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 56.5,
+   "line": "Ada yang dah terapung tepi kolam.",
+   "visual": "CERITA MINI: pagi berkabus, farmer terkejut '!', ikan terapung (tidak grafik).",
+   "changed": false
+  },
+  {
+   "n": 16,
+   "t": 58.6,
+   "line": "Malam tadi, takde siapa tahu…",
+   "visual": "Imbas balik: malam, warna pudar + vignet, tanda '?' dalam air.",
+   "changed": false
+  },
+  {
+   "n": 17,
+   "t": 63.8,
+   "line": "…waktu korang tidur.",
+   "visual": "Malam, pondok dengan lampu menyala dan 'Zzz'.",
+   "changed": false
+  },
+  {
+   "n": 18,
+   "t": 68.6,
+   "line": "…pH, suhu dan salinity air kolam…",
+   "visual": "PENYELESAIAN: produk FishSpeak asal (kamera kualiti air) di tebing, imbasan ke air. Chip O₂, NH₃, pH, Suhu, Salinity.",
+   "changed": false
+  },
+  {
+   "n": 19,
+   "t": 72.9,
+   "line": "bila bacaan mula bahaya.",
+   "visual": "Telefon FishSpeak (skrin asal, tiada bacaan rekaan) + chip merah 'Amaran'.",
+   "changed": false
+  },
+  {
+   "n": 20,
+   "t": 75.0,
+   "line": "Jadi korang sempat bertindak…",
+   "visual": "Pagi, farmer keluar & kincir hidup. Lencana ✓ 'kincir hidup awal'.",
+   "changed": false
+  },
+  {
+   "n": 21,
+   "t": 77.6,
+   "line": "Itulah FishSpeak.",
+   "visual": "Tag ITULAH: 'FishSpeak'.",
+   "changed": false
+  },
+  {
+   "n": 22,
+   "t": 79.5,
+   "line": "Satu kolam, satu teman digital.",
+   "visual": "PAYOFF: kolam pagi cerah, pandangan luas.",
+   "changed": false
+  },
+  {
+   "n": 23,
+   "t": 82.4,
+   "line": "FishSpeak, teman digital untuk farm anda.",
+   "visual": "Kad logo FishSpeak asal + 'Teman digital untuk farm anda' + Powered by Pacton Technologies.",
+   "changed": false
+  }
+ ]
+}
