@@ -1,0 +1,174 @@
+{
+ "title": "FishSpeak · Rekod Kewangan Digital PERCUMA",
+ "version": 1,
+ "frames": [
+  {
+   "n": 1,
+   "t": 1.5,
+   "line": "Berapa banyak hasil jualan ladang anda?",
+   "visual": "HOOK: resit jatuh bertimbun + kad 'JUMLAH JUALAN RM ??,???.??' (tiada angka rekaan). Headline KE MANA DUIT LADANG ANDA?",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 6.4,
+   "line": "Dan berapa sebenarnya baki yang tinggal?",
+   "visual": "Tiga kad soalan: Jualan / Perbelanjaan / Baki sebenar, semuanya '?'.",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 10.0,
+   "line": "…sistem Rekod Kewangan Digital…",
+   "visual": "REVEAL: kilatan putih, KINI + logo FishSpeak asal, tipografi kinetik SISTEM REKOD KEWANGAN DIGITAL.",
+   "changed": false
+  },
+  {
+   "n": 4,
+   "t": 12.3,
+   "line": "…secara PERCUMA…",
+   "visual": "'AKSES PERCUMA' emas besar menghentak masuk + gelombang cincin.",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 15.9,
+   "line": "Melalui dashboard FishSpeak,",
+   "visual": "SEMUA REKOD DALAM SATU PLATFORM: dashboard sebenar (maklumat peribadi dikaburkan) masuk dengan tilt 3D + kilauan.",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 17.6,
+   "line": "anda boleh merekod jualan,",
+   "visual": "Transisi halaman: tab JUALAN, jadual jualan sebenar (nama pembeli dikaburkan).",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 18.9,
+   "line": "pembelian makanan, kos peralatan,",
+   "visual": "Tab MAKANAN: halaman pembelian makanan (pembekal dikaburkan), highlight ringkasan kos.",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 21.5,
+   "line": "utiliti, benih dan pelbagai…",
+   "visual": "Tab BELIAN LAIN: highlight pecahan perbelanjaan + chip Peralatan / Utiliti / Benih.",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 24.9,
+   "line": "Pantau jumlah jualan,",
+   "visual": "PANTAU KEWANGAN LEBIH JELAS: dashboard, highlight hijau kad Jumlah Jualan, kawasan lain malap.",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 26.0,
+   "line": "status pembayaran,",
+   "visual": "Jadual jualan terapung, highlight emas lajur STATUS (Belum/Sudah Dibayar).",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 27.3,
+   "line": "baki bersih,",
+   "visual": "Highlight cyan kad Baki Bersih.",
+   "changed": false
+  },
+  {
+   "n": 12,
+   "t": 28.6,
+   "line": "pecahan perbelanjaan",
+   "visual": "Highlight oren 'Ke Mana Duit Dibelanjakan'.",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 31.7,
+   "line": "dalam satu platform.",
+   "visual": "Highlight carta 6 bulan → chip 'Semua dalam 1 platform'.",
+   "changed": false
+  },
+  {
+   "n": 14,
+   "t": 34.9,
+   "line": "…merekod transaksi hanya melalui WhatsApp!",
+   "visual": "REKOD MELALUI WHATSAPP: telefon FishSpeak Bot asal naik dengan cahaya hijau + gelembung chat.",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 38.2,
+   "line": "Ambil gambar resit,",
+   "visual": "HANTAR. PILIH. DIREKODKAN.: kilatan kamera, highlight resit, kad langkah 01.",
+   "changed": false
+  },
+  {
+   "n": 16,
+   "t": 40.9,
+   "line": "dan pilih kategori transaksi.",
+   "visual": "Skrin 'Pilih Satu' asal, highlight 'Belian Lain', kad langkah 03.",
+   "changed": false
+  },
+  {
+   "n": 17,
+   "t": 43.5,
+   "line": "Teknologi AI akan membaca",
+   "visual": "Garisan imbasan AI atas resit, highlight 'Sedang baca resit anda…', langkah 04.",
+   "changed": false
+  },
+  {
+   "n": 18,
+   "t": 46.0,
+   "line": "…secara automatik",
+   "visual": "Highlight hijau 'Perbelanjaan lain direkod!' (pautan token dikaburkan).",
+   "changed": false
+  },
+  {
+   "n": 19,
+   "t": 50.8,
+   "line": "Lebih mudah. Lebih tersusun. Lebih jelas.",
+   "visual": "Tiga perkataan besar menghentak masuk satu demi satu.",
+   "changed": false
+  },
+  {
+   "n": 20,
+   "t": 52.8,
+   "line": "Tak perlu lagi pening…",
+   "visual": "REKOD MANUAL: timbunan resit bergegar + ✗ merah.",
+   "changed": false
+  },
+  {
+   "n": 21,
+   "t": 55.4,
+   "line": "…secara manual.",
+   "visual": "Resit disedut masuk → dashboard digital muncul: SEMUA REKOD TERSUSUN.",
+   "changed": false
+  },
+  {
+   "n": 22,
+   "t": 58.4,
+   "line": "Daftar sekarang dan nikmati akses percuma…",
+   "visual": "CTA: dashboard + telefon bersebelahan, butang DAFTAR SEKARANG berdenyut.",
+   "changed": false
+  },
+  {
+   "n": 23,
+   "t": 60.9,
+   "line": "…Rekod Kewangan Digital FishSpeak!",
+   "visual": "Cop 'PERCUMA' emas atas telefon.",
+   "changed": false
+  },
+  {
+   "n": 24,
+   "t": 64.8,
+   "line": "FishSpeak. Helping Farmers Make Better Decisions.",
+   "visual": "Signature outro: logo rasmi FishSpeak tanpa ubahan + tagline + Powered by Pacton Technologies.",
+   "changed": false
+  }
+ ]
+}
