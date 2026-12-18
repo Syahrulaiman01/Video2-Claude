@@ -12,7 +12,7 @@ import { RippleRings } from "../components/WaterRipple";
 import { Receipt } from "../components/Receipt";
 import { Glow, GOLD, Head, Pill, RED, Shot, WA } from "../components/ui";
 
-const DASH_AR = 2050 / 1760;
+const DASH_AR = 1024 / 918;
 
 /* ---------------- 1 · HOOK: Ke mana duit ladang anda? ---------------- */
 const Q: { at: keyof typeof VO; label: string; color: string; y: number }[] = [
@@ -103,12 +103,12 @@ export const S3Platform: React.FC = () => {
       <Shot src="dash_full.png" w={900} ar={DASH_AR} x={90} y={560} a={a + 0.3} b={VO.jualan1 + 0.1} />
       {/* page carousel: Jualan → Makanan → Belian Lain */}
       {TAB(VO.jualan1 - 0.05, VO.makanan1 - 0.05, "JUALAN")}
-      <Shot src="sales_table.png" w={960} ar={1980 / 820} x={60} y={640} a={VO.jualan1 - 0.05} b={VO.makanan1 + 0.1} from="right" focus={[{ box: [0.33, 0.08, 0.66, 0.9], from: VO.jualan1 + 0.3, to: VO.makanan1 }]} />
+      <Shot src="sales_table.png" w={960} ar={1005 / 782} x={60} y={640} a={VO.jualan1 - 0.05} b={VO.makanan1 + 0.1} from="right" focus={[{ box: [0.28, 0.16, 0.695, 0.955], from: VO.jualan1 + 0.3, to: VO.makanan1 }]} />
       {TAB(VO.makanan1 - 0.05, VO.peralatan - 0.1, "MAKANAN")}
-      <Shot src="feed.png" w={960} ar={2055 / 860} x={60} y={640} a={VO.makanan1 - 0.05} b={VO.peralatan} from="right" focus={[{ box: [0.08, 0.15, 0.45, 0.39], from: VO.makanan1 + 0.3, to: VO.peralatan }]} />
+      <Shot src="feed.png" w={960} ar={1209 / 499} x={60} y={640} a={VO.makanan1 - 0.05} b={VO.peralatan} from="right" focus={[{ box: [0.008, 0.164, 0.495, 0.427], from: VO.makanan1 + 0.3, to: VO.peralatan }]} />
       {TAB(VO.peralatan - 0.1, b, "BELIAN LAIN")}
-      <Shot src="other.png" w={960} ar={2055 / 1125} x={60} y={640} a={VO.peralatan - 0.1} b={b + 0.5} from="right"
-        focus={[{ box: [0.47, 0.19, 0.985, 0.4], from: VO.peralatan + 0.2, to: b + 0.5 }]} />
+      <Shot src="other.png" w={960} ar={1209 / 510} x={60} y={640} a={VO.peralatan - 0.1} b={b + 0.5} from="right"
+        focus={[{ box: [0.506, 0.167, 0.993, 0.431], from: VO.peralatan + 0.2, to: b + 0.5 }]} />
       <Pill a={VO.peralatan} b={b} x={250} y={1260} text="Peralatan" />
       <Pill a={VO.utiliti} b={b} x={540} y={1260} text="Utiliti" />
       <Pill a={VO.benih} b={b} x={810} y={1260} text="Benih" />
@@ -125,14 +125,14 @@ export const S4Monitor: React.FC = () => {
       <Head a={a + 0.2} b={b + 1} kicker="PANTAU" lines={[["KEWANGAN LADANG"], ["LEBIH JELAS", true]]} size={80} />
       <Shot src="dash_full.png" w={940} ar={DASH_AR} x={70} y={580} a={a + 0.25} b={b + 0.5} from="zoom"
         focus={[
-          { box: [0.04, 0.145, 0.365, 0.31], from: VO.jualan2 - 0.3, to: VO.status - 0.05, color: "#2ED47A" },
-          { box: [0.675, 0.145, 0.975, 0.31], from: VO.baki2 - 0.05, to: VO.pecahan - 0.05 },
-          { box: [0.5, 0.325, 0.975, 0.6], from: VO.pecahan - 0.05, to: VO.trend - 0.05, color: "#FF9F1C" },
-          { box: [0.04, 0.6, 0.975, 0.805], from: VO.trend - 0.05, to: VO.satu - 0.05 },
+          { box: [0.012, 0.078, 0.327, 0.231], from: VO.jualan2 - 0.3, to: VO.status - 0.05, color: "#2ED47A" },
+          { box: [0.672, 0.078, 0.988, 0.231], from: VO.baki2 - 0.05, to: VO.pecahan - 0.05 },
+          { box: [0.54, 0.248, 0.988, 0.572], from: VO.pecahan - 0.05, to: VO.trend - 0.05, color: "#FF9F1C" },
+          { box: [0.012, 0.592, 0.988, 0.793], from: VO.trend - 0.05, to: VO.satu - 0.05 },
         ]} />
       {/* payment status: the sales page's status column floats over */}
-      <Shot src="sales_table.png" w={900} ar={1980 / 820} x={90} y={1000} a={VO.status - 0.1} b={VO.baki2 + 0.05} from="up" dim={false}
-        focus={[{ box: [0.685, 0.08, 0.82, 0.9], from: VO.status + 0.2, to: VO.baki2 + 0.05, color: GOLD }]} />
+      <Shot src="sales_status.png" w={720} ar={560 / 380} x={180} y={900} a={VO.status - 0.1} b={VO.baki2 + 0.05} from="up" dim={false}
+        focus={[{ box: [0.755, 0.075, 0.99, 0.99], from: VO.status + 0.2, to: VO.baki2 + 0.05, color: GOLD }]} />
       <Pill a={VO.jumlah2 - 0.05} b={VO.status - 0.05} x={540} y={1330} text="Jumlah jualan" color="#2ED47A" />
       <Pill a={VO.status} b={VO.baki2 - 0.05} x={540} y={1330} text="Status pembayaran" color={GOLD} />
       <Pill a={VO.baki2} b={VO.pecahan - 0.05} x={540} y={1330} text="Baki bersih" />
@@ -151,7 +151,7 @@ export const S5WhatsApp: React.FC = () => {
     <Fade a={a} b={b}>
       <Glow x={540} y={1000} r={600} color={WA} o={0.28} />
       <Head a={a + 0.2} b={b + 1} kicker="LEBIH MENARIK" lines={[["REKOD MELALUI"], ["WHATSAPP", true]]} size={92} accent={WA} />
-      <Shot src="phone1.png" w={440} ar={825 / 1625} x={320} y={560} a={VO.merekod3 - 0.5} b={b + 0.5} radius={60} shadow={false} tilt={18} />
+      <Shot src="phone1.png" w={440} ar={604 / 1218} x={320} y={560} a={VO.merekod3 - 0.5} b={b + 0.5} radius={60} shadow={false} tilt={18} />
       {[0, 1, 2].map((i) => {
         const p = tween(t, [VO.transaksi3 + i * 0.25, VO.transaksi3 + i * 0.25 + 0.4], [0, 1]);
         const fl = 10 * Math.sin(t * 2 + i);
@@ -211,17 +211,17 @@ export const S6Flow: React.FC = () => {
       </div>
       <div style={{ position: "absolute", top: 405, left: 0, right: 0, textAlign: "center", fontFamily: FONT_BODY, fontWeight: 600, fontSize: 28, letterSpacing: 6, color: "rgba(229,245,255,0.7)" }}>FISHSPEAK WHATSAPP BOT</div>
       {/* phone 1: receipt sent, AI reading, recorded */}
-      <Shot src="phone1.png" w={430} ar={825 / 1625} x={90} y={490} a={a + 0.15} b={VO.pilih - 0.05} radius={56} shadow={false} dim
-        focus={[{ box: [0.33, 0.1, 0.93, 0.375], from: VO.gambar, to: VO.pilih, color: WA }]} />
-      <Shot src="phone2.png" w={420} ar={760 / 1510} x={95} y={500} a={VO.pilih - 0.1} b={VO.teknologi} radius={56} shadow={false} from="zoom" tilt={0}
-        focus={[{ box: [0.04, 0.6, 0.96, 0.67], from: VO.kategori - 0.1, to: VO.teknologi, color: WA }]} />
-      <Shot src="phone1.png" w={430} ar={825 / 1625} x={90} y={490} a={VO.teknologi - 0.05} b={b + 0.5} radius={56} shadow={false} from="zoom" tilt={0}
+      <Shot src="phone1.png" w={430} ar={604 / 1218} x={90} y={490} a={a + 0.15} b={VO.pilih - 0.05} radius={56} shadow={false} dim
+        focus={[{ box: [0.318, 0.122, 0.91, 0.386], from: VO.gambar, to: VO.pilih, color: WA }]} />
+      <Shot src="phone2.png" w={420} ar={584 / 1098} x={95} y={500} a={VO.pilih - 0.1} b={VO.teknologi} radius={56} shadow={false} from="zoom" tilt={0}
+        focus={[{ box: [0.068, 0.62, 0.933, 0.678], from: VO.kategori - 0.1, to: VO.teknologi, color: WA }]} />
+      <Shot src="phone1.png" w={430} ar={604 / 1218} x={90} y={490} a={VO.teknologi - 0.05} b={b + 0.5} radius={56} shadow={false} from="zoom" tilt={0}
         focus={[
-          { box: [0.04, 0.715, 0.72, 0.77], from: VO.teknologi + 0.2, to: VO.merekodkannya - 0.05, color: C.cyan },
-          { box: [0.04, 0.775, 0.93, 0.905], from: VO.merekodkannya - 0.05, to: b + 0.5, color: "#2ED47A" },
+          { box: [0.1, 0.737, 0.765, 0.773], from: VO.teknologi + 0.2, to: VO.merekodkannya - 0.05, color: C.cyan },
+          { box: [0.1, 0.78, 0.894, 0.893], from: VO.merekodkannya - 0.05, to: b + 0.5, color: "#2ED47A" },
         ]} />
       {scanOn && (
-        <div style={{ position: "absolute", left: 90 + 430 * 0.33, width: 430 * 0.6, top: 490 + (430 / (825 / 1625)) * scanY, height: 6, background: C.cyan, boxShadow: `0 0 24px 8px ${C.cyan}88`, borderRadius: 3 }} />
+        <div style={{ position: "absolute", left: 90 + 430 * 0.33, width: 430 * 0.6, top: 490 + (430 / (604 / 1218)) * scanY, height: 6, background: C.cyan, boxShadow: `0 0 24px 8px ${C.cyan}88`, borderRadius: 3 }} />
       )}
       {/* paper plane: receipt goes to the bot */}
       {plane > 0 && plane < 1 && (
@@ -234,8 +234,8 @@ export const S6Flow: React.FC = () => {
       )}
       {[0, 1, 2, 3].map((i) => <StepCard key={i} i={i} />)}
       {/* dashboard receives the record */}
-      <Shot src="dash_tx.png" w={470} ar={1920 / 320} x={560} y={1320 - 0} a={VO.dash5 - 0.15} b={b + 0.5} from="right" radius={18} dim={false}
-        focus={[{ box: [0.01, 0.38, 0.99, 0.98], from: VO.dash5 + 0.1, to: b + 0.5 }]} />
+      <Shot src="dash_tx.png" w={470} ar={1004 / 175} x={560} y={1320 - 0} a={VO.dash5 - 0.15} b={b + 0.5} from="right" radius={18} dim={false}
+        focus={[{ box: [0.01, 0.42, 0.99, 0.99], from: VO.dash5 + 0.1, to: b + 0.5 }]} />
       <AbsoluteFill style={{ background: "#FFFFFF", opacity: flash * 0.8 }} />
     </Fade>
   );
@@ -301,7 +301,7 @@ export const S8CTA: React.FC = () => {
       <Glow x={540} y={900} r={650} o={0.3} />
       <Head a={a + 0.2} b={b + 1} kicker="AKSES PERCUMA" lines={[["DAFTAR SECARA"], ["PERCUMA", true]]} size={96} accent={GOLD} />
       <Shot src="dash_full.png" w={720} ar={DASH_AR} x={60} y={600} a={a + 0.3} b={b + 0.5} from="left" tilt={0} dim={false} />
-      <Shot src="phone1.png" w={330} ar={825 / 1625} x={690} y={560} a={a + 0.55} b={b + 0.5} from="right" radius={44} shadow={false} tilt={0} dim={false} />
+      <Shot src="phone1.png" w={330} ar={604 / 1218} x={690} y={560} a={a + 0.55} b={b + 0.5} from="right" radius={44} shadow={false} tilt={0} dim={false} />
       <div style={{ position: "absolute", top: 1250, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${btn * pulse})` }}>
         <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: 52, letterSpacing: 1, color: C.navy, padding: "22px 56px", borderRadius: 999, background: `linear-gradient(100deg, ${C.cyan}, #7CF0FF)`, boxShadow: `0 0 40px ${C.cyan}99, 0 16px 30px rgba(0,0,0,0.4)` }}>DAFTAR SEKARANG  →</div>
       </div>

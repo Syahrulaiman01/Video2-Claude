@@ -7,4 +7,4 @@ Corporate motion-graphics promo, 1080×1920, Rizal VO (65 s, master timeline).
 - `storyboard/`: storyboard v1 (24 frames, 2 sheets)
 
 Screenshots in `remotion/public/` have names, phone numbers, suppliers and the token link blurred
-(`scripts/blur_private.py`). The brief PDF and unblurred crops (`src/`) stay local and are not committed.
+(`scripts/prep_shots.py`, from the clean app screenshots the user supplied). The brief PDF and the unblurred screenshots (`src/`) stay local and are not committed.
