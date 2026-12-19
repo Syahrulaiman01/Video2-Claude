@@ -30,7 +30,7 @@ const Answer: React.FC<{ u: number; t: number; x?: number }> = ({ u, t, x = 540 
 };
 const Stage: React.FC<{ u: number; bg: string; children: React.ReactNode }> = ({ u, bg, children }) => (
   <AbsoluteFill style={{ background: bg, overflow: "hidden" }}>
-    <AbsoluteFill style={{ transform: `scale(${1.0 + 0.05 * lin(u, 0, 13, 0, 1)})`, transformOrigin: "50% 70%" }}>{children}</AbsoluteFill>
+    <AbsoluteFill style={{ transform: `scale(${1.0 + 0.09 * lin(u, 0, 13.5, 0, 1, (x) => x)})`, transformOrigin: "50% 70%" }}>{children}</AbsoluteFill>
   </AbsoluteFill>
 );
 const Paper: React.FC<{ x: number; y: number; r: number; k: number; label: string; c?: string }> = ({ x, y, r, k, label, c = "#ff6b6b" }) => k <= 0 ? null : (
@@ -103,7 +103,7 @@ const S_Musa: React.FC<{ t: number; u: number }> = ({ t, u }) => {
 const S_Nuh: React.FC<{ t: number; u: number }> = ({ t, u }) => {
   const cyc = (v: number) => { const c = Math.max(0, v) % 1.6; return c < 1.1 ? c / 1.1 : 1 - (c - 1.1) / 0.5; }, p = u < 3.2 ? cyc(u) * 0.55 : lin(u, 3.2, 3.5, cyc(3.2) * 0.55, 0, ease);
   const slope = (q: number) => [180 + q * 640, GROUND - q * 360] as const, [bx, by] = slope(p + 0.12), [fx, fy] = slope(p);
-  const me = u < 3.3 ? br({ ...PUSH, tor: 40 }, t) : poseAt(u, [[3.3, P.sad], [DUA_AT, DUA]], 0.5);
+  const me = lerpPose(br({ ...PUSH, tor: 40 }, t), poseAt(u, [[3.3, P.sad], [DUA_AT, DUA]], 0.5), lin(u, 3.05, 3.4, 0, 1));
   const away = lin(u, 1.0, 2.6, 0, 1);
   return <Stage u={u} bg="#2a2240">
     <Grad stops={[["#1c1838", 0], ["#3e2e5a", 50], ["#8a5a6a", 72]]} />
