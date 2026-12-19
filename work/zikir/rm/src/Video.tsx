@@ -198,8 +198,8 @@ const AR = ["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ،", "ع�
 const LAT = ["Subhanallahi wa bihamdihi,", "‘adada khalqihi,", "wa ridha nafsihi,", "wa zinata ‘arsyihi,", "wa midada kalimatihi."];
 const ROWS = [[0], [1, 2], [3, 4]];
 const ZikirCard: React.FC<{ t: number; compact: number }> = ({ t, compact }) => {
-  const Z = T.Z, cur = Z.findIndex((z, i) => t >= z - 0.15 && t < (Z[i + 1] ?? 1e9) - 0.15), live = t < Z[5] + 0.3;
-  const st = (i: number) => (!live ? 1 : i === cur ? 2 : t >= Z[i] ? 1 : 0);
+  const Z = T.Z;
+  const onK = (i: number) => lin(t, Z[i] - 0.2, Z[i] + 0.05, 0, 1) * (1 - lin(t, (i < 4 ? Z[i + 1] : Z[5] + 0.3) - 0.2, (i < 4 ? Z[i + 1] : Z[5] + 0.3) + 0.05, 0, 1)), seenK = (i: number) => lin(t, Z[i] - 0.2, Z[i] + 0.05, 0, 1);
   const fs = 74 - 30 * compact, top = 400 - 210 * compact;
   return <>
     <div style={{ position: "absolute", top: 180 - 200 * compact, left: 0, right: 0, textAlign: "center", opacity: cl(1 - compact) }}>
@@ -208,11 +208,11 @@ const ZikirCard: React.FC<{ t: number; compact: number }> = ({ t, compact }) => 
     </div>
     <div style={{ position: "absolute", top, left: 40, right: 40, borderRadius: 40, padding: `${36 - 16 * compact}px 30px`, background: "linear-gradient(180deg, rgba(6,40,32,0.85), rgba(10,20,48,0.85))", border: `3px solid ${GOLD}`, boxShadow: "0 0 60px rgba(242,193,78,0.25), 0 30px 80px rgba(0,0,0,0.5)", textAlign: "center" }}>
       {ROWS.map((row, r) => <div key={r} dir="rtl" style={{ fontFamily: "AmiriQuran, Amiri", fontSize: fs, lineHeight: 1.75 - 0.15 * compact }}>
-        {row.map((i) => { const s = st(i); return <span key={i} style={{ margin: "0 10px", color: s === 2 ? GOLD2 : CREAM, opacity: s ? 1 : 0.32, textShadow: s === 2 ? "0 0 30px rgba(242,193,78,0.9)" : "none", display: "inline-block", transform: `scale(${s === 2 ? 1.06 : 1})` }}>{AR[i]}</span>; })}
+        {row.map((i) => { const on = onK(i); return <span key={i} style={{ margin: "0 10px", color: mix(CREAM, GOLD2, on), opacity: 0.32 + 0.68 * seenK(i), textShadow: `0 0 ${30 * on}px rgba(242,193,78,${0.9 * on})`, display: "inline-block", transform: `scale(${1 + 0.06 * on})` }}>{AR[i]}</span>; })}
       </div>)}
       <div style={{ height: 2, background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`, margin: "14px 40px", opacity: 1 - compact }} />
       <div style={{ fontFamily: "Jakarta", fontWeight: 700, fontStyle: "italic", fontSize: 36, lineHeight: 1.45, opacity: cl(1 - compact * 1.5), height: 160 * (1 - compact), overflow: "hidden" }}>
-        {LAT.map((l, i) => { const s = st(i); return <span key={i} style={{ color: s === 2 ? GOLD2 : CREAM, opacity: s ? 1 : 0.35 }}>{l} </span>; })}
+        {LAT.map((l, i) => <span key={i} style={{ color: mix(CREAM, GOLD2, onK(i)), opacity: 0.35 + 0.65 * seenK(i) }}>{l} </span>)}
       </div>
     </div>
     <div style={{ position: "absolute", top: 1170, left: 60, right: 60, textAlign: "center", opacity: cl(1 - compact * 2) }}>
@@ -233,13 +233,13 @@ const MIcon: React.FC<{ k: string; t: number }> = ({ k, t }) => (
   </svg>
 );
 const Maksud: React.FC<{ t: number }> = ({ t }) => {
-  const M = T.M, cur = M.findIndex((m, i) => t >= m - 0.15 && t < (M[i + 1] ?? 1e9) - 0.15);
+  const M = T.M;
   return <>
     <div style={{ position: "absolute", top: 560, left: 0, right: 0, textAlign: "center", ...JK, fontSize: 30, letterSpacing: "0.3em", color: TEAL, ...rise(ap(t, T.maksud + 0.1)) }}>MAKSUDNYA</div>
-    {MK.map(([txt, ic], i) => { const k = ap(t, M[i] - 0.2, 0.5), on = i === cur;
+    {MK.map(([txt, ic], i) => { const k = ap(t, M[i] - 0.2, 0.5), on = lin(t, M[i] - 0.25, M[i] + 0.05, 0, 1) * (1 - lin(t, M[i + 1] - 0.25, M[i + 1] + 0.05, 0, 1));
       return <div key={i} style={{ position: "absolute", left: 70, right: 60, top: 630 + i * 168, display: "flex", alignItems: "center", gap: 26, ...rise(k, 40) }}>
-        <div style={{ flex: "none", transform: `scale(${on ? 1.08 : 0.94})`, filter: on ? "drop-shadow(0 0 16px rgba(242,193,78,0.8))" : "none" }}><MIcon k={ic} t={t} /></div>
-        <div style={{ ...JK, fontSize: 42, lineHeight: 1.18, color: on ? GOLD2 : CREAM, opacity: on || t > M[i + 1] - 0.15 ? 1 : 0.75, textShadow: on ? "0 0 24px rgba(242,193,78,0.5)" : "none" }}>{txt}</div>
+        <div style={{ flex: "none", transform: `scale(${0.94 + 0.14 * on})`, filter: `drop-shadow(0 0 ${16 * on}px rgba(242,193,78,${0.8 * on}))` }}><MIcon k={ic} t={t} /></div>
+        <div style={{ ...JK, fontSize: 42, lineHeight: 1.18, color: mix(CREAM, GOLD2, on), opacity: 0.75 + 0.25 * Math.max(on, lin(t, M[i + 1] - 0.25, M[i + 1] + 0.05, 0, 1)), textShadow: `0 0 ${24 * on}px rgba(242,193,78,0.5)` }}>{txt}</div>
       </div>; })}
   </>;
 };
@@ -327,17 +327,19 @@ const Semoga: React.FC<{ t: number }> = ({ t }) => {
 type W = [number, string, number];
 const Subs: React.FC<{ t: number }> = ({ t }) => {
   const L = LINES as W[][];
-  const idx = L.findIndex((r, i) => t >= r[0][0] - 0.12 && t < (L[i + 1] ? Math.min(L[i + 1][0][0] - 0.12, r[r.length - 1][0] + 1.6) : r[r.length - 1][0] + 1.6));
-  if (idx < 0) return null;
-  const r = L[idx], k = ap(t, r[0][0] - 0.12, 0.25), end = r[r.length - 1][0] + 1.6, ko = L[idx + 1] ? 1 : 1 - lin(t, end - 0.3, end, 0, 1);
-  const curW = r.reduce((a, w, j) => (t >= w[0] - 0.05 ? j : a), -1);
-  return <div style={{ position: "absolute", left: 50, right: 50, top: 1390, textAlign: "center", opacity: cl(k * ko), transform: `translateY(${(1 - k) * 16}px)` }}>
-    <div style={{ display: "inline-block", padding: "14px 26px", borderRadius: 26, background: "rgba(4,12,24,0.55)", backdropFilter: "blur(4px)" }}>
-      {r.map(([at, w, key], j) => { const on = j === curW, past = j < curW, c = key === 2 ? GOLD : key === 1 ? "#ff8a7a" : CREAM, p = ap(t, at - 0.05, 0.18);
-        return <span key={j} style={{ display: "inline-block", margin: "0 8px", ...JK, fontSize: 54, lineHeight: 1.25, color: on || past ? c : "rgba(255,246,224,0.42)", transform: `scale(${1 + 0.08 * (on ? p : 0)})`,
-          textShadow: on ? `0 0 22px ${key === 1 ? "rgba(255,138,122,0.6)" : "rgba(242,193,78,0.6)"}` : "0 4px 14px rgba(0,0,0,0.6)", borderBottom: on ? `5px solid ${key === 1 ? "#ff8a7a" : GOLD}` : "5px solid transparent" }}><Saw s={w} /></span>; })}
-    </div>
-  </div>;
+  return <>{L.map((r, idx) => {
+    const st = r[0][0] - 0.12, nx = L[idx + 1] ? Math.min(L[idx + 1][0][0] - 0.12, r[r.length - 1][0] + 1.6) : r[r.length - 1][0] + 1.6;
+    if (t < st - 0.05 || t > nx + 0.25) return null;
+    const k = ap(t, st, 0.25), ko = 1 - lin(t, nx - 0.02, nx + 0.2, 0, 1);
+    return <div key={idx} style={{ position: "absolute", left: 50, right: 50, top: 1390, textAlign: "center", opacity: cl(k * ko), transform: `translateY(${(1 - k) * 16 - (1 - ko) * 14}px)` }}>
+      <div style={{ display: "inline-block", padding: "14px 26px", borderRadius: 26, background: "rgba(4,12,24,0.55)" }}>
+        {r.map(([at, w, key], j) => { const nxt = r[j + 1] ? r[j + 1][0] : 1e9, on = lin(t, at - 0.08, at + 0.04, 0, 1) * (1 - lin(t, nxt - 0.08, nxt + 0.04, 0, 1)), seen = lin(t, at - 0.08, at + 0.04, 0, 1);
+          const c = key === 2 ? GOLD : key === 1 ? "#ff8a7a" : CREAM;
+          return <span key={j} style={{ display: "inline-block", margin: "0 8px", ...JK, fontSize: 54, lineHeight: 1.25, color: c, opacity: 0.42 + 0.58 * seen, transform: `scale(${1 + 0.08 * on})`,
+            textShadow: `0 0 ${22 * on}px ${key === 1 ? "rgba(255,138,122,0.6)" : "rgba(242,193,78,0.6)"}, 0 4px 14px rgba(0,0,0,0.6)`, borderBottom: `5px solid ${key === 1 ? `rgba(255,138,122,${on})` : `rgba(242,193,78,${on})`}` }}><Saw s={w} /></span>; })}
+      </div>
+    </div>;
+  })}</>;
 };
 
 // ---------- timeline ----------
@@ -363,8 +365,8 @@ export const Video: React.FC = () => {
         <ZikirCard t={t} compact={compact} />
         {t >= T.maksud - 0.2 && <Maksud t={t} />}
       </AbsoluteFill>}
-      {t < T.outro && !(t > T.zikir && t < T.subhan - 0.1) && <Subs t={t} />}
-      {t >= T.outro - 0.1 && <AbsoluteFill style={{ isolation: "isolate" }}><Outro t={t} /></AbsoluteFill>}
+      {t < T.outro && <AbsoluteFill style={{ opacity: cl(1 - lin(t, T.zikir - 0.4, T.zikir, 0, 1) + lin(t, T.subhan - 0.2, T.subhan + 0.1, 0, 1)) }}><Subs t={t} /></AbsoluteFill>}
+      {t >= T.outro - 0.45 && <AbsoluteFill style={{ isolation: "isolate", opacity: cl(lin(t, T.outro - 0.45, T.outro + 0.05, 0, 1)) }}><Outro t={t} /></AbsoluteFill>}
       <Audio src={staticFile("mix.wav")} />
     </AbsoluteFill>
   );
