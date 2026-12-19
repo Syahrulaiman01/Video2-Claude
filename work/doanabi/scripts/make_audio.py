@@ -67,6 +67,7 @@ for b in range(nbars):
             if k in (1, 3): add(SNAP, tb, -22)
     if t0 >= 2.0 and not outro:
         for k in range(8): add(SHK, t0 + k * B / 2, -30 if k % 2 else -34, pan=0.4)
+ML, MR = L.copy(), R.copy()   # music layer only (everything after this line is SFX)
 # riser into the first card, a downbeat hit
 rt = tt(2.0); add(noise(len(rt), 800, 9000) * (rt / 2.0) ** 2, c0 - 2.0, -26)
 add(kick(), c0, -8); add(chime(587.3 * 2, 2.5), c0, -24)
@@ -81,11 +82,16 @@ for k, f in enumerate([1174.7, 1480, 1760]): add(chime(f, 1.6), SC[5] + DUA_AT +
 add(whoosh(0.8), oS - 0.5, -28)
 add(chime(1046.5, 3.0), TT["chime"], -20); add(chime(1318.5, 3.0), TT["chime"] + 0.12, -26)
 # master: gentle fade at the end
-fade = np.ones(N); fe = int((END - 1.2) * SR); fade[fe:] = np.linspace(1, 0, N - fe); L *= fade; R *= fade
-mix = np.stack([L, R], 1); mix /= max(1e-9, np.abs(mix).max()) / 0.7
-tmp = OUT + ".tmp.wav"
-with wave.open(tmp, "w") as o:
-    o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", OUT], check=True); os.remove(tmp)
-r = subprocess.run(["ffmpeg", "-i", OUT, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
-print([l.strip() for l in r.splitlines() if l.strip().startswith(("I:", "Peak:"))][-2:])
+fade = np.ones(N); fe = int((END - 1.2) * SR); fade[fe:] = np.linspace(1, 0, N - fe); L *= fade; R *= fade; ML *= fade; MR *= fade
+def write(mix, out, af):
+    tmp = out + ".tmp.wav"
+    with wave.open(tmp, "w") as o:
+        o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", af, "-ar", "48000", out], check=True); os.remove(tmp)
+    r = subprocess.run(["ffmpeg", "-i", out, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    print(os.path.basename(out), [l.strip() for l in r.splitlines() if l.strip().startswith(("I:", "Peak:"))][-2:])
+full = np.stack([L, R], 1); k = 0.7 / max(1e-9, np.abs(full).max())
+write(full * k, OUT, "loudnorm=I=-14:TP=-1.5:LRA=11")
+# SFX-only version (no music): same SFX, lifted so the chimes read clearly on their own, limited to -1.5 dBTP
+sfx = np.stack([L - ML, R - MR], 1); sfx *= 0.7 / max(1e-9, np.abs(sfx).max())
+write(sfx, f"{P}/rm/public/sfx.wav", "loudnorm=I=-19:TP=-1.5:LRA=20")
