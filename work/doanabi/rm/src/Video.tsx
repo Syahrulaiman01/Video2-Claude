@@ -6,6 +6,7 @@ import { FPS, lin, rand, useFonts } from "./brand";
 import { ease, inout, mix } from "./kit";
 import { Outro } from "./Outro";
 import { CLOSE, DUAS, Dua } from "./data";
+import { SCENES, DUA_AT } from "./Roleplay";
 import TJ from "./timing.json";
 const T = TJ as unknown as Record<string, number>;
 export const DURATION = T.END;
@@ -97,36 +98,10 @@ const Divider: React.FC<{ k: number }> = ({ k }) => (
 const appear = (u: number, at: number, d = 0.45) => lin(u, at, at + d, 0, 1, ease);
 const rise = (k: number, px = 24): React.CSSProperties => ({ opacity: cl(k), transform: `translateY(${(1 - k) * px}px)` });
 
-// ---------- a du'a card ----------
-const Card: React.FC<{ d: Dua; i: number; t: number; u: number }> = ({ d, i, t, u }) => {
-  const long = d.ar.length > 45;
-  return (
-    <div style={{ position: "absolute", left: 50, right: 50, top: 150, bottom: 290, borderRadius: 44, background: "linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03))",
-      border: "2px solid rgba(232,192,106,0.55)", boxShadow: "0 30px 80px rgba(0,0,0,0.45)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "20px 50px 30px", gap: 16, textAlign: "center" }}>
-      <div style={{ ...rise(appear(u, 0.05)), fontFamily: "Jakarta", fontWeight: 700, fontSize: 24, letterSpacing: "0.3em", color: "rgba(251,243,223,0.65)" }}>DOA PARA NABI · {i + 1}/8</div>
-      <Medallion kind={d.icon} t={t} u={u} size={240} k={appear(u, 0.1, 0.55)} />
-      <div style={{ ...rise(appear(u, 0.3)), fontFamily: "Jakarta", fontWeight: 800, fontSize: 36, letterSpacing: "0.12em", color: GOLD, marginTop: 10 }}>{d.tag}</div>
-      <div style={{ ...rise(appear(u, 0.42)), fontFamily: "Jakarta", fontWeight: 800, fontSize: 66, lineHeight: 1.05, color: CREAM }}>Doa {d.name}</div>
-      <div style={{ ...rise(appear(u, 0.55)), fontFamily: "Jakarta", fontWeight: 500, fontSize: 31, lineHeight: 1.35, color: "rgba(251,243,223,0.66)", maxWidth: 820 }}>{d.story}</div>
-      <Divider k={appear(u, 0.65)} />
-      <div dir="rtl" style={{ opacity: cl(appear(u, 0.8, 0.6)), filter: `blur(${(1 - appear(u, 0.8, 0.6)) * 8}px)`, fontFamily: "AmiriQuran, Amiri", fontSize: long ? 54 : 64, lineHeight: 1.7, color: "#fff6dc",
-        textShadow: "0 0 24px rgba(255,220,150,0.35)", maxWidth: 900 }}>{d.ar}</div>
-      <div style={{ ...rise(appear(u, 1.25)), fontFamily: "Jakarta", fontWeight: 700, fontSize: 36, lineHeight: 1.36, color: CREAM, maxWidth: 920 }}>
-        <span style={{ color: GOLD, fontWeight: 800 }}>Maksud: </span>{d.maksud}
-        <div style={{ fontWeight: 500, fontSize: 26, color: "#8fe3d0", marginTop: 6 }}>{d.ref}</div>
-      </div>
-      <div style={{ ...rise(appear(u, 2.1), 30), marginTop: 8, width: "100%", borderRadius: 26, padding: "20px 34px 18px", background: "rgba(232,192,106,0.13)", border: `2px solid rgba(232,192,106,0.6)` }}>
-        <div style={{ fontFamily: "Jakarta", fontWeight: 800, fontSize: 27, letterSpacing: "0.16em", color: GOLD }}>JAWAPAN ALLAH{d.ringkas ? <span style={{ letterSpacing: "0.04em", fontWeight: 500, color: "rgba(251,243,223,0.6)" }}> · maksud ringkas</span> : null}</div>
-        <div style={{ fontFamily: "Jakarta", fontWeight: 500, fontSize: 33, lineHeight: 1.36, color: CREAM, marginTop: 8 }}>{d.ans}</div>
-        <div style={{ fontFamily: "Jakarta", fontWeight: 500, fontSize: 25, color: "#8fe3d0", marginTop: 6 }}>{d.ansRef}</div>
-      </div>
-    </div>
-  );
-};
 const Dots: React.FC<{ t: number }> = ({ t }) => {
-  const cur = (t - T.card0) / T.cardLen;
+  const cur = (t - T.card0) / T.block;
   return <div style={{ position: "absolute", left: 0, right: 0, top: 1660, display: "flex", justifyContent: "center", gap: 14, opacity: cl(lin(t, T.card0 - 0.3, T.card0 + 0.3, 0, 1) * (1 - lin(t, T.close - 0.4, T.close, 0, 1))) }}>
-    {DUAS.map((_, i) => { const on = Math.max(0, 1 - Math.abs(cur - i - 0.5) * 2); const done = cur > i + 1; return <div key={i} style={{ width: 16 + 34 * on, height: 16, borderRadius: 8, background: on > 0.01 || done ? GOLD : "rgba(232,192,106,0.3)" }} />; })}
+    {DUAS.map((_, i) => { const on = Math.max(0, 1 - Math.abs(cur - i - 0.5) * 2); return <div key={i} style={{ width: 16 + 34 * on, height: 16, borderRadius: 8, background: cur > i ? GOLD : "rgba(232,192,106,0.3)" }} />; })}
   </div>;
 };
 
@@ -165,28 +140,62 @@ const Close: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+// ---------- role-play overlay: the situation, then the du'a itself ON the scene, then Allah's answer ----------
+export const AR_AT = 4.1, MK_AT = 4.7, ANS_AT = 8.9;
+const SceneText: React.FC<{ d: Dua; i: number; u: number }> = ({ d, i, u }) => {
+  const words = (d.tag.charAt(0) + d.tag.slice(1).toLowerCase() + "…").split(" "), swap = lin(u, DUA_AT - 0.1, DUA_AT + 0.35, 0, 1);
+  const long = d.ar.length > 45, ar = appear(u, AR_AT, 0.6), mk = appear(u, MK_AT) * (1 - lin(u, ANS_AT - 0.3, ANS_AT, 0, 1)), an = appear(u, ANS_AT, 0.5);
+  return <>
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(6,10,24,${0.75 + 0.1 * swap}) 0%, rgba(6,10,24,${0.45 + 0.25 * swap}) ${22 + 10 * swap}%, rgba(6,10,24,0) ${36 + 12 * swap}%)` }} />
+    <div style={{ position: "absolute", top: 170, left: 0, right: 0, textAlign: "center", ...rise(appear(u, 0.05)), fontFamily: "Jakarta", fontWeight: 700, fontSize: 26, letterSpacing: "0.3em", color: "rgba(251,243,223,0.7)" }}>DOA PARA NABI · {i + 1}/8</div>
+    <div style={{ position: "absolute", top: 240, left: 70, right: 70, textAlign: "center", opacity: cl(1 - swap), transform: `translateY(${-swap * 30}px)` }}>
+      {words.map((w, j) => { const k = appear(u, 0.2 + j * 0.14, 0.35); return <span key={j} style={{ display: "inline-block", margin: "0 10px", fontFamily: "Jakarta", fontWeight: 800, fontSize: 76, lineHeight: 1.15,
+        color: j >= 2 ? GOLD : CREAM, opacity: cl(k), transform: `translateY(${(1 - k) * 30}px) scale(${0.85 + 0.15 * k})`, textShadow: "0 6px 30px rgba(0,0,0,0.6)" }}>{w}</span>; })}
+    </div>
+    <div style={{ position: "absolute", top: 225, left: 50, right: 50, textAlign: "center", opacity: cl(swap), transform: `translateY(${(1 - swap) * 30}px)`, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+      <div style={{ fontFamily: "Jakarta", fontWeight: 800, fontSize: 30, letterSpacing: "0.12em", color: GOLD, opacity: 0.85 }}>{d.tag}</div>
+      <div style={{ fontFamily: "Jakarta", fontWeight: 800, fontSize: 52, lineHeight: 1.1, color: CREAM, textShadow: "0 0 30px rgba(232,192,106,0.35)" }}><span style={{ color: GOLD }}>{d.name}</span> berdoa:</div>
+      <div dir="rtl" style={{ opacity: cl(ar), filter: `blur(${(1 - ar) * 8}px)`, fontFamily: "AmiriQuran, Amiri", fontSize: long ? 50 : 58, lineHeight: 1.65, color: "#fff6dc", marginTop: 4,
+        textShadow: "0 0 24px rgba(255,220,150,0.4), 0 4px 20px rgba(0,0,0,0.7)", maxWidth: 960 }}>{d.ar}</div>
+      <div style={{ display: "grid", width: "100%", marginTop: 6 }}>
+        <div style={{ gridArea: "1/1", ...rise(mk), fontFamily: "Jakarta", fontWeight: 700, fontSize: 33, lineHeight: 1.34, color: CREAM, textShadow: "0 4px 20px rgba(0,0,0,0.8)", padding: "0 20px" }}>
+          <span style={{ color: GOLD, fontWeight: 800 }}>Maksud: </span>{d.maksud}
+          <div style={{ fontWeight: 500, fontSize: 25, color: "#8fe3d0", marginTop: 6 }}>{d.ref}</div>
+        </div>
+        <div style={{ gridArea: "1/1", ...rise(an, 30), alignSelf: "start", borderRadius: 26, padding: "18px 30px 16px", background: "rgba(20,24,40,0.72)", border: `2px solid rgba(232,192,106,0.7)`, boxShadow: "0 0 40px rgba(232,192,106,0.25)" }}>
+          <div style={{ fontFamily: "Jakarta", fontWeight: 800, fontSize: 26, letterSpacing: "0.16em", color: GOLD }}>JAWAPAN ALLAH{d.ringkas ? <span style={{ letterSpacing: "0.04em", fontWeight: 500, color: "rgba(251,243,223,0.6)" }}> · maksud ringkas</span> : null}</div>
+          <div style={{ fontFamily: "Jakarta", fontWeight: 600, fontSize: 32, lineHeight: 1.34, color: CREAM, marginTop: 8 }}>{d.ans}</div>
+          <div style={{ fontFamily: "Jakarta", fontWeight: 500, fontSize: 24, color: "#8fe3d0", marginTop: 6 }}>{d.ansRef}</div>
+        </div>
+      </div>
+    </div>
+  </>;
+};
 // ---------- timeline ----------
 const HUES = ["#3a5a4a", "#2a4a6a", "#3a4a3a", "#2a3e5a", "#2a4a5a", "#5a3a2a", "#4a3a5a", "#4a3a2e"];
 export const Video: React.FC = () => {
   useFonts();
   const t = useFrameT();
-  const ci = Math.floor((t - T.card0) / T.cardLen), inCards = t >= T.card0 - 0.5 && t < T.close + 0.5;
-  // background tint glides between scenes over each swipe (no hard switch)
-  const HS = ["#2a3a6a", ...HUES, "#4a3a2a"], starts = [T.card0 + 0.0001, ...HUES.map((_, i) => T.card0 + (i + 1) * T.cardLen)];
+  const inBlocks = t >= T.card0 - 0.6 && t < T.close + 0.6;
+  // background tint glides between blocks (no hard switch)
+  const HS = ["#2a3a6a", ...HUES, "#4a3a2a"], starts = [T.card0 + 0.0001, ...HUES.map((_, i) => T.card0 + (i + 1) * T.block)];
   let hue = HS[0];
   starts.forEach((a, i) => { const k = lin(t, a - 0.8, a + 0.2, 0, 1); if (k > 0) hue = mix(HS[i], HS[i + 1], k); });
   const X = 0.55; // swipe duration
+  const swipe = (a: number, b: number, node: React.ReactNode, key: string) => {
+    if (t < a - X || t > b + X) return null;
+    const kin = lin(t, a - X, a, 0, 1, inout), kout = lin(t, b - X, b, 0, 1, inout), x = (1 - kin) * 1100 - kout * 1100, ry = (1 - kin) * -28 + kout * 28 + 0.02;
+    return <AbsoluteFill key={key} style={{ transform: `perspective(1800px) translateX(${x}px) rotateY(${ry}deg) scale(${1 - 0.06 * Math.max(1 - kin, kout)})`, opacity: cl(1 - 0.5 * Math.max(1 - kin, kout)), isolation: "isolate" }}>{node}</AbsoluteFill>;
+  };
   return (
     <AbsoluteFill style={{ background: INK }}>
       <BG t={t} hue={hue} />
-      {/* hook out, cards swipe in from the right, out to the left */}
       {t < T.card0 + X && <AbsoluteFill style={{ opacity: cl(1 - lin(t, T.card0 - 0.4, T.card0 + 0.1, 0, 1)), transform: `translateX(${-lin(t, T.card0 - 0.4, T.card0 + 0.2, 0, 160, inout)}px)` }}><Hook t={t} /></AbsoluteFill>}
-      {inCards && DUAS.map((d, i) => {
-        const a = T.card0 + i * T.cardLen, b = a + T.cardLen;
-        if (t < a - X || t > b + X) return null;
-        const kin = lin(t, a - X, a, 0, 1, inout), kout = lin(t, b - X, b, 0, 1, inout), x = (1 - kin) * 1100 - kout * 1100, ry = (1 - kin) * -28 + kout * 28;
-        return <AbsoluteFill key={i} style={{ transform: `perspective(1800px) translateX(${x}px) rotateY(${ry}deg) scale(${1 - 0.06 * Math.max(1 - kin, kout)})`, opacity: cl(1 - 0.5 * Math.max(1 - kin, kout)), isolation: "isolate" }}>
-          <Card d={d} i={i} t={t} u={t - a + X * 0.4} /></AbsoluteFill>;
+      {inBlocks && DUAS.map((d, i) => {
+        const s0 = T.card0 + i * T.block, e0 = s0 + T.block, S = SCENES[i];
+        return <React.Fragment key={i}>
+          {swipe(s0, e0, <><S t={t} u={t - s0 + X * 0.3} /><SceneText d={d} i={i} u={t - s0 + X * 0.3} /></>, `s${i}`)}
+        </React.Fragment>;
       })}
       <Dots t={t} />
       {t >= T.close - X && t < T.outro + 0.5 && <AbsoluteFill style={{ opacity: cl(lin(t, T.close - 0.2, T.close + 0.4, 0, 1) * (1 - lin(t, T.outro - 0.3, T.outro + 0.3, 0, 1))) }}><Close t={t} /></AbsoluteFill>}

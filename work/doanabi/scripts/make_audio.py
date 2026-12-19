@@ -1,7 +1,7 @@
 # "Doa Para Nabi" — original code-synthesised background music (no vocals, no recitation) + soft SFX.
 # 120 BPM, D major, I–V–vi–IV (D A Bm G), one chord per bar (2 s). A kalimba-like pluck hook, warm pad, bass,
 # soft kick / snap / shaker. Sections: hook (0–4 s, pluck + pad + riser), groove (cards), breakdown (closing),
-# outro (pad + chime, fade). A swipe whoosh on every card, a soft ding when each "Jawapan Allah" box appears.
+# outro (pad + chime, fade). A swipe whoosh on every block, a soft ding when each "Jawapan Allah" box appears.
 import numpy as np, wave, os, subprocess, json
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TT = json.load(open(f"{P}/rm/src/timing.json"))
@@ -44,6 +44,7 @@ CH = [(50, [62, 66, 69]), (45, [61, 64, 69]), (47, [62, 66, 71]), (43, [62, 67, 
 ARP = [0, 1, 2, 1, 2, 1, 0, 1]   # 8ths per bar, chord tones (+12 for the top on odd steps of the hook)
 HOOK = [[74, 78, 81, 78], [73, 76, 81, 76], [74, 78, 83, 81], [74, 79, 83, 79]]   # catchy 4-note figure per bar (quarters)
 c0, cE, oS = TT["card0"], TT["close"], TT["outro"]
+SC = [c0 + i * TT["block"] for i in range(8)]   # role-play scene starts; their cards start at + TT["scene"]
 nbars = int(np.ceil(END / BAR))
 for b in range(nbars):
     t0 = b * BAR; bm, ch = CH[b % 4]
@@ -59,22 +60,24 @@ for b in range(nbars):
             add(bell(m), t0 + k * B, -21 if groove else -19, pan=0.1)
     if groove:
         for k in range(4):
-            add(bass(bm + (12 if k == 3 else 0)), t0 + k * B, -12)
-            add(bass(bm), t0 + k * B + 0.25, -17)
-        add(kick(), t0, -12); add(kick(), t0 + 2 * B, -13); add(kick(), t0 + 3.5 * B, -19)
-        add(SNAP, t0 + B, -22); add(SNAP, t0 + 3 * B, -21)
+            tb = t0 + k * B
+            add(bass(bm + (12 if k == 3 else 0)), tb, -12); add(bass(bm), tb + 0.25, -17)
+            struggle = any(s0 + 0.2 <= tb < s0 + 3.4 for s0 in SC)
+            if k in (0, 2): add(kick(), tb, (-12 if k == 0 else -13) - (9 if struggle else 0))
+            if k in (1, 3): add(SNAP, tb, -22)
     if t0 >= 2.0 and not outro:
         for k in range(8): add(SHK, t0 + k * B / 2, -30 if k % 2 else -34, pan=0.4)
 # riser into the first card, a downbeat hit
 rt = tt(2.0); add(noise(len(rt), 800, 9000) * (rt / 2.0) ** 2, c0 - 2.0, -26)
 add(kick(), c0, -8); add(chime(587.3 * 2, 2.5), c0, -24)
 # SFX
-for i in range(8):
-    a = c0 + i * TT["cardLen"]
-    if i: add(whoosh(), a - 0.5, -28)
-    add(chime(1567.98, 1.4), a + 1.88, -32)               # "Jawapan Allah" box
+DUA_AT = 3.6 - 0.165   # scene time of the du'a turn (scene u runs 0.165 s ahead)
+for i, s0 in enumerate(SC):
+    if i: add(whoosh(), s0 - 0.5, -28)
+    add(chime(1174.7, 2.5), s0 + DUA_AT, -26); add(chime(1760, 2.0), s0 + DUA_AT + 0.1, -32)   # the du'a moment
+    add(chime(1567.98, 1.4), s0 - 0.165 + 8.9 + 0.1, -30)   # "Jawapan Allah" box (overlay ANS_AT)
 add(whoosh(0.7), cE - 0.5, -28)
-for k, f in enumerate([1174.7, 1480, 1760]): add(chime(f, 1.6), c0 + 5 * TT["cardLen"] + 1.2 + k * 0.12, -32)   # fire becomes flowers
+for k, f in enumerate([1174.7, 1480, 1760]): add(chime(f, 1.6), SC[5] + DUA_AT + 0.5 + k * 0.15, -32)   # fears become flowers
 add(whoosh(0.8), oS - 0.5, -28)
 add(chime(1046.5, 3.0), TT["chime"], -20); add(chime(1318.5, 3.0), TT["chime"] + 0.12, -26)
 # master: gentle fade at the end
