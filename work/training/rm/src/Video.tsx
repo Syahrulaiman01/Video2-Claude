@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { FPS, useFonts, lin, EI } from "./brand";
 import { Background, Wipe, Fade } from "./kit";
-import { S1, S2, S3, S4, S5, S6, S7, S8 } from "./Scenes";
+import { S1, S2, S3, S4, S5, S6, SD, S7, S8 } from "./Scenes";
 import TT from "./timing.json";
 
 export const DURATION = TT.END;
@@ -23,7 +23,8 @@ export const Video: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
         {inn(TT.S3, TT.S4) && <S3 t={t} />}
         {inn(TT.S4, TT.S5) && <S4 t={t} />}
         {inn(TT.S5, TT.S6) && <S5 t={t} />}
-        {inn(TT.S6, TT.S7) && <S6 t={t} />}
+        {inn(TT.S6, TT.SD) && <S6 t={t} />}
+        {inn(TT.SD, TT.S7) && <SD t={t} />}
         {inn(TT.S7, TT.S8 + 0.1) && <Fade o={s7out}><S7 t={t} /></Fade>}
         {inn(TT.S8 - 0.1, TT.END) && <Fade o={s8in}><S8 t={t} /></Fade>}
         {TT.CUTS.map((w) => <Wipe key={w} t={t} at={w} />)}

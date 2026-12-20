@@ -154,7 +154,7 @@ for b in range(int(END / BAR) + 1):
 
 def stab(at, g=-8, d=0.7):
     _, ch = chord_at(at + 0.01); music.add(brass([c - 12 for c in ch] + [ch[0] - 24], d), at, g); verb_send.add(brass(ch, d), at, g - 8)
-for at in [TT["levelUp"], TT["session"], TT["S2"], TT["S3"], TT["S4"], TT["S5"], TT["S6"], TT["S7"], TT["url"]]: stab(at, -6, 0.9)
+for at in [TT["levelUp"], TT["session"], TT["S2"], TT["S3"], TT["S4"], TT["S5"], TT["S6"], TT["SD"], TT["best"], TT["rm4"], TT["S7"], TT["url"]]: stab(at, -6, 0.9)
 for at in [TT["reez"], TT["loso"], TT["rm20"], TT["jersey"], TT["rm25"], TT["foot"], TT["conf"]]: stab(at, -12, 0.4)
 
 # ---------------- outro: sustained chord + sonic signature ----------------
@@ -175,7 +175,7 @@ def coin_sfx():
     return o + x
 for w in TT["CUTS"]: sfx.add(whoosh(0.7), w - 0.4, -14)
 for at, big in [(TT["levelUp"], 1.0), (TT["session"], 0.8), (TT["S2"], 0.7), (TT["S3"], 0.6), (TT["S4"], 0.8), (TT["S5"], 0.6), (TT["rm20"], 0.7),
-                (TT["S6"], 0.6), (TT["plus1"], 0.9), (TT["S7"], 0.7), (TT["url"], 1.2), (TT["S8"], 1.1)]:
+                (TT["S6"], 0.6), (TT["plus1"], 0.9), (TT["SD"], 0.6), (TT["best"], 0.8), (TT["rm4"], 1.0), (TT["S7"], 0.7), (TT["url"], 1.2), (TT["S8"], 1.1)]:
     sfx.add(impact(big), at, -8 if big >= 1 else -11); verb_send.add(impact(big), at, -18)
 sfx.add(riser(1.4), TT["url"] - 1.4, -13)
 sfx.add(riser(0.6), TT["S8"] - 0.6, -16)
@@ -189,6 +189,12 @@ sfx.add(swish(0.5), TT["jersey"] - 0.1, -15); sfx.add(swish(0.4), TT["rm25"] - 0
 sfx.add(whoosh(1.0, 300, 6000), TT["S6"] + 0.1, -16)
 sfx.add(coin_sfx(), TT["plus1"], -9); verb_send.add(coin_sfx(), TT["plus1"], -14)
 sfx.add(swish(0.4), TT["coin"] - 0.1, -17)
+# discount scene: 6 checkpoints tick, swishes on the cards, coin sparkle on each new price
+_step = (TT["sixEnd"] - TT["six"] - 0.2) / 6
+for i in range(6): sfx.add(swish(0.25), TT["six"] + 0.15 + i * _step - 0.05, -21)
+sfx.add(swish(0.45), TT["disc"], -16); sfx.add(swish(0.45), TT["disc"] + 0.2, -16)
+for at in (TT["rm4"] + 0.45, TT["rm4"] + 0.75): sfx.add(coin_sfx(), at, -15)
+sfx.add(riser(0.9), TT["rm4"] - 0.9, -16)
 sfx.add(swish(0.45), TT["join"] + 0.25, -16); sfx.add(swish(0.4), TT["book"] - 0.1, -16)
 sfx.add(swish(0.5), TT["outroLogo"] - 0.1, -16)
 
@@ -211,7 +217,7 @@ send = verb_send.x + 0.25 * music.x + 0.15 * sfx.x + 0.08 * drums.x
 wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:N] for c in range(2)], 1)
 bed = drums.x * db(-1) + bas * db(0) + mus * db(0) + wet * db(-6)
 # ---- voiceover: placed at OFF, gain only; bed ducks under it ----
-w = wave.open(f"{P}/assets/vo_edit.wav"); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(np.float32) / 32768
+w = wave.open(f"{P}/assets/vo2.wav"); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(np.float32) / 32768
 vo = np.zeros((N, 2), np.float32); i0 = int(TT["OFF"] * SR); v = v[: N - i0]; vo[i0:i0 + len(v)] = v
 mono = np.abs(vo.mean(1)); hop = SR // 100
 env_ = np.array([mono[i:i + hop].max() for i in range(0, N, hop)]); act = (env_ > db(-36)).astype(float)

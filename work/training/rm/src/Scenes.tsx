@@ -140,16 +140,15 @@ export const S3: React.FC<P> = ({ t }) => {
         <Reveal t={t} at={TT.details + 0.15}><Text3D size={116} spacing={0.02}>Session Details</Text3D></Reveal>
       </Abs>
       <Line t={t} at={TT.details + 0.3} x={CX - 70} y={350} w={140} h={5} />
-      <InfoPanel t={t} at={TT.day} y={400} label="Day" icon="day" from="left"><Text3D size={86} depth={4}>Thursday</Text3D></InfoPanel>
-      <InfoPanel t={t} at={TT.date} y={595} label="Date" icon="date" from="right"><Text3D size={86} depth={4}>17 December 2026</Text3D></InfoPanel>
+      <InfoPanel t={t} at={TT.day} y={400} label="Day" icon="day" from="left"><Text3D size={86} depth={4}>Tuesday</Text3D></InfoPanel>
+      <InfoPanel t={t} at={TT.date} y={595} label="Date" icon="date" from="right"><Text3D size={86} depth={4}>22 December 2026</Text3D></InfoPanel>
       <InfoPanel t={t} at={TT.time} y={790} label="Time" icon="time" from="left"><Text3D size={76} depth={4}>{timeStr}</Text3D></InfoPanel>
       <InfoPanel t={t} at={TT.duration} y={985} label="Duration" icon="duration" from="right"><Text3D size={86} depth={4}>2 Hours</Text3D></InfoPanel>
       <InfoPanel t={t} at={TT.venue} y={1180} h={250} label="Venue" icon="venue" from="left">
-        <Text3D size={66} depth={4}>Dewan Serbaguna</Text3D>
-        <div style={{ height: 6 }} />
+        <Text3D size={70} depth={4}>TLKB Metropolitan</Text3D>
+        <div style={{ height: 8 }} />
         <div style={{ opacity: lin(t, TT.venue2, TT.venue2 + 0.3, 0, 1) }}>
-          <Text3D size={46} depth={3} weight={800}>Taman Desa Bakti,</Text3D>
-          <Text3D size={46} depth={3} weight={800} color={C.pinkHot}>Batu Caves</Text3D>
+          <Text3D size={58} depth={3} weight={800} color={C.pinkHot}>Kepong</Text3D>
         </div>
       </InfoPanel>
     </Cam>
@@ -318,7 +317,7 @@ export const S6: React.FC<P> = ({ t }) => {
   const rays = lin(t, TT.plus1, TT.plus1 + 0.6, 0, 1, EO);
   const plusK = sp(t, TT.plus1, { damping: 11, stiffness: 180 });
   return (
-    <Cam t={t} a={a} b={TT.S7} zoom={0.04}>
+    <Cam t={t} a={a} b={TT.SD} zoom={0.04}>
       <Abs y={240}>
         <Reveal t={t} at={TT.every}><Kicker size={34} color={C.white}>Every Session</Kicker></Reveal>
         <div style={{ height: 8 }} />
@@ -342,6 +341,93 @@ export const S6: React.FC<P> = ({ t }) => {
       </Abs>
       <Abs y={1390}>
         <Reveal t={t} at={TT.coin} dir="left"><Tag size={84}>Coin Reward</Tag></Reveal>
+      </Abs>
+    </Cam>
+  );
+};
+
+// ===================== SCENE 6b: 6-session discount =====================
+const PriceCut: React.FC<{ t: number; at: number; cut: number; y: number; label: string; sub: string; from: number; to: number; hero?: boolean }> = ({ t, at, cut, y, label, sub, from, to, hero }) => {
+  const k = sp(t, at, { damping: 15, stiffness: 150 });
+  const strike = lin(t, cut, cut + 0.28, 0, 1, EO);
+  const newK = sp(t, cut + 0.3, { damping: 10, stiffness: 190 });
+  const oldO = 1 - 0.55 * lin(t, cut + 0.3, cut + 0.6, 0, 1);
+  const h = 250;
+  return (
+    <div style={{ position: "absolute", left: 70, top: y, width: 940, height: h, opacity: Math.min(1, k * 2), transform: `translateX(${(1 - k) * (hero ? -500 : 500)}px)` }}>
+      <div style={{ position: "absolute", inset: 0, transform: "skewX(-8deg)", borderRadius: 12, overflow: "hidden",
+        background: hero ? `linear-gradient(110deg, ${C.pink}, #C42A85 55%, ${C.violet})` : "rgba(28,10,51,0.94)", border: hero ? "none" : `4px solid ${C.violet}`,
+        boxShadow: hero ? "0 30px 70px rgba(0,0,0,0.6), 0 0 50px rgba(244,59,155,0.4)" : "0 24px 60px rgba(0,0,0,0.55)" }}>
+        <Sweep t={t} at={cut + 0.45} strength={0.4} />
+      </div>
+      {hero && <Img src={staticFile("img/jersey_cut.png")} style={{ position: "absolute", left: 18, top: -30, height: 300, filter: "drop-shadow(0 16px 22px rgba(0,0,0,0.6))" }} />}
+      <div style={{ position: "absolute", left: hero ? 300 : 60, top: hero ? 22 : 34 }}>
+        <Kicker size={24} color={hero ? "rgba(255,255,255,0.9)" : C.pinkHot}>{sub}</Kicker>
+        <div style={{ height: 4 }} />
+        {hero ? label.split(" ").map((w) => <Text3D key={w} size={44} depth={3} weight={900}>{w}</Text3D>) : <Text3D size={48} depth={3} weight={900}>{label}</Text3D>}
+      </div>
+      {/* old price with strike */}
+      <div style={{ position: "absolute", left: hero ? 300 : 60, top: hero ? 168 : 140, opacity: oldO }}>
+        <div style={{ position: "relative", display: "inline-block" }}>
+          <Text3D size={hero ? 62 : 78} depth={3} spacing={0}>{`RM${from}`}</Text3D>
+          <div style={{ position: "absolute", left: -10, top: "50%", height: 9, width: `${strike * 112}%`, background: C.gold, borderRadius: 5, transform: "rotate(-12deg)", transformOrigin: "left center", boxShadow: "0 0 18px rgba(242,193,78,0.8)" }} />
+        </div>
+      </div>
+      {/* new price */}
+      <div style={{ position: "absolute", right: 50, top: 22, transform: `scale(${0.3 + 0.7 * newK})`, transformOrigin: "right center", opacity: Math.min(1, newK * 2) }}>
+        <Text3D size={190} spacing={0} color={C.gold} style={{ textShadow: "1px 2px 0 #9C6A0E, 2px 4px 0 #8A5A06, 3px 6px 0 #7A4E05, 4px 8px 0 #5A3803, 0 20px 40px rgba(0,0,0,0.6)" }}>{`RM${to}`}</Text3D>
+      </div>
+    </div>
+  );
+};
+export const SD: React.FC<P> = ({ t }) => {
+  const a = TT.SD;
+  const bestK = sp(t, TT.best, { damping: 11, stiffness: 190 });
+  const rm4K = sp(t, TT.rm4, { damping: 10, stiffness: 200 });
+  const rays = lin(t, TT.rm4, TT.rm4 + 0.6, 0, 1, EO);
+  const step = (TT.sixEnd - TT.six - 0.2) / 6;
+  return (
+    <Cam t={t} a={a} b={TT.S7} zoom={0.035}>
+      <Abs y={130}>
+        <Reveal t={t} at={TT.bonus}><Kicker size={32} color={C.white}>Bonus Deal</Kicker></Reveal>
+        <div style={{ height: 8 }} />
+        <div style={{ transform: `scale(${0.4 + 0.6 * bestK})`, opacity: Math.min(1, bestK * 2) }}>
+          <Text3D size={124} spacing={0.02} pinkExtrude>The Best Part</Text3D>
+        </div>
+      </Abs>
+      {/* 6 session checkpoints */}
+      <div style={{ position: "absolute", left: 0, top: 410, width: W, display: "flex", justifyContent: "center", gap: 26 }}>
+        {Array.from({ length: 6 }).map((_, i) => {
+          const at = TT.six + 0.15 + i * step;
+          const k = sp(t, at, { damping: 12, stiffness: 200 });
+          const on = t >= at;
+          return (
+            <div key={i} style={{ width: 124, height: 124, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${0.7 + 0.3 * k})`,
+              opacity: lin(t, TT.six - 0.1, TT.six + 0.2, 0, 1), background: on ? `radial-gradient(circle at 35% 30%, #FFF1B8, ${C.gold} 45%, #B9850F)` : "rgba(28,10,51,0.9)",
+              border: on ? "none" : `4px solid ${C.violet}`, boxShadow: on ? "0 0 34px rgba(242,193,78,0.7)" : "none", fontFamily: DISPLAY, fontWeight: 900, fontStyle: "italic",
+              fontSize: 64, color: on ? "#6A4404" : "rgba(255,255,255,0.55)" }}>{on ? "✓" : i + 1}</div>
+          );
+        })}
+      </div>
+      <Abs y={575}>
+        <Reveal t={t} at={TT.six + 0.1}><Text3D size={88} spacing={0.02}>Complete 6 Sessions</Text3D></Reveal>
+      </Abs>
+      {/* RM4 OFF burst */}
+      <div style={{ position: "absolute", left: CX - 460, top: 880 - 460, width: 920, height: 920, opacity: 0.5 * rays, transform: `rotate(${t * 14}deg) scale(${0.6 + 0.4 * rays})`,
+        background: "repeating-conic-gradient(from 0deg, rgba(242,193,78,0.35) 0deg 6deg, rgba(0,0,0,0) 6deg 22deg)", WebkitMaskImage: "radial-gradient(closest-side, #000 30%, transparent 100%)", borderRadius: "50%" }} />
+      <Abs y={735}>
+        <Reveal t={t} at={TT.disc} dir="left"><Tag size={50} bg={C.gold} color="#2A1500">Special Discount</Tag></Reveal>
+      </Abs>
+      <Abs y={810}>
+        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "center", gap: 24, transform: `scale(${0.3 + 0.7 * rm4K})`, opacity: Math.min(1, rm4K * 2) }}>
+          <Text3D size={230} spacing={0} color={C.gold} style={{ textShadow: "1px 2px 0 #9C6A0E, 2px 4px 0 #8A5A06, 3px 6px 0 #7A4E05, 4px 8px 0 #6A4404, 5px 10px 0 #5A3803, 0 24px 44px rgba(0,0,0,0.6)" }}>RM4</Text3D>
+          <Text3D size={150} spacing={0.02}>Off</Text3D>
+        </div>
+      </Abs>
+      <PriceCut t={t} at={TT.disc + 0.1} cut={TT.rm4 + 0.15} y={1140} hero label="Santuy Jersey" sub="With" from={20} to={16} />
+      <PriceCut t={t} at={TT.disc + 0.3} cut={TT.rm4 + 0.45} y={1430} label="Santuy Jersey" sub="Without" from={25} to={21} />
+      <Abs y={1730}>
+        <Reveal t={t} at={TT.fromCoach}><Kicker size={34} color={C.white}>Direct From The Coach</Kicker></Reveal>
       </Abs>
     </Cam>
   );
