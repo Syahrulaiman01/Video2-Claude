@@ -118,8 +118,7 @@ const SHOTS: [number, number, (t: number) => Cam][] = [
   [89.85, 97.2, (t) => [lin(t, 89.85, 97.2, 1.04, 1.14, (x) => x), 470, 1060]],
 ];
 const phoneWorld = (t: number): [number, number] => {
-  if (t < 78.35) return [lin(t, 77.5, 78.3, 500, PHONE_FLOOR[0], inout), lin(t, 77.5, 78.3, 1240, PHONE_FLOOR[1] - 20, inout)];
-  const raise = lin(t, 78.4, 79.3, 0, 1, inout), fr: Arm = [70 + (24 - 70) * raise, 112 + (165 - 112) * raise];
+  const pick = lin(t, 77.7, 78.4, 0, 1, inout), raise = lin(t, 78.4, 79.3, 0, 1, inout), fr: Arm = [46 + (70 - 46) * pick + (24 - 70) * raise, 100 + (112 - 100) * pick + (165 - 112) * raise];
   const s = 1.05, lean = 4, sh = [12, -150], hp = handPos(sh[0], sh[1], fr, 64, 58);
   const a = (lean * Math.PI) / 180, hx = hp[0] * Math.cos(a) - (hp[1] + 30) * Math.sin(a), hy = hp[0] * Math.sin(a) + (hp[1] + 30) * Math.cos(a) - 30;
   return [SON_FLOOR + hx * s, FLOOR + hy * s - 14];
@@ -132,7 +131,7 @@ const World: React.FC<{ t: number; cam: Cam }> = ({ t, cam }) => {
       <g transform={`translate(${540 - fx * s} ${960 - fy * s}) scale(${s})`}>
         <RoomBack r={r} />
         <Sejadah x={REHAL_X - 140} y={FLOOR + 4} w={440} />
-        {t > 46 && t < 77.6 && <g transform={`translate(${PHONE_FLOOR[0]} ${PHONE_FLOOR[1]})`}><rect x={-24} y={-8} width={48} height={16} rx={4} fill="#141820" transform="skewX(-30)" /></g>}
+        {t > 46 && t < 78.35 && <g transform={`translate(${PHONE_FLOOR[0]} ${PHONE_FLOOR[1]})`}><rect x={-24} y={-8} width={48} height={16} rx={4} fill="#141820" transform="skewX(-30)" /></g>}
         {t > 89 && <g transform={`translate(${PHONE_FLOOR[0] + 20} ${PHONE_FLOOR[1]})`}><rect x={-24} y={-8} width={48} height={16} rx={4} fill="#141820" transform="skewX(-30)" /><rect x={-20} y={-6} width={40} height={10} rx={3} fill="#b9a2ff" opacity={0.8} transform="skewX(-30)" /></g>}
         <MomNow t={t} />
         <Rehal x={REHAL_X} y={FLOOR + 10} s={1.05} open={quranOpen} glow={0.5 * win(t, 57.6, 70.6, 1) + 0.4 * r.morning} />
@@ -161,9 +160,6 @@ const PhoneFrame: React.FC<{ children: React.ReactNode; style?: React.CSSPropert
 );
 const AppShow: React.FC<{ t: number }> = ({ t }) => {
   const u = t - T.app, inK = lin(t, T.app - 0.1, T.app + 0.5, 0, 1, ease);
-  const cur = SS.reduce((a, s, i) => (t >= s.a ? i : a), -1);
-  const cap = cur < 0 ? "Telefon yang sama — kini untuk ilmu" : SS[cur].cap, capAt = cur < 0 ? T.app + 0.2 : SS[cur].a;
-  const capK = ap(t, capAt, 0.4);
   return <AbsoluteFill>
     <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 35%, #f3e6ff 0%, #d9c2f5 40%, #b48ce8 75%, #8a62c8 100%)" }} />
     <AbsoluteFill style={{ background: "radial-gradient(60% 30% at 50% 20%, rgba(255,214,140,0.45), rgba(255,214,140,0) 70%)" }} />
@@ -171,7 +167,7 @@ const AppShow: React.FC<{ t: number }> = ({ t }) => {
       return <div key={i} style={{ position: "absolute", left: x, top: y, width: s, height: s, borderRadius: "50%", background: i % 3 ? "#fff" : "#ffd27a", opacity: 0.5, boxShadow: "0 0 12px #fff" }} />; })}
     {/* ghost of the previous screenshot, sliding away */}
     {SS.map((s, i) => { const out = lin(t, (SS[i + 1]?.a ?? 99) - 0.05, (SS[i + 1]?.a ?? 99) + 0.55, 0, 1, inout); if (t < s.a || out >= 1 || !SS[i + 1] || t < SS[i + 1].a - 0.05) return null;
-      return <div key={i} style={{ position: "absolute", left: 540 - 150, top: 520, width: 300, height: 640, borderRadius: 34, overflow: "hidden", opacity: cl(0.9 * (1 - out)), transform: `translateX(${-260 - out * 260}px) rotate(${-8 - out * 6}deg) scale(${0.9 - 0.1 * out})`, boxShadow: "0 30px 60px rgba(40,10,80,0.4)" }}>
+      return <div key={i} style={{ position: "absolute", left: 540 - 150, top: 520, width: 300, height: 640, borderRadius: 34, overflow: "hidden", opacity: cl(0.9 * (1 - out) * lin(t, SS[i + 1].a - 0.05, SS[i + 1].a + 0.25, 0, 1)), transform: `translateX(${-260 - out * 260}px) rotate(${-8 - out * 6}deg) scale(${0.9 - 0.1 * out})`, boxShadow: "0 30px 60px rgba(40,10,80,0.4)" }}>
         <Img src={staticFile(s.src)} style={{ width: 300 }} /></div>; })}
     <div style={{ position: "absolute", inset: 0, transform: `translateY(${(1 - inK) * 300}px) scale(${0.85 + 0.15 * inK}) rotate(${Math.sin(u * 0.8) * 1.2}deg)`, opacity: cl(inK * 1.5) }}>
       <PhoneFrame>
@@ -190,9 +186,10 @@ const AppShow: React.FC<{ t: number }> = ({ t }) => {
           </div>; })}
       </PhoneFrame>
     </div>
-    <div style={{ position: "absolute", top: 172, left: 0, right: 0, textAlign: "center", opacity: cl(capK), transform: `translateY(${(1 - capK) * 20}px)` }}>
-      <span style={{ display: "inline-block", padding: "14px 34px", borderRadius: 999, fontFamily: "Jakarta", fontWeight: 800, fontSize: 36, color: "#3a1a6e", background: "rgba(255,255,255,0.92)", boxShadow: "0 12px 34px rgba(80,30,140,0.3)", border: "3px solid #ffd27a" }}>{cap}</span>
-    </div>
+    {[{ a: T.app + 0.2, cap: "Telefon yang sama — kini untuk ilmu" }, ...SS].map((c, i, arr) => { const nx = arr[i + 1]?.a ?? 99, k = ap(t, c.a, 0.4) * (1 - lin(t, nx - 0.15, nx + 0.1, 0, 1)); if (k <= 0) return null;
+      return <div key={i} style={{ position: "absolute", top: 172, left: 0, right: 0, textAlign: "center", opacity: cl(k), transform: `translateY(${(1 - k) * 20}px)` }}>
+      <span style={{ display: "inline-block", padding: "14px 34px", borderRadius: 999, fontFamily: "Jakarta", fontWeight: 800, fontSize: 36, color: "#3a1a6e", background: "rgba(255,255,255,0.92)", boxShadow: "0 12px 34px rgba(80,30,140,0.3)", border: "3px solid #ffd27a" }}>{c.cap}</span>
+    </div>; })}
   </AbsoluteFill>;
 };
 
