@@ -1,8 +1,8 @@
-# FishSpeak · Cinematic Interview 16:9 (versi umum) (v4)
+# FishSpeak · Cinematic Interview 16:9 (versi umum) (v5)
 
-![storyboard](storyboard_v4_p1.jpg)
-![storyboard](storyboard_v4_p2.jpg)
-![storyboard](storyboard_v4_p3.jpg)
+![storyboard](storyboard_v5_p1.jpg)
+![storyboard](storyboard_v5_p2.jpg)
+![storyboard](storyboard_v5_p3.jpg)
 
 | # | Masa | Ayat VO | Visual | Status |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@
 | 2 | 0:03.6 | It is like living / Ia macam tinggal | Pembetulan 1: drone pembukaan kini satu shot berterusan (tiada lompatan/glitch pada 0:03) | ok |
 | 3 | 0:07.0 | you're living in your own home. / kita tinggal di rumah sendiri. | Hook: Encik Faisal on-cam (punch-in 4K), sarikata EN atas / BM bawah | ok |
 | 4 | 0:11.0 | It's the same matter / Perkara yang sama | Ikan tilapia berebut makan (drone slow-mo) | ok |
-| 5 | 0:13.3 | and problems for fishes as well. / turut berlaku pada ikan. | Pembetulan 5: hook tak dipotong lagi — Faisal habis cakap 'and problems for fishes as well.' sebelum kad tajuk | diubah |
+| 5 | 0:13.3 | and problems for fishes as well. / turut berlaku pada ikan. | Pembetulan 5: hook tak dipotong lagi — Faisal habis cakap 'and problems for fishes as well.' sebelum kad tajuk | ok |
 | 6 | 0:16.2 | (muzik) | Kad tajuk: logo FishSpeak asal + tagline (tiada sebutan MPC) | ok |
 | 7 | 0:22.8 | My name is Faisal. / Nama saya Faisal. | Pembetulan 2: klip BTS dibuang — kad tajuk terus ke intro + lower-third | ok |
 | 8 | 0:27.4 | an AI and IoT company / syarikat AI dan IoT | Pembetulan 4: klip 103035 dibuang — ayat intro asal penuh 'an AI and IoT company…' | ok |
@@ -24,13 +24,14 @@
 | 16 | 1:46.4 | it's measuring water quality / iaitu mengukur kualiti air | panel 'Simple enough' (ganti panel 24 jam yang ada MPC) | ok |
 | 17 | 2:06.0 | because of automation / hasil daripada automasi | Klimaks: 17% → 1% (drop muzik) | ok |
 | 18 | 2:10.0 | (muzik) | Kad bab 03 · The Technology | ok |
-| 19 | 2:16.6 | and also auto-feeding machine. / dan juga mesin auto-feeding. | Panel sistem: IoT / Solar / Auto-feeding | ok |
-| 20 | 2:33.6 | whereby a farmer can manage their farm / di mana farmer boleh urus farm mereka | Digital twin — tablet dashboard | ok |
-| 21 | 2:43.7 | and also through your WhatsApp. / dan juga melalui WhatsApp. | WhatsApp di telefon | ok |
-| 22 | 2:49.8 | and also an in-situ AI system / dan juga sistem AI in-situ | nanobubble & AI in-situ — 'Built in-house' (tanpa MPC) | ok |
-| 23 | 2:57.2 | (muzik) | Kad bab 04 · The Impact | ok |
-| 24 | 3:01.5 | First is the computer vision / Pertama, computer vision | Pembetulan 3: klip produk computer vision sebenar (klip awak) semasa 'computer vision' | ok |
-| 25 | 3:13.9 | towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm | 90–100 farm di Malaysia (ayat 'because of MPC' dibuang) | ok |
-| 26 | 3:25.8 | (muzik) | Aceh: 20+ farm / 420 kolam | ok |
-| 27 | 3:30.8 | nationwide and in Indonesia. / di seluruh negara dan di Indonesia. | Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY') | ok |
-| 28 | 3:40.1 | (muzik) | Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran) | ok |
+| 19 | 2:14.4 | solar-powered farm management, / pengurusan farm berkuasa solar, | Pembetulan 6: klip panel solar sebenar (klip awak) semasa 'solar-powered farm management' | diubah |
+| 20 | 2:16.9 | and also auto-feeding machine. / dan juga mesin auto-feeding. | Pembetulan 7: feeder ditunjuk penuh (atas hingga pelantar) semasa 'auto-feeding machine' + panel sistem | diubah |
+| 21 | 2:33.6 | whereby a farmer can manage their farm / di mana farmer boleh urus farm mereka | Digital twin — tablet dashboard | ok |
+| 22 | 2:43.7 | and also through your WhatsApp. / dan juga melalui WhatsApp. | WhatsApp di telefon | ok |
+| 23 | 2:49.8 | and also an in-situ AI system / dan juga sistem AI in-situ | nanobubble & AI in-situ — 'Built in-house' (tanpa MPC) | ok |
+| 24 | 2:57.2 | (muzik) | Kad bab 04 · The Impact | ok |
+| 25 | 3:01.5 | First is the computer vision / Pertama, computer vision | Pembetulan 3: klip produk computer vision sebenar (klip awak) semasa 'computer vision' | ok |
+| 26 | 3:13.9 | towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm | 90–100 farm di Malaysia (ayat 'because of MPC' dibuang) | ok |
+| 27 | 3:25.8 | (muzik) | Aceh: 20+ farm / 420 kolam | ok |
+| 28 | 3:30.8 | nationwide and in Indonesia. / di seluruh negara dan di Indonesia. | Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY') | ok |
+| 29 | 3:40.1 | (muzik) | Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran) | ok |

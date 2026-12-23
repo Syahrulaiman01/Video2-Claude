@@ -443,19 +443,19 @@ export const SHOTS: Shot[] = [
   "t0": 133.512,
   "t1": 135.862,
   "kind": "broll",
-  "src": "drone/095722.mp4",
-  "srcIn": 2.342,
-  "rate": 0.7,
-  "clipFile": "shots/drone_095722_2.34_0.700_2.55_0.45.mp4"
+  "src": "broll/solar_panel.mp4",
+  "srcIn": 0.4,
+  "rate": 0.8,
+  "clipFile": "shots/broll_solar_panel_0.40_0.800_2.55_0.45.mp4"
  },
  {
   "t0": 135.862,
   "t1": 138.112,
   "kind": "broll",
-  "src": "drone/095606.mp4",
-  "srcIn": 2.0,
-  "rate": 0.7,
-  "clipFile": "shots/drone_095606_2.00_0.700_2.45_0.45.mp4"
+  "src": "broll/100724.mp4",
+  "srcIn": 0.0,
+  "rate": 0.6,
+  "clipFile": "shots/broll_100724_0.00_0.600_2.45_0.45.mp4"
  },
  {
   "t0": 138.112,
