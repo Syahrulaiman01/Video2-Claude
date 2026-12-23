@@ -166,7 +166,7 @@ export const DataCards: React.FC = () => {
           <Tile at={Q.shrimp1} big="Shrimp" small="for shrimp farms · farm udang" />
         </div>
       </Card>
-      <Card a={Q.farms90 - 0.3} b={Q.indonesia - 0.3}>
+      <Card a={Q.farms90 - 0.3} b={Q.malaysia + 0.1}>
         <Kicker>Malaysia</Kicker>
         <Big at={Q.farms90}>90–100</Big>
         <Sub at={Q.farms90 + 0.3}>farms running this model · farm menggunakan model ini</Sub>
