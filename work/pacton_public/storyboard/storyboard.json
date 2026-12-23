@@ -1,6 +1,6 @@
 {
  "title": "FishSpeak · Cinematic Interview 16:9 (versi umum)",
- "version": 6,
+ "version": 7,
  "frames": [
   {
    "t": 1.8,
@@ -117,14 +117,14 @@
   {
    "t": 122.6,
    "visual": "Ikan berebut makan — kini 2 s sahaja (dipendekkan)",
-   "changed": true,
+   "changed": false,
    "n": 17,
    "line": "by reducing mortality / dengan mengurangkan kematian"
   },
   {
    "t": 125.6,
    "visual": "Pembetulan 8: dashboard tablet tunjuk bacaan parameter (Fish/Water Analysis) + 17% → 1%",
-   "changed": true,
+   "changed": false,
    "n": 18,
    "line": "because of automation / hasil daripada automasi"
   },
@@ -159,7 +159,7 @@
   {
    "t": 163.2,
    "visual": "Pembetulan 9: klip WhatsApp FishSpeak AI Bot (klip awak) semasa 'through your WhatsApp'",
-   "changed": true,
+   "changed": false,
    "n": 23,
    "line": "and also through your WhatsApp. / dan juga melalui WhatsApp."
   },
@@ -185,31 +185,45 @@
    "line": "First is the computer vision / Pertama, computer vision"
   },
   {
+   "t": 184.6,
+   "visual": "Pembetulan 10: feeder tray udang naik dari air (klip awak) — 'and also one more thing'",
+   "changed": true,
+   "n": 27,
+   "line": "and also one more thing / dan satu lagi"
+  },
+  {
+   "t": 187.6,
+   "visual": "Pembetulan 10: udang dalam tray kelihatan jelas — 'is for the shrimp farms'",
+   "changed": true,
+   "n": 28,
+   "line": "is for the shrimp farms. / untuk farm udang."
+  },
+  {
    "t": 193.95,
    "visual": "90–100 farm di Malaysia (ayat 'because of MPC' dibuang)",
    "changed": false,
-   "n": 27,
+   "n": 29,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
    "t": 205.85,
    "visual": "Aceh: 20+ farm / 420 kolam",
    "changed": false,
-   "n": 28,
+   "n": 30,
    "line": "(muzik)"
   },
   {
    "t": 210.75,
    "visual": "Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY')",
    "changed": false,
-   "n": 29,
+   "n": 31,
    "line": "nationwide and in Indonesia. / di seluruh negara dan di Indonesia."
   },
   {
    "t": 220.14,
    "visual": "Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran)",
    "changed": false,
-   "n": 30,
+   "n": 32,
    "line": "(muzik)"
   }
  ]
