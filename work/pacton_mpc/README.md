@@ -20,3 +20,8 @@ Footage (`raw/`, `proxy/`, `audio/`) stays local and is not committed; `scripts/
 
 Logos: `remotion/public/logo_*_a.png` are the official artwork from the supplied logo file, lifted off its black background only.
 Numbers on screen are only those Encik Faisal states (17% → 1%, 2 patents, 90–100 farms, Aceh 20+ farms · 420 ponds, 24 hours).
+
+## Output
+- `output/Pacton_FishSpeak_MPC_Dokumentari_16x9.mp4` — H.264 1920×1080 25 fps, AAC 320k, 4:26, −13.9 LUFS, ~353 MB.
+  Kept local (over GitHub's 100 MB file limit); re-render with `npm run render` in `remotion/`.
+- `output/storyboard_v1_p*.jpg` — approved storyboard.

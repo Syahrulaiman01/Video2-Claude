@@ -6,3 +6,4 @@ remotion/public/mix.wav
 remotion/public/proxy
 remotion/node_modules
 storyboard/frames/
+output/*.mp4
