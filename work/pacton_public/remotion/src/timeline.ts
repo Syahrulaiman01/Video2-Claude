@@ -348,11 +348,10 @@ export const SHOTS: Shot[] = [
   "t0": 86.46,
   "t1": 91.56,
   "kind": "broll",
-  "src": "drone/095408.mp4",
-  "srcIn": 2.0,
-  "rate": 0.8,
-  "y": 0.8,
-  "clipFile": "shots/drone_095408_2.00_0.800_5.30_0.80.mp4"
+  "src": "broll/literate_scene.mp4",
+  "srcIn": 0.6,
+  "rate": 1.0,
+  "clipFile": "shots/broll_literate_scene_0.60_1.000_5.30_0.45.mp4"
  },
  {
   "t0": 91.56,
