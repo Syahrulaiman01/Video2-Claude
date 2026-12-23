@@ -539,9 +539,11 @@ export const SHOTS: Shot[] = [
  {
   "t0": 164.349,
   "t1": 168.269,
-  "kind": "oncam",
-  "clip": "104024",
-  "code": "AZ"
+  "kind": "broll",
+  "src": "broll/100155.mp4",
+  "srcIn": 0.6,
+  "rate": 0.8,
+  "clipFile": "shots/broll_100155_0.60_0.800_4.12_0.45.mp4"
  },
  {
   "t0": 168.269,
@@ -633,19 +635,12 @@ export const SHOTS: Shot[] = [
  },
  {
   "t0": 208.168,
-  "t1": 209.028,
-  "kind": "oncam",
-  "clip": "104024",
-  "code": "AZ"
- },
- {
-  "t0": 209.028,
   "t1": 212.398,
   "kind": "broll",
   "src": "drone/100544.mp4",
-  "srcIn": 19.6,
+  "srcIn": 18.9,
   "rate": 0.8,
-  "clipFile": "shots/drone_100544_19.60_0.800_3.57_0.45.mp4"
+  "clipFile": "shots/drone_100544_18.90_0.800_4.43_0.45.mp4"
  },
  {
   "t0": 212.398,
