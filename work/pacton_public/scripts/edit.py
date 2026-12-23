@@ -1,3 +1,4 @@
+import numpy as np
 # Paper edit -> timeline. Every interview soundbite is cut on Encik Faisal's own word timings; B-roll covers jump cuts.
 # Outputs: remotion/src/timeline.ts (video track + markers), audio/aroll.wav (interview dialogue track, 48 kHz),
 #          scripts/vo_words.json (spoken words on the timeline, for the subtitles).
@@ -26,12 +27,12 @@ EDL = [
       vis=[(None, 4.6, "A"), (4.6, 8.6, "broll/100724@1.5x0.6"), (8.6, 12.0, "broll/100616@3.0x0.6"), (12.0, None, "broll/110317@4.5x0.6")]),
  dict(key="born", clip="103151", lang="en", a=0.0, b=15.26, vis=[(None, 4.2, "AM"), (4.2, 8.3, "broll/drone_product_pullback@0.3x0.8"), (8.3, 10.3, "drone/103052@0x0.6"), (10.3, None, "broll/tablet_dashboard@9.5x0.55")]),
  dict(gap=2.6, mark="ch3", vis=[(0, 2.6, "broll/tech_wiring@1.5x0.8")]),
- dict(key="tech", clip="103626", lang="en", a=0.0, b=13.6, vis=[(None, 1.95, "A"), (1.95, 4.3, "broll/solar_panel@0.4x0.8"), (4.3, 6.55, "broll/100724@0x0.6"), (6.55, 10.3, "A"), (10.3, None, "broll/105340@0x0.6")]),
+ dict(key="tech", clip="103626", lang="en", a=0.44, a_src=1.62, b=13.6, vis=[(None, 1.95, "A"), (1.95, 4.3, "broll/solar_panel@0.4x0.8"), (4.3, 6.55, "broll/100724@0x0.6"), (6.55, 10.3, "A"), (10.3, None, "broll/105340@0x0.6")]),
  dict(key="twin", clip="103720", lang="en", a=16.82, b=30.6, vis=[(None, 20.8, "A"), (20.8, 24.0, "broll/105116@0x0.6"), (24.0, 27.7, "broll/105340@4.0x0.6"), (27.7, None, "A")]),
- dict(key="wa", clip="103803", lang="en", a=0.70, b=3.78, vis=[(None, 1.9, "A"), (1.9, None, "broll/whatsapp_bot@2.9x0.7")]),
- dict(key="nano", clip="104024", lang="en", a=5.36, b=16.56, vis=[(None, 9.3, "broll/100155@0.6x0.8"), (9.3, 13.6, "broll/100155@3.8x0.8"), (13.6, None, "broll/100616@5.0x0.5")]),
+ dict(key="wa", clip="103803", lang="en", a=0.70, a_src=1.16, b=3.78, vis=[(None, 1.9, "A"), (1.9, None, "broll/whatsapp_bot@2.9x0.7")]),
+ dict(key="nano", clip="104024", lang="en", a=5.10, b=16.56, vis=[(None, 9.3, "broll/100155@0.6x0.8"), (9.3, 13.6, "broll/100155@3.8x0.8"), (13.6, None, "broll/100616@5.0x0.5")]),
  dict(gap=2.6, mark="ch4", vis=[(0, 2.6, "drone/100544@12x0.8")]),
- dict(key="impact", clip="103803", lang="en", a=7.60, b=37.32, cuts=[(17.30, 18.96)],
+ dict(key="impact", clip="103803", lang="en", a=7.60, b=37.32, cuts=[(17.30, 19.54)],
       vis=[(None, 8.6, "A"), (8.6, 12.3, "broll/cv_product@5.9x0.6"), (12.3, 17.2, "broll/shrimp_tray@6.5x1.0"), (18.96, 22.0, "A"),
            (22.0, 26.4, "drone/100544@14x0.8"), (26.4, 33.3, "drone/095408@7x0.8^0.8"), (33.3, None, "drone/100544@23.5x0.8^0.2")]),
  dict(key="nation", clip="104024", lang="en", a=22.22, b=25.68, vis=[(None, None, "drone/100544@18.9x0.8")]),
@@ -45,6 +46,26 @@ CROPS = {  # clip: {code: (x0, y0, w)}
 ZOOM = {"104024": (1.4, 0.47, 0.42)}   # 1080p clip: gentle punch-in (scale, centre x, centre y) done in the composition
 
 import re as _re
+
+_ENV = {}
+def energy(clip):
+    """10 ms RMS envelope (dB) of the interview audio, for placing cuts in real gaps."""
+    if clip not in _ENV:
+        import numpy as _np
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{P}/raw/interview/video_20261223_{clip}.mp4", "-vn", "-ac", "1", "-ar", "16000",
+                              "-af", "highpass=f=80", "-f", "f32le", "-"], capture_output=True).stdout
+        x = _np.frombuffer(raw, _np.float32)
+        _ENV[clip] = 20 * _np.log10(_np.sqrt(_np.convolve(x ** 2, _np.ones(160) / 160, "same")[::160] + 1e-12))
+    return _ENV[clip]
+def gap_point(clip, lo, hi):
+    """Quietest 10 ms point between lo and hi (s): the natural pause between two words."""
+    e = energy(clip); i0, i1 = max(0, int(lo * 100)), max(int(lo * 100) + 1, int(hi * 100))
+    seg = e[i0:i1]; return (i0 + int(seg.argmin())) / 100, float(seg.min())
+def onset_after(clip, t, thr):
+    e = energy(clip); i = int(t * 100)
+    while i < len(e) - 1 and e[i] < thr: i += 1
+    return i / 100
+
 def speech_end(clip, w0, limit):
     """Whisper word ends run early; end the soundbite where the audio actually goes quiet after the last word."""
     out = subprocess.run(["ffmpeg", "-v", "info", "-ss", f"{w0:.3f}", "-t", f"{max(0.3, limit - w0 + 0.6):.3f}", "-i", f"{P}/raw/interview/video_20261223_{clip}.mp4",
@@ -69,7 +90,23 @@ for e in EDL:
     a = max(0, W[i0][0] - 0.10); b = W[i1][1] + 0.22
     if i1 + 1 < len(W): b = min(b, W[i1 + 1][0] - 0.03)
     if not e.get("tight"): b = max(b, speech_end(e["clip"], W[i1][0], W[i1 + 1][0] if i1 + 1 < len(W) else W[i1][1] + 1.5))
-    if i0 > 0: a = max(a, W[i0 - 1][1] + 0.02)
+    if i0 > 0:
+        # start in the real pause before the first word (whisper glues word ends to the next start)
+        g, gdb = gap_point(e["clip"], max(W[i0 - 1][0] + 0.12, W[i0][0] - 0.45), W[i0][0] + 0.04)
+        fl = float(np.percentile(energy(e["clip"]), 10))
+        if gdb < fl + 12: a = max(g, onset_after(e["clip"], g, fl + 12) - 0.08)
+        else:  # no true silence (words run together): start as soon as the previous word has died away
+            en_ = energy(e["clip"]); lo_ = int(max(W[i0 - 1][0] + 0.12, W[i0][0] - 0.45) * 100)
+            a = next((k / 100 for k in range(lo_, int(g * 100) + 1) if en_[k] < gdb + 6), g)
+    if "a_src" in e: a = e["a_src"]
+    if i1 + 1 < len(W):
+        # never run into the next word's onset
+        g, gdb = gap_point(e["clip"], max(W[i1][0] + 0.12, W[i1 + 1][0] - 0.45), W[i1 + 1][0] + 0.04)
+        if gdb < float(np.percentile(energy(e["clip"]), 10)) + 12: b = min(b, g)
+    # let the last word decay fully: never stop while the voice is still audible (only if it dies within 0.15 s)
+    _en = energy(e["clip"]); _fl = float(np.percentile(_en, 10)); _k = int(round(b * 100)); _k0 = _k
+    while _k < len(_en) - 1 and _k - _k0 < 15 and _en[_k] > _fl + 10: _k += 1
+    if _en[_k] <= _fl + 10: b = _k / 100
     # source ranges kept
     keep, cur = [], a
     for c0, c1 in sorted(e.get("cuts", [])):
