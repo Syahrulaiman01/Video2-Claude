@@ -656,19 +656,19 @@ export const SHOTS: Shot[] = [
  },
  {
   "t0": 212.94,
-  "t1": 214.6,
+  "t1": 213.8,
   "kind": "oncam",
   "clip": "104024",
   "code": "AZ"
  },
  {
-  "t0": 214.6,
+  "t0": 213.8,
   "t1": 216.98,
   "kind": "broll",
   "src": "drone/100544.mp4",
   "srcIn": 19.6,
   "rate": 0.8,
-  "clipFile": "shots/drone_100544_19.60_0.800_2.58_0.45.mp4"
+  "clipFile": "shots/drone_100544_19.60_0.800_3.38_0.45.mp4"
  },
  {
   "t0": 216.98,

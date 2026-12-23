@@ -37,7 +37,7 @@ EDL = [
  dict(key="impact", clip="103803", lang="en", a=7.60, b=37.32, cuts=[(17.30, 18.96)],
       vis=[(None, 8.6, "A"), (8.6, 12.3, "drone/095534@0x0.6"), (12.3, 17.2, "drone/101000@6x0.8"), (18.96, 22.0, "A"),
            (22.0, 26.4, "drone/100544@14x0.8"), (26.4, 33.3, "drone/095408@7x0.8^0.8"), (33.3, None, "drone/100544@23.5x0.8^0.2")]),
- dict(key="nation", clip="104024", lang="en", a=22.22, b=25.68, vis=[(None, 23.9, "AZ"), (23.9, None, "drone/100544@19.6x0.8")]),
+ dict(key="nation", clip="104024", lang="en", a=22.22, b=25.68, vis=[(None, 23.1, "AZ"), (23.1, None, "drone/100544@19.6x0.8")]),
  dict(gap=10.5, mark="outro", vis=[(0, 4.0, "drone/100630@3.6x0.6^0.12")]),
 ]
 # On-camera framing. Proxies are 1920x1080; crop windows (fractions of the 4K frame) are rendered from the 4K originals.
