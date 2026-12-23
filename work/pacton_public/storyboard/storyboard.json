@@ -1,6 +1,6 @@
 {
  "title": "FishSpeak · Cinematic Interview 16:9 (versi umum)",
- "version": 16,
+ "version": 17,
  "frames": [
   {
    "t": 1.8,
@@ -122,80 +122,88 @@
    "line": "and most importantly, / dan paling penting,"
   },
   {
+   "t": 81.5,
+   "visual": "Pembetulan 20: juruteknik di kotak sensor sahaja — bahagian klip tanpa Encik Faisal",
+   "changed": true,
+   "tag": "tough",
+   "n": 18,
+   "line": "But then it is very tough / Tapi ia sangat sukar"
+  },
+  {
    "t": 91.37,
    "visual": "'so that technology will fail.' — on-cam",
    "changed": false,
-   "n": 18,
+   "n": 19,
    "line": "to understand technology, / untuk faham teknologi,"
   },
   {
    "t": 94.99,
    "visual": "Kad bab 02 · The Solution",
    "changed": false,
-   "n": 19,
+   "n": 20,
    "line": "(muzik)"
   },
   {
    "t": 106.39,
    "visual": "panel 'Simple enough' (ganti panel 24 jam yang ada MPC)",
    "changed": false,
-   "n": 20,
+   "n": 21,
    "line": "In this case, / Dalam hal ini,"
   },
   {
    "t": 119.0,
    "visual": "Pembetulan 13: drone baru (klip awak) menjauh dari pelantar produk FishSpeak — 'and it has helped the farm'",
    "changed": false,
-   "n": 21,
+   "n": 22,
    "line": "and it has helped the farm / dan ia telah membantu farm"
   },
   {
    "t": 122.6,
    "visual": "Ikan berebut makan — kini 2 s sahaja (dipendekkan)",
    "changed": false,
-   "n": 22,
+   "n": 23,
    "line": "by reducing mortality / dengan mengurangkan kematian"
   },
   {
    "t": 125.6,
    "visual": "Pembetulan 8: dashboard tablet tunjuk bacaan parameter (Fish/Water Analysis) + 17% → 1%",
    "changed": false,
-   "n": 23,
+   "n": 24,
    "line": "because of automation / hasil daripada automasi"
   },
   {
    "t": 129.97,
    "visual": "Pembetulan 14: kad bab 03 · The Technology atas klip juruteknik pasang wayar kotak FishSpeak (klip awak)",
    "changed": false,
-   "n": 24,
+   "n": 25,
    "line": "(muzik)"
   },
   {
    "t": 134.4,
    "visual": "Pembetulan 6: klip panel solar sebenar (klip awak) semasa 'solar-powered farm management'",
    "changed": false,
-   "n": 25,
+   "n": 26,
    "line": "solar-powered farm management, / pengurusan farm berkuasa solar,"
   },
   {
    "t": 136.9,
    "visual": "Pembetulan 7: feeder ditunjuk penuh (atas hingga pelantar) semasa 'auto-feeding machine' + panel sistem",
    "changed": false,
-   "n": 26,
+   "n": 27,
    "line": "and also auto-feeding machine. / dan juga mesin auto-feeding."
   },
   {
    "t": 153.61,
    "visual": "Digital twin — tablet dashboard",
    "changed": false,
-   "n": 27,
+   "n": 28,
    "line": "whereby a farmer can manage their farm / di mana farmer boleh urus farm mereka"
   },
   {
    "t": 163.2,
    "visual": "Pembetulan 9: klip WhatsApp FishSpeak AI Bot (klip awak) semasa 'through your WhatsApp'",
    "changed": false,
-   "n": 28,
+   "n": 29,
    "line": "and also through your WhatsApp. / dan juga melalui WhatsApp."
   },
   {
@@ -203,42 +211,42 @@
    "visual": "Pembetulan 18: 'in-situ AI system' kini atas kotak sensor FishSpeak di tepi kolam (ganti drone)",
    "changed": false,
    "tag": "insitu",
-   "n": 29,
+   "n": 30,
    "line": "and also an in-situ AI system / dan juga sistem AI in-situ"
   },
   {
    "t": 169.77,
    "visual": "nanobubble & AI in-situ — 'Built in-house' (tanpa MPC)",
    "changed": false,
-   "n": 30,
+   "n": 31,
    "line": "and also an in-situ AI system / dan juga sistem AI in-situ"
   },
   {
    "t": 177.15,
    "visual": "Kad bab 04 · The Impact",
    "changed": false,
-   "n": 31,
+   "n": 32,
    "line": "(muzik)"
   },
   {
    "t": 181.53,
    "visual": "Pembetulan 3: klip produk computer vision sebenar (klip awak) semasa 'computer vision'",
    "changed": false,
-   "n": 32,
+   "n": 33,
    "line": "First is the computer vision / Pertama, computer vision"
   },
   {
    "t": 184.6,
    "visual": "Pembetulan 10: feeder tray udang naik dari air (klip awak) — 'and also one more thing'",
    "changed": false,
-   "n": 33,
+   "n": 34,
    "line": "and also one more thing / dan satu lagi"
   },
   {
    "t": 187.6,
    "visual": "Pembetulan 10: udang dalam tray kelihatan jelas — 'is for the shrimp farms'",
    "changed": false,
-   "n": 34,
+   "n": 35,
    "line": "is for the shrimp farms. / untuk farm udang."
   },
   {
@@ -246,7 +254,7 @@
    "visual": "Pembetulan 16: gaya 'spam gambar' — gambar dihempas masuk satu-satu (flash putih + goncang)",
    "changed": false,
    "tag": "team",
-   "n": 35,
+   "n": 36,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
@@ -254,7 +262,7 @@
    "visual": "Pembetulan 16: timbunan gambar makin banyak (11 gambar, semua saiz sama 4:3)",
    "changed": false,
    "tag": "team",
-   "n": 36,
+   "n": 37,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
@@ -262,7 +270,7 @@
    "visual": "Pembetulan 16: timbunan penuh 11 gambar sebelum terangkat keluar",
    "changed": false,
    "tag": "team",
-   "n": 37,
+   "n": 38,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
@@ -270,49 +278,49 @@
    "visual": "Panel 90–100 farms muncul selepas dinding gambar",
    "changed": false,
    "tag": "team",
-   "n": 38,
+   "n": 39,
    "line": "in Malaysia. / di Malaysia."
   },
   {
    "t": 200.75,
    "visual": "Pembetulan 19: peta dot minimalis Malaysia + Indonesia muncul (sapuan kiri ke kanan)",
-   "changed": true,
-   "n": 39,
+   "changed": false,
+   "n": 40,
    "line": "to Indonesia, in Aceh, / ke Indonesia, di Aceh,"
   },
   {
    "t": 201.65,
    "visual": "Pembetulan 19: garisan melengkung terbang Malaysia → Aceh, pin jatuh dan berdenyut",
-   "changed": true,
-   "n": 40,
+   "changed": false,
+   "n": 41,
    "line": "to Indonesia, in Aceh, / ke Indonesia, di Aceh,"
   },
   {
    "t": 205.05,
    "visual": "Pembetulan 19: kad Aceh — '20+ farms' mengira naik",
-   "changed": true,
-   "n": 41,
+   "changed": false,
+   "n": 42,
    "line": "over there / di sana"
   },
   {
    "t": 207.21,
    "visual": "Pembetulan 19: '420 ponds' mengira naik (subtitle '420 ponds' kini muncul betul)",
-   "changed": true,
-   "n": 42,
+   "changed": false,
+   "n": 43,
    "line": "and across 420 ponds. / merangkumi 420 kolam."
   },
   {
    "t": 210.75,
    "visual": "Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY')",
    "changed": false,
-   "n": 43,
+   "n": 44,
    "line": "nationwide and in Indonesia. / di seluruh negara dan di Indonesia."
   },
   {
    "t": 220.14,
    "visual": "Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran)",
    "changed": false,
-   "n": 44,
+   "n": 45,
    "line": "(muzik)"
   }
  ]
