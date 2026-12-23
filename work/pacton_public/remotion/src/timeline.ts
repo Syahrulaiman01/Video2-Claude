@@ -247,10 +247,10 @@ export const SHOTS: Shot[] = [
   "t0": 46.884,
   "t1": 50.584,
   "kind": "broll",
-  "src": "broll/104550.mp4",
-  "srcIn": 0.0,
-  "rate": 0.6,
-  "clipFile": "shots/broll_104550_0.00_0.600_3.90_0.45.mp4"
+  "src": "broll/feed_pellets.mp4",
+  "srcIn": 0.3,
+  "rate": 0.8,
+  "clipFile": "shots/broll_feed_pellets_0.30_0.800_3.90_0.45.mp4"
  },
  {
   "t0": 50.584,
@@ -265,10 +265,10 @@ export const SHOTS: Shot[] = [
   "t0": 52.884,
   "t1": 55.116,
   "kind": "broll",
-  "src": "broll/104445.mp4",
-  "srcIn": 2.0,
-  "rate": 0.6,
-  "clipFile": "shots/broll_104445_2.00_0.600_2.43_0.45.mp4"
+  "src": "broll/farmer_trolley.mp4",
+  "srcIn": 8.2,
+  "rate": 0.7,
+  "clipFile": "shots/broll_farmer_trolley_8.20_0.700_2.43_0.45.mp4"
  },
  {
   "t0": 55.116,

@@ -16,7 +16,7 @@ EDL = [
  dict(key="intro", clip="102952", lang="en", a=2.42, b=15.02, vis=[(None, 9.9, "AT"), (9.9, 12.9, "broll/100547@0.3x0.6"), (12.9, None, "AT")]),
  dict(gap=2.6, mark="ch1", vis=[(0, 2.6, "broll/104813@0.2x0.5")]),
  dict(key="prob_ms", clip="103117", lang="ms", a=0.0, b=10.22, tight=True, vis=[(None, 5.9, "A"), (5.9, None, "broll/104445@0x0.6")]),
- dict(key="prob_en", clip="103117", lang="en", a=10.64, b=20.14, vis=[(None, 12.4, "AM"), (12.4, 16.1, "broll/104550@0x0.6"), (16.1, 18.4, "broll/104813@3.0x0.5"), (18.4, None, "broll/104445@2.0x0.6")]),
+ dict(key="prob_en", clip="103117", lang="en", a=10.64, b=20.14, vis=[(None, 12.4, "AM"), (12.4, 16.1, "broll/feed_pellets@0.3x0.8"), (16.1, 18.4, "broll/104813@3.0x0.5"), (18.4, None, "broll/farmer_trolley@8.2x0.7")]),
  dict(key="water", clip="103402", lang="en", a=17.16, b=57.56, cuts=[(39.78, 40.36), (44.18, 44.78), (46.16, 47.0)],
       vis=[(None, 21.4, "drone/101000@0x0.8"), (21.4, 25.5, "drone/102946@2.5x0.7"), (25.5, 28.6, "A"), (28.6, 33.2, "broll/100616@0x0.6"),
            (33.2, 36.8, "broll/100603@0x0.6"), (36.8, 42.95, "broll/110317@0x0.6"), (42.95, 47.8, "broll/101811@0x0.6"), (47.8, 50.5, "AM"),
