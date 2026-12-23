@@ -1,0 +1,6 @@
+{
+  "name": "pacton-fishspeak-trailer",
+  "private": true,
+  "scripts": { "render": "remotion render Film ../output/FishSpeak_InterviewDay_Trailer_16x9.mp4 --codec h264 --audio-codec aac --crf 18 --audio-bitrate 320k --concurrency 4" },
+  "dependencies": { "@remotion/cli": "^4.0.549", "@types/react": "^18.3.32", "react": "^18.3.1", "react-dom": "^18.3.1", "remotion": "^4.0.549", "typescript": "^7.0.2" }
+}
