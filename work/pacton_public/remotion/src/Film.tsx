@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, staticFile } from "remotion";
 import { Footage } from "./components/Footage";
 import { Look } from "./components/Look";
-import { BtsTag, Chapters, Closing, DataCards, FadeIn, LowerThird, Outro, TitleCard } from "./components/Graphics";
+import { Chapters, Closing, DataCards, FadeIn, LowerThird, Outro, TitleCard } from "./components/Graphics";
 import { Subtitles } from "./components/Subtitles";
 
 export const Film: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => (
@@ -12,7 +12,6 @@ export const Film: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) =>
     <TitleCard />
     <Chapters />
     <LowerThird />
-    <BtsTag />
     <DataCards />
     <Closing />
     <Outro />

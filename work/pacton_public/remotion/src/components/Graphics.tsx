@@ -9,7 +9,7 @@ const gradText: React.CSSProperties = { background: FS_GRAD, WebkitBackgroundCli
 
 /** Opening title over the farm aerial. */
 export const TitleCard: React.FC = () => {
-  const t = useT(); const a = M.title, b = M.blooper;
+  const t = useT(); const a = M.title, b = M.intro;
   if (t < a - 0.1 || t > b + 0.1) return null;
   const o = fadeWin(t, a, b, 0.7, 0.6);
   const s = tween(t, [a, a + 4.6], [1.04, 1.0]);
@@ -186,19 +186,6 @@ export const Closing: React.FC = () => {
       <div style={{ marginTop: 14, width: 700, height: 2, background: FS_GRAD, transform: `scaleX(${tween(t, [a + 0.3, a + 1.6], [0, 1])})` }} />
       <div style={{ marginTop: 16, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 28, letterSpacing: 8, color: "rgba(229,245,255,0.85)", textTransform: "uppercase", opacity: tween(t, [Q.nationwide - 0.1, Q.nationwide + 0.5], [0, 1]) }}>Malaysia · Indonesia</div>
     </AbsoluteFill>
-  );
-};
-
-/** Behind-the-scenes tag over the false start. */
-export const BtsTag: React.FC = () => {
-  const t = useT(); const a = M.blooper + 0.1, b = M.blooper_end - 0.1;
-  if (t < a || t > b) return null;
-  const o = fadeWin(t, a, b, 0.25, 0.3);
-  return (
-    <div style={{ position: "absolute", left: 130, top: 170, opacity: o, display: "flex", alignItems: "center", gap: 14 }}>
-      <div style={{ width: 14, height: 14, borderRadius: 7, background: "#ff3b4e", opacity: Math.floor(t * 2) % 2 ? 1 : 0.35 }} />
-      <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 24, letterSpacing: 6, color: C.white, textTransform: "uppercase" }}>Behind the scenes · Take 1</div>
-    </div>
   );
 };
 

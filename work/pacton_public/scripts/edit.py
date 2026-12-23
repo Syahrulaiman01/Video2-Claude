@@ -11,9 +11,8 @@ FPS = 25; SR = 48000
 #             "<folder>/<clip>@<srcIn>[x<rate>]" B-roll.  Gaps: music breathers with B-roll.
 EDL = [
  dict(gap=3.2, mark="open", vis=[(0, 3.2, "drone/095932@13.6x0.8")]),
- dict(key="hook", clip="103402", lang="en", a=5.68, b=15.42, vis=[(None, 9.35, "drone/095932@15.8x0.8"), (9.35, 12.2, "AM"), (12.2, None, "drone/102946@0.5x0.8")]),
+ dict(key="hook", clip="103402", lang="en", a=5.68, b=15.42, vis=[(None, 9.35, "drone/095932@16.16x0.8"), (9.35, 12.2, "AM"), (12.2, None, "drone/102946@0.5x0.8")]),
  dict(gap=4.6, mark="title", vis=[(0, 4.6, "drone/100630@2.9x0.8^0.12")]),
- dict(key="blooper", clip="103338", lang="ms", a=5.70, b=10.18, vis=[(None, None, "AM")]),
  dict(key="intro", clip="102952", lang="en", a=2.42, b=9.38, vis=[(None, None, "AC")]),
  dict(key="intro2", clip="103035", lang="en", a=5.64, b=8.52, vis=[(None, None, "AC")]),
  dict(key="intro3", clip="102952", lang="en", a=12.06, b=15.02, vis=[(None, 12.9, "broll/100547@0.3x0.6"), (12.9, None, "AC")]),
@@ -35,7 +34,7 @@ EDL = [
  dict(key="nano", clip="104024", lang="en", a=5.36, b=16.56, vis=[(None, 9.3, "AZ"), (9.3, 13.6, "drone/101000@2x0.8"), (13.6, None, "broll/100616@5.0x0.5")]),
  dict(gap=2.6, mark="ch4", vis=[(0, 2.6, "drone/100544@12x0.8")]),
  dict(key="impact", clip="103803", lang="en", a=7.60, b=37.32, cuts=[(17.30, 18.96)],
-      vis=[(None, 8.6, "A"), (8.6, 12.3, "drone/095534@0x0.6"), (12.3, 17.2, "drone/101000@6x0.8"), (18.96, 22.0, "A"),
+      vis=[(None, 8.6, "A"), (8.6, 12.3, "broll/cv_product@5.9x0.6"), (12.3, 17.2, "drone/101000@6x0.8"), (18.96, 22.0, "A"),
            (22.0, 26.4, "drone/100544@14x0.8"), (26.4, 33.3, "drone/095408@7x0.8^0.8"), (33.3, None, "drone/100544@23.5x0.8^0.2")]),
  dict(key="nation", clip="104024", lang="en", a=22.22, b=25.68, vis=[(None, 23.1, "AZ"), (23.1, None, "drone/100544@19.6x0.8")]),
  dict(gap=10.5, mark="outro", vis=[(0, 4.0, "drone/100630@3.6x0.6^0.12")]),

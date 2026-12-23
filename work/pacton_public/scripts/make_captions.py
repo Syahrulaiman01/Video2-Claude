@@ -16,7 +16,6 @@ U = {
  "hook": [("It is like living", "Ia macam tinggal"), ("in your own home.", "di rumah sendiri."), ("If you're a human being,", "Kalau kita manusia,"),
           ("you're living in your own home.", "kita tinggal di rumah sendiri."), ("If your house is dirty,", "Kalau rumah kita kotor,"),
           ("then you will get sick.", "kita akan jatuh sakit."), ("It's the same matter", "Perkara yang sama"), ("and problems for fishes.", "berlaku pada ikan.")],
- "blooper": [("Okey, pertama sekali…", "Okay, first of all…"), ("Oh, English? Okey, okey.", "Oh, English? Okay, okay.")],
  "intro": [("Assalamu'alaikum warahmatullahi wabarakatuh", "Assalamualaikum warahmatullahi wabarakatuh"), ("and a very good morning.", "dan selamat pagi."),
            ("My name is Faisal.", "Nama saya Faisal."), ("I'm the Group Managing Director", "Saya Pengarah Urusan Kumpulan"), ("of Pacton Technologies,", "Pacton Technologies,")],
  "intro2": [("a Malaysian IoT and AI company,", "syarikat IoT dan AI Malaysia,"), ("deep technology,", "teknologi mendalam,")],

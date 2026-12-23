@@ -13,7 +13,7 @@ CUES = {  # name: (soundbite, word, occurrence)
  "patents": ("impact", "two", 1), "vision": ("impact", "computer", 1), "shrimp1": ("impact", "shrimp", 1), "farms90": ("impact", "90", 1),
  "indonesia": ("impact", "Indonesia", 1), "farms20": ("impact", "20", 1), "ponds": ("impact", "420", 1),
  "nanobubble": ("nano", "nanobubble", 1), "insitu": ("nano", "in", 1), "farms100": ("nation", "100", 1), "nationwide": ("nation", "nationwide", 1),
- "blooper": ("blooper", "Okey,", 1), "deeptech": ("intro2", "deep", 1),
+ "deeptech": ("intro2", "deep", 1),
 }
 cues = {}
 for name, (k, w, n) in CUES.items():
