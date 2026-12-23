@@ -1,6 +1,6 @@
 {
  "title": "FishSpeak · Cinematic Interview 16:9 (versi umum)",
- "version": 14,
+ "version": 15,
  "frames": [
   {
    "t": 1.8,
@@ -110,7 +110,7 @@
   {
    "t": 54.0,
    "visual": "Pembetulan 17: farmer tolak troli, shot lebih jauh — badan penuh dan troli nampak",
-   "changed": true,
+   "changed": false,
    "n": 16,
    "line": "in terms of worker. / dari segi pekerja."
   },
@@ -199,38 +199,46 @@
    "line": "and also through your WhatsApp. / dan juga melalui WhatsApp."
   },
   {
+   "t": 169.3,
+   "visual": "Pembetulan 18: 'in-situ AI system' kini atas kotak sensor FishSpeak di tepi kolam (ganti drone)",
+   "changed": true,
+   "tag": "insitu",
+   "n": 29,
+   "line": "and also an in-situ AI system / dan juga sistem AI in-situ"
+  },
+  {
    "t": 169.77,
    "visual": "nanobubble & AI in-situ — 'Built in-house' (tanpa MPC)",
    "changed": false,
-   "n": 29,
+   "n": 30,
    "line": "and also an in-situ AI system / dan juga sistem AI in-situ"
   },
   {
    "t": 177.15,
    "visual": "Kad bab 04 · The Impact",
    "changed": false,
-   "n": 30,
+   "n": 31,
    "line": "(muzik)"
   },
   {
    "t": 181.53,
    "visual": "Pembetulan 3: klip produk computer vision sebenar (klip awak) semasa 'computer vision'",
    "changed": false,
-   "n": 31,
+   "n": 32,
    "line": "First is the computer vision / Pertama, computer vision"
   },
   {
    "t": 184.6,
    "visual": "Pembetulan 10: feeder tray udang naik dari air (klip awak) — 'and also one more thing'",
    "changed": false,
-   "n": 32,
+   "n": 33,
    "line": "and also one more thing / dan satu lagi"
   },
   {
    "t": 187.6,
    "visual": "Pembetulan 10: udang dalam tray kelihatan jelas — 'is for the shrimp farms'",
    "changed": false,
-   "n": 33,
+   "n": 34,
    "line": "is for the shrimp farms. / untuk farm udang."
   },
   {
@@ -238,7 +246,7 @@
    "visual": "Pembetulan 16: gaya 'spam gambar' — gambar dihempas masuk satu-satu (flash putih + goncang)",
    "changed": false,
    "tag": "team",
-   "n": 34,
+   "n": 35,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
@@ -246,7 +254,7 @@
    "visual": "Pembetulan 16: timbunan gambar makin banyak (11 gambar, semua saiz sama 4:3)",
    "changed": false,
    "tag": "team",
-   "n": 35,
+   "n": 36,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
@@ -254,7 +262,7 @@
    "visual": "Pembetulan 16: timbunan penuh 11 gambar sebelum terangkat keluar",
    "changed": false,
    "tag": "team",
-   "n": 36,
+   "n": 37,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
@@ -262,28 +270,28 @@
    "visual": "Panel 90–100 farms muncul selepas dinding gambar",
    "changed": false,
    "tag": "team",
-   "n": 37,
+   "n": 38,
    "line": "And this year we have expanded / Dan tahun ini kami berkembang"
   },
   {
    "t": 205.85,
    "visual": "Aceh: 20+ farm / 420 kolam",
    "changed": false,
-   "n": 38,
+   "n": 39,
    "line": "(muzik)"
   },
   {
    "t": 210.75,
    "visual": "Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY')",
    "changed": false,
-   "n": 39,
+   "n": 40,
    "line": "nationwide and in Indonesia. / di seluruh negara dan di Indonesia."
   },
   {
    "t": 220.14,
    "visual": "Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran)",
    "changed": false,
-   "n": 40,
+   "n": 41,
    "line": "(muzik)"
   }
  ]
