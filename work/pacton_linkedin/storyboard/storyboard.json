@@ -1,0 +1,167 @@
+{
+ "title": "FishSpeak · LinkedIn 4:5 (~2:07)",
+ "version": 2,
+ "frames": [
+  {
+   "n": 1,
+   "t": 0.6,
+   "line": "If your house is dirty, / Kalau rumah kita kotor,",
+   "visual": "Hook: tajuk besar 'Why fish get sick' atas drone ikan tilapia (slow-mo), muka tak ditutup",
+   "changed": true
+  },
+  {
+   "n": 2,
+   "t": 2.2,
+   "line": "then you will get sick. / kita akan jatuh sakit.",
+   "visual": "Hook: tajuk penuh atas shot ikan + sarikata EN/BM",
+   "changed": true
+  },
+  {
+   "n": 3,
+   "t": 4.6,
+   "line": "and problems for fishes. / berlaku pada ikan.",
+   "visual": "Hook: potong ke Encik Faisal on-cam selepas tajuk hilang",
+   "changed": true
+  },
+  {
+   "n": 4,
+   "t": 6.79,
+   "line": "My name is Faisal. / Nama saya Faisal.",
+   "visual": "Intro: lower-third nama + tag seksyen 'AI + IoT for aquaculture', bar progres atas",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 10.91,
+   "line": "an AI and IoT company / syarikat AI dan IoT",
+   "visual": "Intro: B-roll bendera FishSpeak",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 19.79,
+   "line": "we need to measure the pH level, / kita perlu ukur tahap pH,",
+   "visual": "Masalah: kad 'What every pond needs measured' — pH muncul",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 23.27,
+   "line": "is the dissolved oxygen level. / ialah tahap oksigen terlarut.",
+   "visual": "Masalah: kad pH · NH₃ · DO (#1) lengkap",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 31.82,
+   "line": "to be handled by technical people / dikendalikan oleh orang teknikal",
+   "visual": "Masalah: kad 'The old way' — Hard to handle",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 42.0,
+   "line": "With the end in mind, / Dengan matlamat yang jelas,",
+   "visual": "Masalah: 'Fails' muncul, boom",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 47.82,
+   "line": "and simple enough to be understood / dan cukup mudah difahami",
+   "visual": "Pendekatan: kad 'Simple to solve. / Simple to understand.' (tak lagi kosong)",
+   "changed": true
+  },
+  {
+   "n": 11,
+   "t": 57.7,
+   "line": "and maintaining the hardware. / serta selenggara perkakasan.",
+   "visual": "Pendekatan: + 3 ✓ (managing, calibrating, maintenance)",
+   "changed": true
+  },
+  {
+   "n": 12,
+   "t": 60.38,
+   "line": "and it has helped the farm / dan ia telah membantu farm",
+   "visual": "Hasil: 'FishSpeak was born' — Encik Faisal on-cam",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 69.02,
+   "line": "from 17% to 1% / daripada 17% kepada 1%",
+   "visual": "Hasil: 17% muncul",
+   "changed": false
+  },
+  {
+   "n": 14,
+   "t": 71.02,
+   "line": "because of automation / hasil daripada automasi",
+   "visual": "Hasil: DROP — 17% dipangkah → 1% besar",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 79.18,
+   "line": "and also auto-feeding machine. / dan juga mesin auto-feeding.",
+   "visual": "Sistem: kad IoT · Solar · Auto feeding atas drone feeder",
+   "changed": false
+  },
+  {
+   "n": 16,
+   "t": 86.9,
+   "line": "whereby a farmer can manage their farm / di mana farmer boleh urus farm mereka",
+   "visual": "Sistem: 'Digital twin' atas tablet B-roll",
+   "changed": false
+  },
+  {
+   "n": 17,
+   "t": 94.07,
+   "line": "and also through your WhatsApp. / dan juga melalui WhatsApp.",
+   "visual": "Sistem: + WhatsApp control, B-roll telefon",
+   "changed": false
+  },
+  {
+   "n": 18,
+   "t": 95.35,
+   "line": "We have two patents registered. / Kami ada dua paten berdaftar.",
+   "visual": "Skala: '2 patents' — kad di bawah, muka Encik Faisal nampak",
+   "changed": true
+  },
+  {
+   "n": 19,
+   "t": 102.33,
+   "line": "is for the shrimp farms. / untuk farm udang.",
+   "visual": "Skala: AI vision + Shrimp tiles, on-cam",
+   "changed": true
+  },
+  {
+   "n": 20,
+   "t": 107.87,
+   "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm",
+   "visual": "Skala: 90–100 farms Malaysia atas drone kolam",
+   "changed": false
+  },
+  {
+   "n": 21,
+   "t": 120.77,
+   "line": "and across 420 ponds. / merangkumi 420 kolam.",
+   "visual": "Skala: Aceh · 20+ farms · 420 ponds",
+   "changed": false
+  },
+  {
+   "n": 22,
+   "t": 122.89,
+   "line": "(muzik)",
+   "visual": "Outro: latar gelap lebih awal, logo lebih jelas",
+   "changed": true
+  },
+  {
+   "n": 23,
+   "t": 125.59,
+   "line": "(muzik)",
+   "visual": "Outro: logo FishSpeak asal + 'Powered by' logo Pacton asal",
+   "changed": false
+  }
+ ]
+}
