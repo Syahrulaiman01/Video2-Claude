@@ -1,6 +1,6 @@
 {
  "title": "FishSpeak · Cinematic Interview 16:9 (versi umum)",
- "version": 5,
+ "version": 6,
  "frames": [
   {
    "t": 1.8,
@@ -115,94 +115,101 @@
    "line": "it's measuring water quality / iaitu mengukur kualiti air"
   },
   {
-   "t": 126.04,
-   "visual": "Klimaks: 17% → 1% (drop muzik)",
-   "changed": false,
+   "t": 122.6,
+   "visual": "Ikan berebut makan — kini 2 s sahaja (dipendekkan)",
+   "changed": true,
    "n": 17,
+   "line": "by reducing mortality / dengan mengurangkan kematian"
+  },
+  {
+   "t": 125.6,
+   "visual": "Pembetulan 8: dashboard tablet tunjuk bacaan parameter (Fish/Water Analysis) + 17% → 1%",
+   "changed": true,
+   "n": 18,
    "line": "because of automation / hasil daripada automasi"
   },
   {
    "t": 129.97,
    "visual": "Kad bab 03 · The Technology",
    "changed": false,
-   "n": 18,
+   "n": 19,
    "line": "(muzik)"
   },
   {
    "t": 134.4,
    "visual": "Pembetulan 6: klip panel solar sebenar (klip awak) semasa 'solar-powered farm management'",
-   "changed": true,
-   "n": 19,
+   "changed": false,
+   "n": 20,
    "line": "solar-powered farm management, / pengurusan farm berkuasa solar,"
   },
   {
    "t": 136.9,
    "visual": "Pembetulan 7: feeder ditunjuk penuh (atas hingga pelantar) semasa 'auto-feeding machine' + panel sistem",
-   "changed": true,
-   "n": 20,
+   "changed": false,
+   "n": 21,
    "line": "and also auto-feeding machine. / dan juga mesin auto-feeding."
   },
   {
    "t": 153.61,
    "visual": "Digital twin — tablet dashboard",
    "changed": false,
-   "n": 21,
+   "n": 22,
    "line": "whereby a farmer can manage their farm / di mana farmer boleh urus farm mereka"
   },
   {
-   "t": 163.67,
-   "visual": "WhatsApp di telefon",
-   "changed": false,
-   "n": 22,
+   "t": 163.2,
+   "visual": "Pembetulan 9: klip WhatsApp FishSpeak AI Bot (klip awak) semasa 'through your WhatsApp'",
+   "changed": true,
+   "n": 23,
    "line": "and also through your WhatsApp. / dan juga melalui WhatsApp."
   },
   {
    "t": 169.77,
    "visual": "nanobubble & AI in-situ — 'Built in-house' (tanpa MPC)",
    "changed": false,
-   "n": 23,
+   "n": 24,
    "line": "and also an in-situ AI system / dan juga sistem AI in-situ"
   },
   {
    "t": 177.15,
    "visual": "Kad bab 04 · The Impact",
    "changed": false,
-   "n": 24,
+   "n": 25,
    "line": "(muzik)"
   },
   {
    "t": 181.53,
    "visual": "Pembetulan 3: klip produk computer vision sebenar (klip awak) semasa 'computer vision'",
    "changed": false,
-   "n": 25,
+   "n": 26,
    "line": "First is the computer vision / Pertama, computer vision"
   },
   {
    "t": 193.95,
    "visual": "90–100 farm di Malaysia (ayat 'because of MPC' dibuang)",
    "changed": false,
-   "n": 26,
+   "n": 27,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
    "t": 205.85,
    "visual": "Aceh: 20+ farm / 420 kolam",
    "changed": false,
-   "n": 27,
+   "n": 28,
    "line": "(muzik)"
   },
   {
    "t": 210.75,
    "visual": "Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY')",
    "changed": false,
-   "n": 28,
+   "n": 29,
    "line": "nationwide and in Indonesia. / di seluruh negara dan di Indonesia."
   },
   {
    "t": 220.14,
    "visual": "Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran)",
    "changed": false,
-   "n": 29,
+   "n": 30,
    "line": "(muzik)"
   }
  ]

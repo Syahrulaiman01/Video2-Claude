@@ -77,12 +77,12 @@ export const LowerThird: React.FC = () => {
 };
 
 /** Glass panel on the right for data the speaker states. */
-const Panel: React.FC<{ a: number; b: number; top?: number; children: React.ReactNode }> = ({ a, b, top = 130, children }) => {
+const Panel: React.FC<{ a: number; b: number; top?: number; side?: "left" | "right"; children: React.ReactNode }> = ({ a, b, top = 130, side = "right", children }) => {
   const t = useT();
   if (t < a - 0.05 || t > b + 0.05) return null;
   const o = fadeWin(t, a, b, 0.35, 0.4); const x = tween(t, [a, a + 0.6], [40, 0]);
   return (
-    <div style={{ position: "absolute", right: 120, top, width: 560, opacity: o, transform: `translateX(${x}px)` }}>
+    <div style={{ position: "absolute", ...(side === "left" ? { left: 120 } : { right: 120 }), top, width: 560, opacity: o, transform: `translateX(${side === "left" ? -x : x}px)` }}>
       <div style={{ padding: "26px 32px 28px", background: "rgba(3,14,26,0.66)", backdropFilter: "blur(10px)", borderRadius: 10, borderTop: "2px solid", borderImage: `${FS_GRAD} 1` }}>{children}</div>
     </div>
   );
@@ -131,7 +131,7 @@ export const DataCards: React.FC = () => {
         <Sub at={Q.farmhands}>to be understood by farmhands · mudah difahami pekerja farm</Sub>
         <Item at={Q.without}>No managing, calibrating or maintaining hardware</Item>
       </Panel>
-      <Panel a={Q.pct17 - 0.6} b={M.born_end + 0.3}>
+      <Panel a={Q.pct17 - 0.6} b={M.born_end + 0.3} side="left">
         <Kicker>Mortality rate · Kadar kematian</Kicker>
         <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
           <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 104, color: `rgba(255,255,255,${1 - 0.55 * pct})`, textDecoration: pct > 0.5 ? "line-through" : "none", textDecorationThickness: 5, textDecorationColor: "rgba(255,90,110,0.9)" }}>17%</span>

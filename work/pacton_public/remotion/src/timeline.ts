@@ -416,12 +416,21 @@ export const SHOTS: Shot[] = [
  },
  {
   "t0": 121.346,
-  "t1": 128.962,
+  "t1": 123.346,
   "kind": "broll",
   "src": "drone/103052.mp4",
   "srcIn": 0.0,
   "rate": 0.6,
-  "clipFile": "shots/drone_103052_0.00_0.600_7.82_0.45.mp4"
+  "clipFile": "shots/drone_103052_0.00_0.600_2.20_0.45.mp4"
+ },
+ {
+  "t0": 123.346,
+  "t1": 128.962,
+  "kind": "broll",
+  "src": "broll/tablet_dashboard.mp4",
+  "srcIn": 9.5,
+  "rate": 0.55,
+  "clipFile": "shots/broll_tablet_dashboard_9.50_0.550_5.82_0.45.mp4"
  },
  {
   "t0": 128.962,
@@ -507,19 +516,19 @@ export const SHOTS: Shot[] = [
  },
  {
   "t0": 160.407,
-  "t1": 162.307,
+  "t1": 161.707,
   "kind": "oncam",
   "clip": "103803",
   "code": "A"
  },
  {
-  "t0": 162.307,
+  "t0": 161.707,
   "t1": 164.069,
   "kind": "broll",
-  "src": "broll/105518.mp4",
-  "srcIn": 1.0,
-  "rate": 0.6,
-  "clipFile": "shots/broll_105518_1.00_0.600_1.96_0.45.mp4"
+  "src": "broll/whatsapp_bot.mp4",
+  "srcIn": 2.9,
+  "rate": 0.7,
+  "clipFile": "shots/broll_whatsapp_bot_2.90_0.700_2.56_0.45.mp4"
  },
  {
   "t0": 164.069,
