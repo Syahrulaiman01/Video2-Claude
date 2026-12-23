@@ -15,7 +15,7 @@ for a, b, w, k, lang in W:
 U = {
  "hook": [("It is like living", "Ia macam tinggal"), ("in your own home.", "di rumah sendiri."), ("If you're a human being,", "Kalau kita manusia,"),
           ("you're living in your own home.", "kita tinggal di rumah sendiri."), ("If your house is dirty,", "Kalau rumah kita kotor,"),
-          ("then you will get sick.", "kita akan jatuh sakit."), ("It's the same matter", "Perkara yang sama"), ("and problems for fishes.", "berlaku pada ikan.")],
+          ("then you will get sick.", "kita akan jatuh sakit."), ("It's the same matter", "Perkara yang sama"), ("and problems for fishes as well.", "turut berlaku pada ikan.")],
  "intro": [("Assalamu'alaikum warahmatullahi wabarakatuh", "Assalamualaikum warahmatullahi wabarakatuh"), ("and a very good morning.", "dan selamat pagi."),
            ("My name is Faisal.", "Nama saya Faisal."), ("I'm the Group Managing Director", "Saya Pengarah Urusan Kumpulan"), ("of Pacton Technologies,", "Pacton Technologies,"),
            ("an AI and IoT company", "syarikat AI dan IoT"), ("that is enabling technology", "yang membawa teknologi"), ("for aquaculture farms.", "kepada farm aquaculture.")],

@@ -11,11 +11,11 @@ FPS = 25; SR = 48000
 #             "<folder>/<clip>@<srcIn>[x<rate>]" B-roll.  Gaps: music breathers with B-roll.
 EDL = [
  dict(gap=3.2, mark="open", vis=[(0, 3.2, "drone/095932@13.6x0.8")]),
- dict(key="hook", clip="103402", lang="en", a=5.68, b=15.42, vis=[(None, 9.35, "drone/095932@16.16x0.8"), (9.35, 12.2, "AM"), (12.2, None, "drone/102946@0.5x0.8")]),
+ dict(key="hook", clip="103402", lang="en", a=5.68, b=15.98, vis=[(None, 9.35, "drone/095932@16.16x0.8"), (9.35, 12.2, "AM"), (12.2, None, "drone/102946@0.5x0.8")]),
  dict(gap=4.6, mark="title", vis=[(0, 4.6, "drone/100630@2.9x0.8^0.12")]),
  dict(key="intro", clip="102952", lang="en", a=2.42, b=15.02, vis=[(None, 9.9, "AC"), (9.9, 12.9, "broll/100547@0.3x0.6"), (12.9, None, "AC")]),
  dict(gap=2.6, mark="ch1", vis=[(0, 2.6, "broll/104813@0.2x0.5")]),
- dict(key="prob_ms", clip="103117", lang="ms", a=0.0, b=10.22, vis=[(None, 5.9, "A"), (5.9, None, "broll/104445@0x0.6")]),
+ dict(key="prob_ms", clip="103117", lang="ms", a=0.0, b=10.22, tight=True, vis=[(None, 5.9, "A"), (5.9, None, "broll/104445@0x0.6")]),
  dict(key="prob_en", clip="103117", lang="en", a=10.64, b=20.14, vis=[(None, 12.4, "AM"), (12.4, 16.1, "broll/104550@0x0.6"), (16.1, 18.4, "broll/104813@3.0x0.5"), (18.4, None, "broll/104445@2.0x0.6")]),
  dict(key="water", clip="103402", lang="en", a=17.16, b=57.56, cuts=[(39.78, 40.36), (44.18, 44.78), (46.16, 47.0)],
       vis=[(None, 21.4, "drone/101000@0x0.8"), (21.4, 25.5, "drone/102946@2.5x0.7"), (25.5, 28.6, "A"), (28.6, 33.2, "broll/100616@0x0.6"),
@@ -44,6 +44,14 @@ CROPS = {  # clip: {code: (x0, y0, w)}
 }
 ZOOM = {"104024": (1.4, 0.47, 0.42)}   # 1080p clip: gentle punch-in (scale, centre x, centre y) done in the composition
 
+import re as _re
+def speech_end(clip, w0, limit):
+    """Whisper word ends run early; end the soundbite where the audio actually goes quiet after the last word."""
+    out = subprocess.run(["ffmpeg", "-v", "info", "-ss", f"{w0:.3f}", "-t", f"{max(0.3, limit - w0 + 0.6):.3f}", "-i", f"{P}/raw/interview/video_20261223_{clip}.mp4",
+                          "-vn", "-af", "highpass=f=80,silencedetect=n=-32dB:d=0.12", "-f", "null", "-"], capture_output=True, text=True).stderr
+    st = [w0 + float(x) for x in _re.findall(r"silence_start: ([\d.]+)", out) if float(x) > 0.15]
+    return (st[0] + 0.12) if st else 0.0
+
 def words(clip, lang):
     d = json.load(open(f"{P}/transcripts/video_20261223_{clip}.both.json"))[lang]
     return [w for s in d for w in s["w"]]
@@ -60,6 +68,7 @@ for e in EDL:
     i0 = min(range(len(W)), key=lambda i: abs(W[i][0] - e["a"])); i1 = min(range(len(W)), key=lambda i: abs(W[i][0] - e["b"]))
     a = max(0, W[i0][0] - 0.10); b = W[i1][1] + 0.22
     if i1 + 1 < len(W): b = min(b, W[i1 + 1][0] - 0.03)
+    if not e.get("tight"): b = max(b, speech_end(e["clip"], W[i1][0], W[i1 + 1][0] if i1 + 1 < len(W) else W[i1][1] + 1.5))
     if i0 > 0: a = max(a, W[i0 - 1][1] + 0.02)
     # source ranges kept
     keep, cur = [], a
