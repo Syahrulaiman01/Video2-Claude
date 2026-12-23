@@ -13,7 +13,7 @@ EDL = [
  dict(gap=3.2, mark="open", vis=[(0, 3.2, "drone/095932@13.6x0.8")]),
  dict(key="hook", clip="103402", lang="en", a=5.68, b=15.98, vis=[(None, 9.35, "drone/095932@16.16x0.8"), (9.35, 12.2, "AM"), (12.2, None, "drone/102946@0.5x0.8")]),
  dict(gap=4.6, mark="title", vis=[(0, 4.6, "drone/100630@2.9x0.8^0.12")]),
- dict(key="intro", clip="102952", lang="en", a=2.42, b=15.02, vis=[(None, 9.9, "AC"), (9.9, 12.9, "broll/100547@0.3x0.6"), (12.9, None, "AC")]),
+ dict(key="intro", clip="102952", lang="en", a=2.42, b=15.02, vis=[(None, 9.9, "AT"), (9.9, 12.9, "broll/100547@0.3x0.6"), (12.9, None, "AT")]),
  dict(gap=2.6, mark="ch1", vis=[(0, 2.6, "broll/104813@0.2x0.5")]),
  dict(key="prob_ms", clip="103117", lang="ms", a=0.0, b=10.22, tight=True, vis=[(None, 5.9, "A"), (5.9, None, "broll/104445@0x0.6")]),
  dict(key="prob_en", clip="103117", lang="en", a=10.64, b=20.14, vis=[(None, 12.4, "AM"), (12.4, 16.1, "broll/104550@0x0.6"), (16.1, 18.4, "broll/104813@3.0x0.5"), (18.4, None, "broll/104445@2.0x0.6")]),
@@ -39,7 +39,7 @@ EDL = [
 ]
 # On-camera framing. Proxies are 1920x1080; crop windows (fractions of the 4K frame) are rendered from the 4K originals.
 CROPS = {  # clip: {code: (x0, y0, w)}
- "102952": {"AC": (0.32, 0.28, 0.40)}, "103035": {"AC": (0.30, 0.24, 0.50)}, "103338": {"AM": (0.10, 0.15, 0.60)},
+ "102952": {"AC": (0.32, 0.28, 0.40), "AT": (0.0, 0.0, 0.62)}, "103035": {"AC": (0.30, 0.24, 0.50)}, "103338": {"AM": (0.10, 0.15, 0.60)},
  "103117": {"AM": (0.10, 0.18, 0.60)}, "103402": {"AM": (0.08, 0.15, 0.60)}, "103502": {"AM": (0.05, 0.15, 0.60)}, "103151": {"AM": (0.10, 0.15, 0.60)},
 }
 ZOOM = {"104024": (1.4, 0.47, 0.42)}   # 1080p clip: gentle punch-in (scale, centre x, centre y) done in the composition
