@@ -150,15 +150,15 @@ export const DataCards: React.FC = () => {
         <Big at={Q.twin} size={80}>Digital twin</Big>
         <Sub at={Q.twin + 0.3}>The whole farm, on one tablet · Seluruh farm dalam satu tablet</Sub>
       </Panel>
-      <Panel a={Q.patents - 0.3} b={Q.farms90 - 0.6}>
+      <Panel a={Q.patents - 0.3} b={Q.farms90 - 2.1}>
         <Big at={Q.patents}>2 patents</Big>
         <Sub at={Q.patents + 0.3}>Registered · Paten berdaftar</Sub>
         <Item at={Q.vision} n="01">Computer vision AI monitoring</Item>
         <Item at={Q.shrimp1} n="02">For shrimp farms</Item>
       </Panel>
-      <Panel a={Q.farms90 - 0.3} b={Q.indonesia - 0.4}>
-        <Big at={Q.farms90}>90–100 farms</Big>
-        <Sub at={Q.farms90 + 0.3}>Replicated across Malaysia · Di seluruh Malaysia</Sub>
+      <Panel a={Q.farms90 + 2.9} b={Q.indonesia - 0.4}>
+        <Big at={Q.farms90 + 3.2}>90–100 farms</Big>
+        <Sub at={Q.farms90 + 3.5}>Replicated across Malaysia · Di seluruh Malaysia</Sub>
       </Panel>
       <Panel a={Q.indonesia - 0.3} b={M.impact_end + 0.2}>
         <Kicker>Aceh, Indonesia · Shrimp farms</Kicker>
@@ -211,4 +211,51 @@ export const FadeIn: React.FC = () => {
   const t = useT();
   const o = 1 - tween(t, [0, 1.6], [0, 1], EASE_IN_OUT);
   return o > 0 ? <AbsoluteFill style={{ background: "#000", opacity: o }} /> : null;
+};
+
+/** Team-with-farmers photo wall: five same-size cards drop in one by one, then lift away. */
+const TEAM = ["p1", "p2", "p3", "p4", "p5"];
+const TILT = [-2.2, 1.6, -1.4, 1.8, -1.2];
+export const TeamWall: React.FC = () => {
+  const t = useT(); const a = Q.farms90 - 2.0, b = a + 5.0;
+  if (t < a - 0.05 || t > b + 0.05) return null;
+  const bg = fadeWin(t, a, b, 0.4, 0.5);
+  const CW = 520, CH = 293, BD = 8, GAP = 34, OW = CW + 2 * BD, OH = CH + 2 * BD;
+  const pos = (i: number) => i < 3
+    ? { x: (1920 - (3 * OW + 2 * GAP)) / 2 + i * (OW + GAP), y: 186 }
+    : { x: (1920 - (2 * OW + GAP)) / 2 + (i - 3) * (OW + GAP), y: 186 + OH + GAP };
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ opacity: bg, background: "radial-gradient(ellipse 80% 70% at 50% 48%, rgba(3,14,26,0.55) 0%, rgba(3,14,26,0.78) 100%)", backdropFilter: "blur(7px)" }} />
+      <div style={{ position: "absolute", top: 98, left: 0, right: 0, textAlign: "center", opacity: bg }}>
+        <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 30, letterSpacing: 9, color: C.white, textTransform: "uppercase", transform: `translateY(${tween(t, [a, a + 0.7], [14, 0])}px)` }}>
+          On the ground with our farmers
+          <span style={{ fontFamily: FONT_BODY, fontWeight: 500, fontSize: 22, letterSpacing: 5, color: C.cyan, marginLeft: 22 }}>· Bersama farmer</span>
+        </div>
+        <div style={{ margin: "12px auto 0", width: 520 * tween(t, [a + 0.2, a + 1.2], [0, 1]), height: 2, background: FS_GRAD }} />
+      </div>
+      {TEAM.map((k, i) => {
+        const ti = a + 0.2 + i * 0.3, to = b - 0.75 + i * 0.07;
+        const p = tween(t, [ti, ti + 0.75], [0, 1]);
+        const q = tween(t, [to, to + 0.5], [0, 1], EASE_IN_OUT);
+        const dir = i % 2 ? 1 : -1;
+        const rot = TILT[i] + (1 - p) * 11 * dir;
+        const { x, y } = pos(i);
+        const shine = tween(t, [ti + 0.45, ti + 1.25], [-60, 160], EASE_IN_OUT);
+        return (
+          <div key={k} style={{
+            position: "absolute", left: x, top: y, width: OW, height: OH, padding: BD, background: "#F6F8FA", borderRadius: 6,
+            boxShadow: "0 22px 50px rgba(0,0,0,0.55)", opacity: p * (1 - q),
+            transform: `translate(${(1 - p) * 90 * dir}px, ${(1 - p) * 140 - q * 50}px) rotate(${rot}deg) scale(${1.18 - 0.18 * p - 0.06 * q})`,
+            filter: `blur(${(1 - p) * 9}px)`,
+          }}>
+            <div style={{ width: CW, height: CH, overflow: "hidden", borderRadius: 3, position: "relative" }}>
+              <Img src={staticFile(`team/${k}.jpg`)} style={{ width: CW, height: CH, objectFit: "cover", transform: `scale(${1.02 + 0.07 * tween(t, [ti, b], [0, 1], (n) => n)})` }} />
+              <div style={{ position: "absolute", inset: 0, background: `linear-gradient(105deg, rgba(255,255,255,0) ${shine - 20}%, rgba(255,255,255,0.38) ${shine}%, rgba(255,255,255,0) ${shine + 20}%)` }} />
+            </div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
 };

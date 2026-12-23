@@ -1,6 +1,6 @@
 {
  "title": "FishSpeak · Cinematic Interview 16:9 (versi umum)",
- "version": 11,
+ "version": 12,
  "frames": [
   {
    "t": 1.8,
@@ -166,7 +166,7 @@
   {
    "t": 129.97,
    "visual": "Pembetulan 14: kad bab 03 · The Technology atas klip juruteknik pasang wayar kotak FishSpeak (klip awak)",
-   "changed": true,
+   "changed": false,
    "n": 24,
    "line": "(muzik)"
   },
@@ -234,31 +234,56 @@
    "line": "is for the shrimp farms. / untuk farm udang."
   },
   {
-   "t": 193.95,
-   "visual": "90–100 farm di Malaysia (ayat 'because of MPC' dibuang)",
-   "changed": false,
+   "t": 191.3,
+   "visual": "Pembetulan 15: dinding gambar team + farmer muncul — kad pertama jatuh masuk (animasi)",
+   "changed": true,
+   "tag": "team",
    "n": 34,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
+  },
+  {
+   "t": 192.8,
+   "visual": "Pembetulan 15: kad gambar masuk satu-satu, semua saiz sama (16:9, bingkai putih)",
+   "changed": true,
+   "tag": "team",
+   "n": 35,
+   "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
+  },
+  {
+   "t": 194.6,
+   "visual": "Pembetulan 15: kelima-lima gambar penuh, sebelum terangkat keluar",
+   "changed": true,
+   "tag": "team",
+   "n": 36,
+   "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
+  },
+  {
+   "t": 196.0,
+   "visual": "Panel 90–100 farms muncul selepas dinding gambar",
+   "changed": true,
+   "tag": "team",
+   "n": 37,
+   "line": "And this year we have expanded / Dan tahun ini kami berkembang"
   },
   {
    "t": 205.85,
    "visual": "Aceh: 20+ farm / 420 kolam",
    "changed": false,
-   "n": 35,
+   "n": 38,
    "line": "(muzik)"
   },
   {
    "t": 210.75,
    "visual": "Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY')",
    "changed": false,
-   "n": 36,
+   "n": 39,
    "line": "nationwide and in Indonesia. / di seluruh negara dan di Indonesia."
   },
   {
    "t": 220.14,
    "visual": "Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran)",
    "changed": false,
-   "n": 37,
+   "n": 40,
    "line": "(muzik)"
   }
  ]
