@@ -278,21 +278,21 @@ export const SHOTS: Shot[] = [
  },
  {
   "t0": 54.8,
-  "t1": 59.1,
+  "t1": 61.3,
   "kind": "broll",
-  "src": "broll/105518.mp4",
-  "srcIn": 14.0,
-  "rate": 0.6,
-  "clipFile": "shots/broll_105518_14.00_0.600_4.50_0.45.mp4"
+  "src": "broll/paddlewheel_on.mp4",
+  "srcIn": 0.0,
+  "rate": 1.0,
+  "clipFile": "shots/broll_paddlewheel_on_0.00_1.000_6.70_0.45.mp4"
  },
  {
-  "t0": 59.1,
+  "t0": 61.3,
   "t1": 63.2,
   "kind": "broll",
   "src": "drone/102946.mp4",
   "srcIn": 2.5,
   "rate": 0.7,
-  "clipFile": "shots/drone_102946_2.50_0.700_4.30_0.45.mp4"
+  "clipFile": "shots/drone_102946_2.50_0.700_2.10_0.45.mp4"
  },
  {
   "t0": 63.2,
