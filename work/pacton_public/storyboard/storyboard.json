@@ -1,6 +1,6 @@
 {
  "title": "FishSpeak · Cinematic Interview 16:9 (versi umum)",
- "version": 12,
+ "version": 13,
  "frames": [
   {
    "t": 1.8,
@@ -234,24 +234,24 @@
    "line": "is for the shrimp farms. / untuk farm udang."
   },
   {
-   "t": 191.3,
-   "visual": "Pembetulan 15: dinding gambar team + farmer muncul — kad pertama jatuh masuk (animasi)",
+   "t": 191.55,
+   "visual": "Pembetulan 16: gaya 'spam gambar' — gambar dihempas masuk satu-satu (flash putih + goncang)",
    "changed": true,
    "tag": "team",
    "n": 34,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
-   "t": 192.8,
-   "visual": "Pembetulan 15: kad gambar masuk satu-satu, semua saiz sama (16:9, bingkai putih)",
+   "t": 192.9,
+   "visual": "Pembetulan 16: timbunan gambar makin banyak (11 gambar, semua saiz sama 4:3)",
    "changed": true,
    "tag": "team",
    "n": 35,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
   },
   {
-   "t": 194.6,
-   "visual": "Pembetulan 15: kelima-lima gambar penuh, sebelum terangkat keluar",
+   "t": 194.55,
+   "visual": "Pembetulan 16: timbunan penuh 11 gambar sebelum terangkat keluar",
    "changed": true,
    "tag": "team",
    "n": 36,
@@ -260,7 +260,7 @@
   {
    "t": 196.0,
    "visual": "Panel 90–100 farms muncul selepas dinding gambar",
-   "changed": true,
+   "changed": false,
    "tag": "team",
    "n": 37,
    "line": "And this year we have expanded / Dan tahun ini kami berkembang"

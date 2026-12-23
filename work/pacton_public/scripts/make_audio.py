@@ -80,8 +80,15 @@ for k in ("ch1", "ch2", "ch3", "ch4"):
 # data graphics: gentle ticks
 for k in ("feed", "mortality0", "automation0", "ph", "ammonia", "dissolved", "iot", "solar", "autofeed", "vision", "shrimp1", "nanobubble", "insitu"):
     st(chime(note(86), 0.5), Q[k] - 0.08, 0.035)
-for k in ("farmhands", "pct1", "twin", "patents", "farms90", "farms20", "ponds"):
+for k in ("farmhands", "pct1", "twin", "patents", "farms20", "ponds"):
     st(whoosh(0.5, 500, 6000), Q[k] - 0.4, 0.06); st(chime(note(81), 1.2), Q[k] - 0.05, 0.06)
+# team photo spam: shutter snap per print, then the 90-100 farms panel tick
+snap_n = int(0.09 * SR); snap = (bandnoise(snap_n, 1800, 11000) * np.exp(-np.arange(snap_n) / SR / 0.014)).astype(np.float32)
+thud = (bandnoise(int(0.12 * SR), 60, 400) * np.exp(-np.arange(int(0.12 * SR)) / SR / 0.03)).astype(np.float32)
+for i in range(11):
+    tt = Q["farms90"] - 2.0 + 0.1 + i * 0.34
+    st(snap, tt - 0.01, 0.05, 0.25 if i % 2 else -0.25); st(thud, tt, 0.07)
+st(whoosh(0.5, 500, 6000), Q["farms90"] + 2.5, 0.06); st(chime(note(81), 1.2), Q["farms90"] + 2.85, 0.06)
 # closing: swell on "100+ farms", resolve into the logo
 st(riser(2.2), Q["farms100"] - 2.0, 0.08); st(boom(3.0), Q["farms100"] + 0.05, 0.45)
 st(pad([41, 48, 53, 57, 60, 65], DUR - Q["farms100"], 0.4, 3.0, 0.3), Q["farms100"], 0.16)
