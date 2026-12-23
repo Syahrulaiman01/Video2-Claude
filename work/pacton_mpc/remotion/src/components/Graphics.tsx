@@ -1,0 +1,212 @@
+import React from "react";
+import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
+import { Q } from "../cues";
+import { M } from "../timeline";
+import { C, EASE_IN_OUT, FONT_BODY, FONT_DISPLAY, FPS, FS_GRAD, fadeWin, tween } from "../theme";
+
+const useT = () => useCurrentFrame() / FPS;
+const gradText: React.CSSProperties = { background: FS_GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" };
+
+/** Opening title over the farm aerial. */
+export const TitleCard: React.FC = () => {
+  const t = useT(); const a = M.title, b = M.intro;
+  if (t < a - 0.1 || t > b + 0.1) return null;
+  const o = fadeWin(t, a, b, 0.7, 0.6);
+  const s = tween(t, [a, a + 4.6], [1.04, 1.0]);
+  const line = tween(t, [a + 0.6, a + 1.8], [0, 1]);
+  return (
+    <AbsoluteFill style={{ opacity: o }}>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(3,14,26,0.62) 0%, rgba(3,14,26,0.25) 70%, rgba(3,14,26,0.1) 100%)" }} />
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${s})` }}>
+        <Img src={staticFile("logo_fishspeak_a.png")} style={{ height: 300, filter: "drop-shadow(0 10px 30px rgba(0,0,0,0.45))" }} />
+        <div style={{ marginTop: 26, width: 620 * line, height: 2, background: FS_GRAD }} />
+        <div style={{ marginTop: 22, fontFamily: FONT_DISPLAY, fontWeight: 300, fontSize: 40, letterSpacing: 14, color: C.white, textTransform: "uppercase", opacity: tween(t, [a + 0.9, a + 1.7], [0, 1]) }}>
+          Smart Aquaculture, Sustainable Future
+        </div>
+        <div style={{ marginTop: 18, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 22, letterSpacing: 4, color: "rgba(229,245,255,0.8)", textTransform: "uppercase", opacity: tween(t, [a + 1.4, a + 2.2], [0, 1]) }}>
+          Pacton Technologies Sdn. Bhd. · Projek R&D Geran Produktiviti MPC
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/** Chapter card: number, English title, Malay subtitle. */
+const CH = [
+  ["ch1", "01", "The Challenge", "Cabaran Industri"],
+  ["ch2", "02", "The Solution", "Penyelesaian"],
+  ["ch3", "03", "The Technology", "Teknologi FishSpeak"],
+  ["ch4", "04", "The Impact", "Impak"],
+  ["ch5", "05", "The Partnership", "Sokongan MPC"],
+];
+export const Chapters: React.FC = () => {
+  const t = useT();
+  const ch = CH.find(([k]) => t >= M[k] - 0.1 && t < M[k] + 2.75);
+  if (!ch) return null;
+  const [k, n, en, bm] = ch; const a = M[k], b = a + 2.6;
+  const o = fadeWin(t, a, b + 0.1, 0.35, 0.45);
+  const x = tween(t, [a, a + 1.2], [-30, 0]);
+  return (
+    <AbsoluteFill style={{ opacity: o }}>
+      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(3,14,26,0.72) 0%, rgba(3,14,26,0.35) 45%, rgba(3,14,26,0) 75%)" }} />
+      <div style={{ position: "absolute", left: 150 + x, top: 380 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 30, letterSpacing: 4, ...gradText }}>{n}</span>
+          <span style={{ width: 160 * tween(t, [a + 0.2, a + 1.1], [0, 1]), height: 2, background: FS_GRAD }} />
+        </div>
+        <div style={{ marginTop: 10, fontFamily: FONT_DISPLAY, fontWeight: 300, fontSize: 92, letterSpacing: 10, color: C.white, textTransform: "uppercase", lineHeight: 1.05 }}>{en}</div>
+        <div style={{ marginTop: 8, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 30, letterSpacing: 6, color: "rgba(229,245,255,0.78)", textTransform: "uppercase", opacity: tween(t, [a + 0.5, a + 1.2], [0, 1]) }}>{bm}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Name super for Encik Faisal. */
+export const LowerThird: React.FC = () => {
+  const t = useT(); const a = Q.name - 0.2, b = M.intro_end - 1.6;
+  if (t < a || t > b) return null;
+  const o = fadeWin(t, a, b, 0.4, 0.4); const w = tween(t, [a, a + 0.7], [0, 1]);
+  return (
+    <div style={{ position: "absolute", left: 130, bottom: 255, opacity: o, display: "flex", gap: 20 }}>
+      <div style={{ width: 5, background: FS_GRAD, borderRadius: 3, transform: `scaleY(${w})`, transformOrigin: "top" }} />
+      <div style={{ padding: "12px 26px 14px", background: "rgba(3,14,26,0.66)", backdropFilter: "blur(8px)", borderRadius: 6, clipPath: `inset(0 ${100 - w * 100}% 0 0)` }}>
+        <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 42, color: C.white, letterSpacing: 0.3 }}>Faisal Shadli Hj Arshad</div>
+        <div style={{ marginTop: 4, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 24, color: C.cyan, letterSpacing: 1.5, textTransform: "uppercase" }}>Group Managing Director · Pacton Technologies</div>
+      </div>
+    </div>
+  );
+};
+
+/** Glass panel on the right for data the speaker states. */
+const Panel: React.FC<{ a: number; b: number; top?: number; children: React.ReactNode }> = ({ a, b, top = 130, children }) => {
+  const t = useT();
+  if (t < a - 0.05 || t > b + 0.05) return null;
+  const o = fadeWin(t, a, b, 0.35, 0.4); const x = tween(t, [a, a + 0.6], [40, 0]);
+  return (
+    <div style={{ position: "absolute", right: 120, top, width: 560, opacity: o, transform: `translateX(${x}px)` }}>
+      <div style={{ padding: "26px 32px 28px", background: "rgba(3,14,26,0.66)", backdropFilter: "blur(10px)", borderRadius: 10, borderTop: "2px solid", borderImage: `${FS_GRAD} 1` }}>{children}</div>
+    </div>
+  );
+};
+const Kicker: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 20, letterSpacing: 5, color: C.cyan, textTransform: "uppercase", marginBottom: 14 }}>{children}</div>
+);
+const Item: React.FC<{ at: number; n?: string; children: React.ReactNode }> = ({ at, n, children }) => {
+  const t = useT(); const p = tween(t, [at - 0.1, at + 0.4], [0, 1]);
+  return (
+    <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginTop: 12, opacity: p, transform: `translateY(${(1 - p) * 10}px)` }}>
+      {n && <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 24, ...gradText }}>{n}</span>}
+      <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 34, color: C.white }}>{children}</span>
+    </div>
+  );
+};
+const Big: React.FC<{ at: number; children: React.ReactNode; size?: number }> = ({ at, children, size = 96 }) => {
+  const t = useT(); const p = tween(t, [at - 0.1, at + 0.5], [0, 1]);
+  return <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: size, lineHeight: 1, letterSpacing: -2, opacity: p, transform: `scale(${0.9 + 0.1 * p})`, transformOrigin: "left center", ...gradText }}>{children}</div>;
+};
+const Sub: React.FC<{ at: number; children: React.ReactNode }> = ({ at, children }) => {
+  const t = useT(); const p = tween(t, [at, at + 0.5], [0, 1]);
+  return <div style={{ marginTop: 8, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 26, color: "rgba(229,245,255,0.85)", opacity: p }}>{children}</div>;
+};
+
+export const DataCards: React.FC = () => {
+  const t = useT();
+  const pct = tween(t, [Q.pct1 - 0.1, Q.pct1 + 0.6], [0, 1], EASE_IN_OUT);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <Panel a={Q.feed - 0.6} b={M.prob_en_end + 0.2}>
+        <Kicker>3 key challenges · 3 cabaran utama</Kicker>
+        <Item at={Q.feed} n="01">Feed optimization</Item>
+        <Item at={Q.mortality0} n="02">Mortality rates</Item>
+        <Item at={Q.automation0} n="03">Worker automation</Item>
+      </Panel>
+      <Panel a={Q.ph - 0.4} b={Q.dissolved + 4.5}>
+        <Kicker>Water quality · Kualiti air</Kicker>
+        <Item at={Q.ph}>pH level</Item>
+        <Item at={Q.ammonia}>Ammonia level</Item>
+        <Item at={Q.dissolved}>Dissolved oxygen</Item>
+      </Panel>
+      <Panel a={Q.hours24 - 0.3} b={M.sol_end}>
+        <Big at={Q.hours24}>24 hours</Big>
+        <Sub at={Q.hours24 + 0.2}>Water quality measured round the clock · Kualiti air dipantau 24 jam</Sub>
+      </Panel>
+      <Panel a={Q.pct17 - 0.6} b={M.born_end + 0.3}>
+        <Kicker>Mortality rate · Kadar kematian</Kicker>
+        <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
+          <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 104, color: `rgba(255,255,255,${1 - 0.55 * pct})`, textDecoration: pct > 0.5 ? "line-through" : "none", textDecorationThickness: 5, textDecorationColor: "rgba(255,90,110,0.9)" }}>17%</span>
+          <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 300, fontSize: 70, color: C.white, opacity: pct }}>→</span>
+          <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 132, opacity: pct, ...gradText }}>1%</span>
+        </div>
+        <Sub at={Q.realtime - 0.4}>Automation + real-time monitoring · Automasi + pemantauan masa nyata</Sub>
+      </Panel>
+      <Panel a={Q.iot - 0.3} b={Q.autofeed + 5.5}>
+        <Kicker>The system · Sistem</Kicker>
+        <Item at={Q.iot}>IoT sensors</Item>
+        <Item at={Q.solar}>Solar-powered farm management</Item>
+        <Item at={Q.autofeed}>Auto-feeding machine</Item>
+      </Panel>
+      <Panel a={Q.twin - 0.3} b={Q.twin + 4.6}>
+        <Big at={Q.twin} size={80}>Digital twin</Big>
+        <Sub at={Q.twin + 0.3}>The whole farm, on one tablet · Seluruh farm dalam satu tablet</Sub>
+      </Panel>
+      <Panel a={Q.patents - 0.3} b={Q.farms90 - 0.6}>
+        <Big at={Q.patents}>2 patents</Big>
+        <Sub at={Q.patents + 0.3}>Registered · Paten berdaftar</Sub>
+        <Item at={Q.vision} n="01">Computer vision AI monitoring</Item>
+        <Item at={Q.shrimp1} n="02">For shrimp farms</Item>
+      </Panel>
+      <Panel a={Q.farms90 - 0.3} b={Q.indonesia - 0.4}>
+        <Big at={Q.farms90}>90–100 farms</Big>
+        <Sub at={Q.farms90 + 0.3}>Replicated across Malaysia · Di seluruh Malaysia</Sub>
+      </Panel>
+      <Panel a={Q.indonesia - 0.3} b={M.impact_end + 0.2}>
+        <Kicker>Aceh, Indonesia · Shrimp farms</Kicker>
+        <Big at={Q.farms20}>20+ farms</Big>
+        <Big at={Q.ponds} size={76}>420 ponds</Big>
+      </Panel>
+      <Panel a={Q.nanobubble - 0.4} b={M.mpc_end + 0.2}>
+        <Kicker>Supported by MPC · Disokong MPC</Kicker>
+        <Item at={Q.nanobubble}>Nanobubble system</Item>
+        <Item at={Q.insitu}>In-situ AI water-quality system</Item>
+      </Panel>
+    </AbsoluteFill>
+  );
+};
+
+/** "PRODUCTIVITY" — the closing keyword, then the logo outro. */
+export const Closing: React.FC = () => {
+  const t = useT(); const a = Q.productivity - 0.1, b = M.outro + 4.2;
+  if (t < a || t > b + 0.1) return null;
+  const o = fadeWin(t, a, b, 0.5, 0.8); const sp = tween(t, [a, b], [18, 30]);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: o }}>
+      <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 200, fontSize: 120, letterSpacing: sp, color: C.white, textTransform: "uppercase", textShadow: "0 8px 40px rgba(0,0,0,0.5)" }}>Productivity</div>
+      <div style={{ marginTop: 10, width: 700, height: 2, background: FS_GRAD, transform: `scaleX(${tween(t, [a + 0.3, a + 1.6], [0, 1])})` }} />
+    </AbsoluteFill>
+  );
+};
+
+export const Outro: React.FC = () => {
+  const t = useT(); const a = M.outro + 3.6, end = M.end;
+  if (t < a) return null;
+  const bg = tween(t, [a, a + 1.0], [0, 1], EASE_IN_OUT);
+  const lo = fadeWin(t, a + 0.8, end, 0.8, 0.9);
+  return (
+    <AbsoluteFill style={{ background: `rgba(2,8,16,${bg})` }}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: lo }}>
+        <Img src={staticFile("logo_fishspeak_a.png")} style={{ height: 270, transform: `scale(${tween(t, [a + 0.8, end], [0.96, 1.02])})` }} />
+        <div style={{ marginTop: 22, fontFamily: FONT_DISPLAY, fontWeight: 300, fontSize: 30, letterSpacing: 10, color: C.white, textTransform: "uppercase" }}>Smart Aquaculture, Sustainable Future</div>
+        <div style={{ marginTop: 46, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 18, letterSpacing: 6, color: "rgba(229,245,255,0.6)", textTransform: "uppercase" }}>Powered by</div>
+        <Img src={staticFile("logo_pacton_a.png")} style={{ marginTop: 14, height: 66 }} />
+        <div style={{ marginTop: 40, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 20, letterSpacing: 2, color: "rgba(229,245,255,0.62)" }}>Dokumentasi Projek R&D di bawah Geran Produktiviti MPC</div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/** Fade from black at the very start. */
+export const FadeIn: React.FC = () => {
+  const t = useT();
+  const o = 1 - tween(t, [0, 1.6], [0, 1], EASE_IN_OUT);
+  return o > 0 ? <AbsoluteFill style={{ background: "#000", opacity: o }} /> : null;
+};

@@ -1,0 +1,100 @@
+
+=== video_20261223_102952 ===
+EN [  2.42- 15.32] (-0.22) Assalamu'alaikum warahmatullahi wabarakatuh and a very good morning. My name is Faizal. I'm the Group Managing Director of Facton Technologies, an AI and IoT company that is enabling technology for aquaculture farms.
+MS [  2.50-  5.32] (-0.28) Assalamualaikum warahmatullahi wabarakatuh, and a very good morning.
+MS [  5.72-  9.80] (-0.28) My name is Faizal, I'm the Group Managing Director of Pacton Technologies,
+MS [ 10.06- 15.28] (-0.28) an AI and IoT company that is enabling technology for agriculture farms.
+
+=== video_20261223_103035 ===
+EN [  0.00-  4.96] (-0.12) And a very good morning. My name is Faizal. I'm the Group Managing Director of Facton Technologies,
+EN [  5.64- 12.26] (-0.12) a Malaysian IoT and AI company, deep technology, which was enabled by the Malaysian Productivity
+EN [ 12.26- 19.36] (-0.12) Corporation. We are very much thankful for the support. For your information, it was the first
+EN [ 19.36- 25.06] (-0.12) agency that has enabled the company to achieve the milestones that we have achieved so far.
+EN [ 25.06- 32.70] (-0.24) So, MPC has enabled us to build this system, which is called Fishpeak.
+MS [  0.00-  5.06] (-0.41) Selamat pagi, nama saya Faizal. Saya adalah Ketua Pengurusan Grup Pekatan Teknologi,
+MS [  6.00- 12.64] (-0.41) syarikat IOT dan AI Malaysia, Deep Technology, yang diperbolehkan oleh Kedai Redaktiviti Malaysia.
+MS [ 13.86- 20.52] (-0.41) Kami sangat berterima kasih atas sokongan anda. Ini adalah agensi pertama yang
+MS [ 20.52- 29.16] (-0.41) membolehkan syarikat untuk mencapai peluang yang telah kami capai sejauh ini. MPC telah membolehkan kita
+MS [ 29.16- 32.72] (-0.60) untuk membangun sistem ini yang dipanggil fishpeak.
+
+=== video_20261223_103117 ===
+EN [  0.00- 10.52] (-0.39) There are a few problems faced by aquaculture activists in Malaysia where there are three real problems.
+EN [ 10.54- 20.32] (-0.39) The main one is feed optimization and mortality rates and also automation in terms of worker.
+EN [ 22.25- 28.43] (-0.39) So, Malaysian Productivity Corporation, keyword there is productivity.
+MS [  0.00- 10.50] (-0.14) Beberapa masalah yang dihadapi oleh penggiat-penggiat akuakultur di dalam Malaysia di mana ada tiga masalah yang paling nyata.
+MS [ 10.64- 20.34] (-0.14) The main one is feed optimization and mortality rates and also automation in terms of worker.
+MS [ 22.44- 28.43] (-0.14) So, Malaysian Productivity Corporation, keyword there is productivity.
+
+=== video_20261223_103151 ===
+EN [  0.00- 15.66] (-0.18) So this is why FishSpeak was born, and it has helped the farm to achieve productivity by reducing mortality from 17% to 1% because of automation and real-time monitoring.
+MS [  0.00- 15.42] (-0.49) Itulah sebabnya FishSpeak dilahirkan dan ia telah membantu hantaran untuk mencapai produktiviti dengan mengurangkan kematangan dari 17% ke 1% kerana otomasi dan pengawasan dalam masa sebenar.
+
+=== video_20261223_103338 ===
+EN [  6.74- 10.24] (-0.80) Okay, first of all, English, okay, okay.
+MS [  0.00-  5.42] (-0.39) Komuniti hasil ikan, hasilnya dapatlah gabungan IoT dan sebagainya, tuan ceritakan.
+MS [  5.70-  8.40] (-0.39) Okey, pertama sekali...
+MS [  8.40- 10.24] (-0.39) Oh, English? Okey, okey.
+
+=== video_20261223_103402 ===
+EN [  0.00-  5.12] (-0.06) okay first of all the three problem statements in aquaculture farming is to manage water quality
+EN [  5.68-  9.60] (-0.06) it is like living in your own home if you're a human being you're living in your own home if
+EN [  9.60- 15.76] (-0.06) your house is dirty then you will get sick it's the same similar matter and problems for fishes
+EN [ 15.76- 22.76] (-0.06) as well as you can see fish needs oxygen and and a very very good environment for them to grow
+EN [ 22.76- 27.30] (-0.06) in order to reach to a certain size so the first thing that we need to take care of is the water
+EN [ 27.30- 34.00] (-0.09) quality management so in fish farming like such as talapia we need to measure the ph level ammonia
+EN [ 34.00- 39.30] (-0.09) level and the most importantly is the dissolved oxygen level this is where we used to put sensors
+EN [ 39.80- 47.72] (-0.09) into the into the water to measure water quality but then uh it is very tough to hand to be handled
+EN [ 47.72- 53.50] (-0.09) by technical people and also the farm managers imagine foreign workers working in the farm and
+EN [ 53.50- 55.92] (-0.28) and they are not literate enough to understand technology,
+EN [ 56.48- 57.80] (-0.28) so that technology will fail.
+MS [  0.00-  5.28] (-0.31) Pertama sekali, tiga kenyataan masalah dalam pembangunan ekokultur adalah untuk menguruskan kualiti air.
+MS [  5.46- 10.04] (-0.31) Ia seperti tinggal di rumah sendiri. Jika anda seorang manusia, anda tinggal di rumah sendiri. Jika rumah anda
+MS [ 10.04- 15.90] (-0.31) pecah, maka anda akan sakit. Ia masalah dan masalah yang sama untuk ikan juga.
+MS [ 16.22- 22.88] (-0.31) Seperti yang anda lihat, ikan memerlukan oksigen dan keadaan yang sangat baik untuk mereka berkembang
+MS [ 22.88- 27.80] (-0.31) untuk mencapai ukuran tertentu. Jadi perkara pertama yang kita perlu jaga adalah pengurusan kualiti air.
+MS [ 27.80- 33.06] (-0.37) manajemen. Jadi dalam pembangunan ikan seperti Telapia, kita perlu mengukur tahap pH,
+MS [ 33.46- 38.54] (-0.37) tahap amoni, dan yang paling penting adalah tahap oksigen. Ini adalah tempat yang kita gunakan untuk
+MS [ 38.54- 46.28] (-0.37) meletakkan sensor ke dalam air untuk mengukur kualiti air. Tetapi kemudian, ia sangat sukar
+MS [ 46.28- 51.86] (-0.37) untuk dikendalikan oleh orang teknikal dan juga pengurus permainan. Bayangkan pekerja asing
+MS [ 51.86- 57.48] (-0.37) bekerja di permainan dan mereka tidak cukup literat untuk memahami teknologi. Jadi teknologi itu
+MS [ 57.48- 57.88] (-0.62) dia akan gagal.
+
+=== video_20261223_103502 ===
+EN [  0.00-  8.56] (-0.16) With the end in mind, whereby we are trying to solve a problem that is simple enough to be solved and simple enough to be understood by farmhands.
+EN [  8.74- 16.12] (-0.16) In this case, it's measuring water quality without managing and calibrating and maintaining the hardware.
+EN [ 16.52- 24.82] (-0.16) So because of that, MPC has helped us to give us a stepping stone to increase our R&D capabilities,
+EN [ 24.82- 29.66] (-0.30) capabilities to improve our system in order to measure water quality 24 hours
+MS [  0.00-  8.44] (-0.62) Kami mencuba menyelesaikan masalah yang cukup mudah untuk diselesaikan dan di faham oleh pembangunan.
+MS [  8.58- 16.28] (-0.62) Dalam kes ini, kita mengukur kualiti air tanpa menguruskan dan menjalankan dan menjaga peralatan keras.
+MS [ 16.28- 29.74] (-0.37) Oleh kerana itu, MPC telah membantu kami untuk memberi kami batu langkah untuk meningkatkan kemampuan R&D kami, untuk memperbaiki sistem kami untuk mengukur kualiti air 24 jam setiap hari.
+
+=== video_20261223_103626 ===
+EN [  0.00-  6.44] (-0.26) It involves IoT, solar-powered farm management, and also auto-feeding machine.
+EN [  6.70- 13.94] (-0.26) So all of this system is being calibrated and integrated into a software that can be seen through just a tablet.
+MS [  1.80-  6.44] (-0.33) Iot, solar powered farm management, and also auto feeding machine.
+MS [  6.68- 13.96] (-0.33) So all of this system is being calibrated and integrated into a software that can be seen through just a tablet.
+
+=== video_20261223_103720 ===
+EN [ 16.82- 27.88] (-0.18) So as you can see, the whole farm has been enabled into a digital twin, whereby a farmer can manage their farm just by using tablets.
+EN [ 28.08- 36.06] (-0.18) So everything is mobile enabled, so you can see a lot of information in here, such as...
+MS [  4.72- 18.12] (-0.27) Terima kasih kerana menonton.
+
+=== video_20261223_103803 ===
+EN [  0.00-  4.04] (-0.13) Farm Management. You can also control your farm from here and also through your WhatsApp.
+EN [  4.48-  8.66] (-0.13) This has been patented because of MPC help. We have two patents registered.
+EN [  8.96- 17.14] (-0.13) First is the computer vision AI monitoring and also one more thing is for the shrimp farms.
+EN [ 17.36- 26.46] (-0.13) So because of MPC, this model has been replicated towards around 90 to 100 farms in Malaysia.
+EN [ 26.46- 33.32] (-0.18) And this year we have expanded to Indonesia in Aceh for shrimp farms.
+EN [ 33.50- 38.22] (-0.18) So we have over 20 farms over there and across 420 ponds.
+MS [  0.00-  4.28] (-0.41) Pengurusan hutan anda juga boleh mengawal hutan anda dari sini dan juga melalui whatsapp anda.
+MS [  4.30-  8.90] (-0.41) Ini telah dipatent kerana mpc membantu. Kita mempunyai dua paten yang disetujui.
+MS [  8.98- 16.84] (-0.41) Pertama adalah pengawalan AI komputer visi dan juga satu perkara lagi adalah untuk hutan srim.
+MS [ 17.28- 26.98] (-0.41) Oleh kerana mpc, model ini telah direplikasi ke sekitar 90-100 hutan di Malaysia dan
+MS [ 26.98- 34.04] (-0.45) dan tahun ini kita telah berkembang ke indonesia di Aceh untuk permainan ikan jadi kita
+MS [ 34.04- 38.36] (-0.45) mempunyai lebih dari 20 permainan di sana dan di sepanjang 420 tanah
+
+=== video_20261223_104024 ===
+EN [  1.90- 16.94] (-0.19) At the very beginning, MPC has supported us to enable our own nanobubble system and also an in-situ AI system to measure water quality and for the farm improvement.
+EN [ 17.32- 26.06] (-0.19) So without MPC support, we are unable to go to the next milestones whereby we have enabled across 100 plus farms nationwide and in Indonesia.
+MS [  1.90- 17.08] (-0.47) Pada awal, MPC telah menyokong kami untuk membolehkan sistem nanobubble kita sendiri dan juga sistem AI dalam situ untuk mengukur kualiti air dan untuk peningkatan hutan.
+MS [ 17.08- 26.06] (-0.47) Jadi tanpa sokongan MPC, kami tidak boleh pergi ke perjalanan seterusnya, di mana kami telah membolehkan 100 lebih hutan di seluruh negara dan di Indonesia.

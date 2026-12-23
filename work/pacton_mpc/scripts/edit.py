@@ -1,0 +1,137 @@
+# Paper edit -> timeline. Every interview soundbite is cut on Encik Faisal's own word timings; B-roll covers jump cuts.
+# Outputs: remotion/src/timeline.ts (video track + markers), audio/aroll.wav (interview dialogue track, 48 kHz),
+#          scripts/vo_words.json (spoken words on the timeline, for the subtitles).
+import json, os, subprocess, numpy as np, wave
+P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FPS = 25; SR = 48000
+
+# ---------- paper edit ----------
+# Soundbite: clip, transcript language, first word ~a, last word ~b, cuts (src ranges removed), visuals (src-time ranges -> shot).
+# Shot codes: "A" on-camera wide, "AM" on-camera medium (punch-in from 4K), "AC" on-camera crop (4K clip with crew at the edge),
+#             "<folder>/<clip>@<srcIn>[x<rate>]" B-roll.  Gaps: music breathers with B-roll.
+EDL = [
+ dict(gap=3.2, mark="open", vis=[(0, 3.2, "drone/095932@13.6x0.8")]),
+ dict(key="hook", clip="103402", lang="en", a=5.68, b=15.42, vis=[(None, 9.35, "drone/095932@15.8x0.8"), (9.35, 12.2, "AM"), (12.2, None, "drone/102946@0.5x0.8")]),
+ dict(gap=4.6, mark="title", vis=[(0, 4.6, "drone/100630@2.9x0.8^0.12")]),
+ dict(key="intro", clip="102952", lang="en", a=2.42, b=15.02, vis=[(None, 9.9, "AC"), (9.9, 12.9, "broll/100547@0.3x0.6"), (12.9, None, "AC")]),
+ dict(gap=2.6, mark="ch1", vis=[(0, 2.6, "broll/104813@0.2x0.5")]),
+ dict(key="prob_ms", clip="103117", lang="ms", a=0.0, b=10.22, vis=[(None, 5.9, "A"), (5.9, None, "broll/104445@0x0.6")]),
+ dict(key="prob_en", clip="103117", lang="en", a=10.64, b=20.14, vis=[(None, 12.4, "AM"), (12.4, 16.1, "broll/104550@0x0.6"), (16.1, 18.4, "broll/104813@3.0x0.5"), (18.4, None, "broll/104445@2.0x0.6")]),
+ dict(key="water", clip="103402", lang="en", a=17.16, b=57.56, cuts=[(39.78, 40.36), (44.18, 44.78), (46.16, 47.0)],
+      vis=[(None, 21.4, "drone/101000@0x0.8"), (21.4, 25.5, "drone/102946@2.5x0.7"), (25.5, 28.6, "A"), (28.6, 33.2, "broll/100616@0x0.6"),
+           (33.2, 36.8, "broll/100603@0x0.6"), (36.8, 42.95, "broll/110317@0x0.6"), (42.95, 47.8, "broll/101811@0x0.6"), (47.8, 50.5, "AM"),
+           (50.5, 55.6, "drone/095408@2x0.8^0.8"), (55.6, None, "A")]),
+ dict(gap=2.6, mark="ch2", vis=[(0, 2.6, "broll/105128@0x0.6")]),
+ dict(key="sol", clip="103502", lang="en", a=0.0, b=29.2, cuts=[(24.80, 25.24)],
+      vis=[(None, 4.6, "A"), (4.6, 8.6, "broll/100724@1.5x0.6"), (8.6, 12.0, "broll/100616@3.0x0.6"), (12.0, 16.4, "broll/110317@4.5x0.6"),
+           (16.4, 21.0, "AM"), (21.0, 24.8, "broll/100603@3.5x0.6"), (25.24, None, "drone/095722@0x0.7")]),
+ dict(key="built", clip="103035", lang="en", a=25.06, b=32.22, cuts=[(26.45, 27.45)], vis=[(None, 28.9, "broll/100547@1.6x0.6"), (28.9, None, "drone/095540@0x0.6")]),
+ dict(key="born", clip="103151", lang="en", a=0.0, b=15.26, vis=[(None, 4.2, "AM"), (4.2, 8.3, "drone/100220@0x0.8"), (8.3, None, "drone/103052@0x0.6")]),
+ dict(gap=2.6, mark="ch3", vis=[(0, 2.6, "drone/095606@0x0.7")]),
+ dict(key="tech", clip="103626", lang="en", a=0.0, b=13.6, vis=[(None, 1.95, "A"), (1.95, 4.3, "drone/095722@2.5x0.7"), (4.3, 6.55, "drone/095606@2.0x0.7"), (6.55, 10.3, "A"), (10.3, None, "broll/105340@0x0.6")]),
+ dict(key="twin", clip="103720", lang="en", a=16.82, b=30.6, vis=[(None, 20.8, "A"), (20.8, 24.0, "broll/105116@0x0.6"), (24.0, 27.7, "broll/105340@4.0x0.6"), (27.7, None, "A")]),
+ dict(key="wa", clip="103803", lang="en", a=0.70, b=3.78, vis=[(None, 2.5, "A"), (2.5, None, "broll/105518@1.0x0.6")]),
+ dict(gap=2.6, mark="ch4", vis=[(0, 2.6, "drone/100544@12x0.8")]),
+ dict(key="impact", clip="103803", lang="en", a=4.48, b=37.32,
+      vis=[(None, 8.6, "A"), (8.6, 12.3, "drone/095534@0x0.6"), (12.3, 17.2, "drone/101000@6x0.8"), (17.2, 22.0, "A"),
+           (22.0, 26.4, "drone/100544@14x0.8"), (26.4, 33.3, "drone/095408@7x0.8^0.8"), (33.3, None, "drone/100544@23.5x0.8^0.2")]),
+ dict(gap=2.6, mark="ch5", vis=[(0, 2.6, "drone/095932@18.4x0.8")]),
+ dict(key="mpc", clip="104024", lang="en", a=1.90, b=16.56, vis=[(None, 5.0, "AZ"), (5.0, 9.3, "drone/101000@2x0.8"), (9.3, 13.6, "drone/100220@2x0.8"), (13.6, None, "broll/100616@5.0x0.5")]),
+ dict(key="thanks", clip="103035", lang="en", a=13.68, b=24.78, vis=[(None, 19.0, "AC"), (19.0, 22.0, "broll/100155@0x0.6"), (22.0, None, "AC")]),
+ dict(key="close", clip="103117", lang="en", a=22.44, b=28.13, vis=[(None, 25.2, "A"), (25.2, None, "drone/100544@19.6x0.8")]),
+ dict(gap=10.5, mark="outro", vis=[(0, 4.0, "drone/100630@3.6x0.6^0.12")]),
+]
+# On-camera framing. Proxies are 1920x1080; crop windows (fractions of the 4K frame) are rendered from the 4K originals.
+CROPS = {  # clip: {code: (x0, y0, w)}
+ "102952": {"AC": (0.32, 0.28, 0.40)}, "103035": {"AC": (0.30, 0.24, 0.50)},
+ "103117": {"AM": (0.10, 0.18, 0.60)}, "103402": {"AM": (0.08, 0.15, 0.60)}, "103502": {"AM": (0.05, 0.15, 0.60)}, "103151": {"AM": (0.10, 0.15, 0.60)},
+}
+ZOOM = {"104024": (1.4, 0.47, 0.42)}   # 1080p clip: gentle punch-in (scale, centre x, centre y) done in the composition
+
+def words(clip, lang):
+    d = json.load(open(f"{P}/transcripts/video_20261223_{clip}.both.json"))[lang]
+    return [w for s in d for w in s["w"]]
+def dur(path):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{P}/proxy/{path}"]).decode())
+
+tl = 0.0; aroll, broll, marks, vo_words, audio_pieces = [], [], {}, [], []
+for e in EDL:
+    if "gap" in e:
+        marks[e["mark"]] = round(tl, 3)
+        for v0, v1, s in e["vis"]: broll.append((tl + v0, tl + v1, s))
+        tl += e["gap"]; continue
+    W = words(e["clip"], e["lang"])
+    i0 = min(range(len(W)), key=lambda i: abs(W[i][0] - e["a"])); i1 = min(range(len(W)), key=lambda i: abs(W[i][0] - e["b"]))
+    a = max(0, W[i0][0] - 0.10); b = W[i1][1] + 0.22
+    if i1 + 1 < len(W): b = min(b, W[i1 + 1][0] - 0.03)
+    if i0 > 0: a = max(a, W[i0 - 1][1] + 0.02)
+    # source ranges kept
+    keep, cur = [], a
+    for c0, c1 in sorted(e.get("cuts", [])):
+        keep.append((cur, c0)); cur = c1
+    keep.append((cur, b))
+    start_tl = tl
+    def src2tl(s):
+        acc = start_tl
+        for k0, k1 in keep:
+            if s <= k1: return acc + max(0, s - k0)
+            acc += k1 - k0
+        return acc
+    marks[e["key"]] = round(tl, 3)
+    for k0, k1 in keep:
+        aroll.append(dict(t0=round(tl, 3), t1=round(tl + k1 - k0, 3), clip=e["clip"], srcIn=round(k0, 3)))
+        audio_pieces.append((e["clip"], k0, k1, tl)); tl += k1 - k0
+    for w in W[i0:i1 + 1]:
+        if any(c0 <= w[0] < c1 for c0, c1 in e.get("cuts", [])): continue
+        vo_words.append([round(src2tl(w[0]), 3), round(src2tl(w[1]), 3), w[2], e["key"], e["lang"]])
+    for v0, v1, s in e["vis"]:
+        t0 = start_tl if v0 is None else src2tl(v0); t1 = tl if v1 is None else src2tl(v1)
+        broll.append((t0, t1, s if "/" in s else f"@{e['clip']}:{s}"))
+    marks[e["key"] + "_end"] = round(tl, 3)
+marks["end"] = round(tl, 3)
+
+# resolve shots: B-roll entries and on-camera framing codes
+shots = []
+for t0, t1, s in sorted(broll):
+    if s.startswith("@"):
+        clip, code = s[1:].split(":")
+        shots.append(dict(t0=round(t0, 3), t1=round(t1, 3), kind="oncam", clip=clip, code=code)); continue
+    path, rest = s.split("@"); y = None
+    if "^" in rest: rest, y = rest.split("^"); y = float(y)      # vertical band position for portrait drone clips (0 top .. 1 bottom)
+    src, rate = (rest.split("x") + ["1"])[:2]; src, rate = float(src), float(rate)
+    d = dur(path + ".mp4"); need = (t1 - t0) * rate
+    if src + need > d - 0.05:
+        nsrc = max(0, d - 0.05 - need)
+        if nsrc + need > d - 0.05: rate = (d - 0.1) / (t1 - t0); nsrc = 0
+        print(f"  adjust {path}: src {src}->{nsrc:.2f} rate {rate:.2f}"); src = nsrc
+    shots.append(dict(t0=round(t0, 3), t1=round(t1, 3), kind="broll", src=path + ".mp4", srcIn=round(src, 3), rate=round(rate, 3), **({"y": y} if y is not None else {})))
+END = tl + 0.0
+json.dump(vo_words, open(f"{P}/scripts/vo_words.json", "w"), ensure_ascii=False)
+open(f"{P}/remotion/src/timeline.ts", "w").write(
+    "// Generated by scripts/edit.py — do not edit by hand.\n"
+    f"export const FPS = {FPS};\nexport const END = {END:.3f};\n"
+    f"export const M: Record<string, number> = {json.dumps(marks, indent=1)};\n"
+    "export type ARoll = { t0: number; t1: number; clip: string; srcIn: number };\n"
+    f"export const AROLL: ARoll[] = {json.dumps(aroll, indent=1)};\n"
+    "export type Shot = { t0: number; t1: number; kind: 'oncam' | 'broll'; clip?: string; code?: string; src?: string; srcIn?: number; rate?: number };\n"
+    f"export const SHOTS: Shot[] = {json.dumps(shots, indent=1)};\n"
+    f"export const CROPS: Record<string, Record<string, number[]>> = {json.dumps({k: {c: list(v) for c, v in d.items()} for k, d in CROPS.items()})};\n"
+    f"export const ZOOM: Record<string, number[]> = {json.dumps({k: list(v) for k, v in ZOOM.items()})};\n")
+
+# ---------- dialogue track: interview audio pieces with 15 ms crossfades at each cut, cleaned ----------
+N = int((END + 0.5) * SR); out = np.zeros(N, np.float32)
+cache = {}
+for clip, k0, k1, t in audio_pieces:
+    if clip not in cache:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{P}/raw/interview/video_20261223_{clip}.mp4", "-vn", "-ac", "1", "-ar", str(SR),
+                              "-af", "highpass=f=80,lowpass=f=14000,afftdn=nr=10:nf=-45,acompressor=threshold=-24dB:ratio=2.5:attack=8:release=120:makeup=2",
+                              "-f", "f32le", "-"], capture_output=True).stdout
+        cache[clip] = np.frombuffer(raw, np.float32)
+    x = cache[clip][int(k0 * SR):int(k1 * SR)].copy(); f = int(0.015 * SR)
+    x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+    i = int(t * SR); out[i:i + len(x)] += x[:N - i]
+os.makedirs(f"{P}/audio", exist_ok=True)
+w = wave.open(f"{P}/audio/aroll.wav", "w"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+print(f"timeline {END:.2f}s  ({int(END // 60)}:{END % 60:04.1f}), {len(aroll)} A-roll pieces, {len(shots)} shots")
+for k, v in marks.items(): print(f"  {k:10s} {v:7.2f}")

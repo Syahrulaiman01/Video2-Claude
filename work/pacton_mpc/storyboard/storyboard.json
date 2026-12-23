@@ -1,0 +1,202 @@
+{
+ "title": "Pacton × MPC · Dokumentari FishSpeak 16:9",
+ "version": 1,
+ "frames": [
+  {
+   "n": 1,
+   "t": 1.8,
+   "line": "(muzik)",
+   "visual": "Buka: drone farm (fade dari hitam), muzik drone rendah",
+   "changed": false
+  },
+  {
+   "n": 2,
+   "t": 7.0,
+   "line": "you're living in your own home. / kita tinggal di rumah sendiri.",
+   "visual": "Hook: Encik Faisal on-cam (punch-in 4K), sarikata EN atas / BM bawah",
+   "changed": false
+  },
+  {
+   "n": 3,
+   "t": 11.0,
+   "line": "It's the same matter / Perkara yang sama",
+   "visual": "Ikan tilapia berebut makan (drone)",
+   "changed": false
+  },
+  {
+   "n": 4,
+   "t": 15.6,
+   "line": "(muzik)",
+   "visual": "Kad tajuk: logo FishSpeak + tagline atas aerial hutan & gunung",
+   "changed": false
+  },
+  {
+   "n": 5,
+   "t": 21.6,
+   "line": "My name is Faisal. / Nama saya Faisal.",
+   "visual": "Intro + lower third nama & jawatan",
+   "changed": false
+  },
+  {
+   "n": 6,
+   "t": 32.0,
+   "line": "(muzik)",
+   "visual": "Kad bab 01 · The Challenge / Cabaran Industri",
+   "changed": false
+  },
+  {
+   "n": 7,
+   "t": 38.5,
+   "line": "by aquaculture players / oleh penggiat-penggiat akuakultur",
+   "visual": "Ayat BM (VO Melayu): BM baris bawah ikut suara, EN atas diselaraskan",
+   "changed": false
+  },
+  {
+   "n": 8,
+   "t": 51.0,
+   "line": "and mortality rates, / dan kadar kematian,",
+   "visual": "Panel 3 cabaran utama muncul ikut perkataan",
+   "changed": false
+  },
+  {
+   "n": 9,
+   "t": 74.0,
+   "line": "This is where we used to / Di sinilah kita dulu",
+   "visual": "Panel kualiti air: pH, ammonia, DO",
+   "changed": false
+  },
+  {
+   "n": 10,
+   "t": 91.5,
+   "line": "so that technology will fail. / jadi teknologi itu akan gagal.",
+   "visual": "On-cam: 'technology will fail'",
+   "changed": false
+  },
+  {
+   "n": 11,
+   "t": 94.3,
+   "line": "(muzik)",
+   "visual": "Kad bab 02 · The Solution",
+   "changed": false
+  },
+  {
+   "n": 12,
+   "t": 124.6,
+   "line": "24 hours. / 24 jam.",
+   "visual": "Panel '24 hours' atas drone sensor solar",
+   "changed": false
+  },
+  {
+   "n": 13,
+   "t": 131.6,
+   "line": "which is called FishSpeak. / yang dinamakan FishSpeak.",
+   "visual": "Bendera FishSpeak (B-roll)",
+   "changed": false
+  },
+  {
+   "n": 14,
+   "t": 145.0,
+   "line": "because of automation / hasil daripada automasi",
+   "visual": "Data card kematian 17% → 1% atas ikan berebut makan",
+   "changed": false
+  },
+  {
+   "n": 15,
+   "t": 149.0,
+   "line": "(muzik)",
+   "visual": "Kad bab 03 · The Technology",
+   "changed": false
+  },
+  {
+   "n": 16,
+   "t": 157.0,
+   "line": "and also auto-feeding machine. / dan juga mesin auto-feeding.",
+   "visual": "Panel sistem: IoT, solar, auto-feeding",
+   "changed": false
+  },
+  {
+   "n": 17,
+   "t": 172.5,
+   "line": "whereby a farmer can manage their farm / di mana farmer boleh urus farm mereka",
+   "visual": "Panel 'Digital twin' + tablet",
+   "changed": false
+  },
+  {
+   "n": 18,
+   "t": 182.4,
+   "line": "and also through your WhatsApp. / dan juga melalui WhatsApp.",
+   "visual": "WhatsApp bot di telefon",
+   "changed": false
+  },
+  {
+   "n": 19,
+   "t": 184.0,
+   "line": "(muzik)",
+   "visual": "Kad bab 04 · The Impact atas aerial kolam",
+   "changed": false
+  },
+  {
+   "n": 20,
+   "t": 192.5,
+   "line": "AI monitoring, / untuk pemantauan AI,",
+   "visual": "2 paten berdaftar",
+   "changed": false
+  },
+  {
+   "n": 21,
+   "t": 205.5,
+   "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm",
+   "visual": "90–100 farm di Malaysia",
+   "changed": false
+  },
+  {
+   "n": 22,
+   "t": 218.0,
+   "line": "and across 420 ponds. / merangkumi 420 kolam.",
+   "visual": "Aceh: 20+ farm · 420 kolam (panel sahaja; drone kolam tanpa orang)",
+   "changed": false
+  },
+  {
+   "n": 23,
+   "t": 220.8,
+   "line": "(muzik)",
+   "visual": "Kad bab 05 · The Partnership / Sokongan MPC",
+   "changed": false
+  },
+  {
+   "n": 24,
+   "t": 231.0,
+   "line": "and also an in-situ AI system / dan juga sistem AI in-situ",
+   "visual": "Panel sokongan MPC: nanobubble + AI in-situ",
+   "changed": false
+  },
+  {
+   "n": 25,
+   "t": 242.0,
+   "line": "For your information, / Untuk makluman,",
+   "visual": "On-cam: terima kasih kepada MPC",
+   "changed": false
+  },
+  {
+   "n": 26,
+   "t": 252.6,
+   "line": "So, Malaysian Productivity Corporation, / Jadi, Perbadanan Produktiviti Malaysia,",
+   "visual": "Penutup atas drone kolam & aquaponik",
+   "changed": false
+  },
+  {
+   "n": 27,
+   "t": 256.6,
+   "line": "(muzik)",
+   "visual": "Kata kunci 'PRODUCTIVITY' atas aerial hutan & gunung",
+   "changed": false
+  },
+  {
+   "n": 28,
+   "t": 263.5,
+   "line": "(muzik)",
+   "visual": "Outro: logo FishSpeak + Pacton (asal, tak diubah)",
+   "changed": false
+  }
+ ]
+}

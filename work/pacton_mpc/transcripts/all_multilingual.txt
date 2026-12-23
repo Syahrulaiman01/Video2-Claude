@@ -1,0 +1,70 @@
+
+=== video_20261223_102952 ===
+[  2.50-  5.32] Assalamualaikum warahmatullahi wabarakatuh and a very good morning.
+[  5.72-  9.80] My name is Faizal. I'm the Group Managing Director of Facton Technologies,
+[ 10.06- 15.32] an AI and IoT company that is enabling technology for aquaculture farms.
+
+=== video_20261223_103035 ===
+[  0.00-  5.06] Selamat pagi, nama saya Faizal. Saya adalah Ketua Pengurusan Grup Pekatan Teknologi,
+[  6.00- 10.44] syarikat IOT dan AI Malaysia, Deep Technology, yang diperbolehkan oleh
+[ 10.44- 16.62] Melayu Productivity Corporation. Kami sangat berterima kasih atas sokongan anda.
+[ 16.96- 22.76] Untuk maklumat anda, ia merupakan agensi pertama yang membolehkan syarikat untuk mencapai
+[ 22.76- 25.16] peluang yang telah kami capai sejauh ini.
+[ 26.62- 29.22] MPC telah membolehkan kami
+[ 29.22- 31.64] membangun sistem ini
+[ 31.64- 32.70] yang dipanggil FISHPICK.
+
+=== video_20261223_103117 ===
+[  0.00- 10.50] Beberapa masalah yang dihadapi oleh penggiat-penggiat aquaculture di dalam Malaysia di mana ada tiga masalah yang paling nyata.
+[ 10.64- 20.32] The main one is feed optimization and mortality rates and also automation in terms of worker.
+[ 22.48- 28.43] So, Malaysian Productivity Corporation, keyword there is productivity.
+
+=== video_20261223_103151 ===
+[  0.00- 15.42] Jadi itulah sebabnya FishSpeak dilahirkan dan ia telah membantu hantaran untuk mencapai produktiviti dengan mengurangkan kematangan dari 17% ke 1% kerana otomasi dan pengawasan dalam masa sebenar.
+
+=== video_20261223_103338 ===
+[  0.00-  4.90] Komuniti hasil ikan, hasilnya dapatlah gabungan IoT dan sebagainya.
+[  4.92-  5.42] Puan tuturkan.
+[  5.70-  8.40] Okey. Pertama sekali...
+[  8.40-  8.68] English.
+[  9.02- 10.26] Oh, English? Okey, okey.
+
+=== video_20261223_103402 ===
+[  0.00-  5.26] Pertama sekali, tiga kenyataan masalah dalam pembelajaran aquaculture adalah untuk menguruskan kualiti air.
+[  5.50- 10.04] Ia seperti hidup di rumah sendiri. Jika anda seorang manusia, anda hidup di rumah sendiri. Jika rumah anda
+[ 10.04- 15.90] pecah, maka anda akan jatuh sakit. Ia masalah dan masalah yang sama untuk ikan juga.
+[ 16.26- 22.88] Seperti yang anda lihat, ikan memerlukan oksigen dan keadaan yang sangat baik untuk mereka berkembang
+[ 22.88- 27.80] untuk mencapai ukuran tertentu. Jadi perkara pertama yang perlu kita jaga ialah pengurusan kualiti air.
+[ 27.80- 33.06] manajemen. Jadi dalam pembangunan ikan seperti Telapia, kita perlu mengukur tahap pH,
+[ 33.46- 38.54] tahap amoni, dan yang paling penting adalah tahap oksigen. Ini adalah tempat yang kita gunakan untuk
+[ 38.54- 46.28] meletakkan sensor ke dalam air untuk mengukur kualiti air. Tetapi kemudian, ia sangat sukar
+[ 46.28- 51.86] untuk dikendalikan oleh orang teknikal dan juga pengurus permainan. Bayangkan pekerja asing
+[ 51.86- 57.48] bekerja di permainan dan mereka tidak cukup literat untuk memahami teknologi. Jadi teknologi itu
+[ 57.48- 57.80] he will fail.
+
+=== video_20261223_103502 ===
+[  0.00-  8.62] Kami mempunyai keputusan untuk menyelesaikan masalah yang cukup mudah untuk diselesaikan dan yang cukup mudah untuk diperoleh oleh orang-orang yang mempunyai tanggungjawab.
+[  8.62- 16.28] Dalam kes ini, ia adalah mengukur kualiti air tanpa menguruskan, mengkali-kali dan menjaga peralatan keras.
+[ 16.62- 24.56] Oleh kerana itu, MPC telah membantu kami untuk memberi kami bintang langkah untuk meningkatkan kemampuan R&D kami,
+[ 24.56- 26.44] capabilities to improve
+[ 26.44- 28.74] our system in order to measure water quality
+[ 28.74- 29.70] 24 hours
+
+=== video_20261223_103626 ===
+[  0.00-  6.42] It involves IoT, solar powered farm management and also auto feeding machine.
+[  6.68- 13.96] So all of this system is being calibrated and integrated into a software that can be seen through just a tablet.
+
+=== video_20261223_103720 ===
+[  4.72- 18.12] Terima kasih kerana menonton.
+
+=== video_20261223_103803 ===
+[  0.00-  4.24] Pengurusan hantaran. Anda juga boleh mengawal hantaran anda dari sini dan juga melalui whatsapp anda.
+[  4.30-  8.88] Ini telah dipatent kerana mpc membantu. Kita mempunyai dua paten yang disetujui.
+[  8.98- 16.84] Pertama adalah pengawalan AI komputer visi dan satu lagi perkara adalah untuk hantaran srim.
+[ 17.30- 27.00] Oleh kerana mpc, model ini telah direplikasi ke sekitar 90-100 hantaran di Malaysia dan
+[ 27.00- 33.32] Dan tahun ini kita telah berkembang ke Indonesia di Aceh untuk permainan kucing.
+[ 33.38- 38.22] Oleh itu, kita mempunyai lebih dari 20 permainan di sana dan di sepanjang 420 hutan.
+
+=== video_20261223_104024 ===
+[  1.90- 17.08] Pada awal, MPC telah menyokong kita untuk membolehkan sistem nanobubble kita sendiri dan juga sistem AI dalam situ untuk mengukur kualiti air dan untuk peningkatan hantaran.
+[ 17.08- 26.06] Jadi tanpa sokongan MPC, kita tidak dapat pergi ke perjalanan seterusnya, di mana kita telah membolehkan sepanjang 100-an hantaran di seluruh negara dan di Indonesia.
