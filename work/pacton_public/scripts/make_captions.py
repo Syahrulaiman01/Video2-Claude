@@ -111,6 +111,7 @@ def sync(ws, text, t_end):
     return [{"t": round(x, 2), "w": w} for x, w in zip(ts, tw)]
 
 caps = []
+out.sort(key=lambda c: c["ws"][0][0])   # time order, so each line only yields to the line that really follows it
 for i, c in enumerate(out):
     ws = c["ws"]; start = ws[0][0] - 0.05; end = ws[-1][1] + 0.35
     if i + 1 < len(out):   # hold the line through short pauses so subtitles don't flicker mid-sentence

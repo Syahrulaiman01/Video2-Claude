@@ -1,9 +1,9 @@
-# FishSpeak · Cinematic Interview 16:9 (versi umum) (v15)
+# FishSpeak · Cinematic Interview 16:9 (versi umum) (v16)
 
-![storyboard](storyboard_v15_p1.jpg)
-![storyboard](storyboard_v15_p2.jpg)
-![storyboard](storyboard_v15_p3.jpg)
-![storyboard](storyboard_v15_p4.jpg)
+![storyboard](storyboard_v16_p1.jpg)
+![storyboard](storyboard_v16_p2.jpg)
+![storyboard](storyboard_v16_p3.jpg)
+![storyboard](storyboard_v16_p4.jpg)
 
 | # | Masa | Ayat VO | Visual | Status |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@
 | 17 | 1:12.4 | and most importantly, / dan paling penting, | Panel kualiti air: pH / Ammonia / DO | ok |
 | 18 | 1:31.4 | to understand technology, / untuk faham teknologi, | 'so that technology will fail.' — on-cam | ok |
 | 19 | 1:35.0 | (muzik) | Kad bab 02 · The Solution | ok |
-| 20 | 1:46.4 | it's measuring water quality / iaitu mengukur kualiti air | panel 'Simple enough' (ganti panel 24 jam yang ada MPC) | ok |
+| 20 | 1:46.4 | In this case, / Dalam hal ini, | panel 'Simple enough' (ganti panel 24 jam yang ada MPC) | ok |
 | 21 | 1:59.0 | and it has helped the farm / dan ia telah membantu farm | Pembetulan 13: drone baru (klip awak) menjauh dari pelantar produk FishSpeak — 'and it has helped the farm' | ok |
 | 22 | 2:02.6 | by reducing mortality / dengan mengurangkan kematian | Ikan berebut makan — kini 2 s sahaja (dipendekkan) | ok |
 | 23 | 2:05.6 | because of automation / hasil daripada automasi | Pembetulan 8: dashboard tablet tunjuk bacaan parameter (Fish/Water Analysis) + 17% → 1% | ok |
@@ -35,7 +35,7 @@
 | 26 | 2:16.9 | and also auto-feeding machine. / dan juga mesin auto-feeding. | Pembetulan 7: feeder ditunjuk penuh (atas hingga pelantar) semasa 'auto-feeding machine' + panel sistem | ok |
 | 27 | 2:33.6 | whereby a farmer can manage their farm / di mana farmer boleh urus farm mereka | Digital twin — tablet dashboard | ok |
 | 28 | 2:43.2 | and also through your WhatsApp. / dan juga melalui WhatsApp. | Pembetulan 9: klip WhatsApp FishSpeak AI Bot (klip awak) semasa 'through your WhatsApp' | ok |
-| 29 | 2:49.3 | and also an in-situ AI system / dan juga sistem AI in-situ | Pembetulan 18: 'in-situ AI system' kini atas kotak sensor FishSpeak di tepi kolam (ganti drone) | diubah |
+| 29 | 2:49.3 | and also an in-situ AI system / dan juga sistem AI in-situ | Pembetulan 18: 'in-situ AI system' kini atas kotak sensor FishSpeak di tepi kolam (ganti drone) | ok |
 | 30 | 2:49.8 | and also an in-situ AI system / dan juga sistem AI in-situ | nanobubble & AI in-situ — 'Built in-house' (tanpa MPC) | ok |
 | 31 | 2:57.2 | (muzik) | Kad bab 04 · The Impact | ok |
 | 32 | 3:01.5 | First is the computer vision / Pertama, computer vision | Pembetulan 3: klip produk computer vision sebenar (klip awak) semasa 'computer vision' | ok |
@@ -44,7 +44,10 @@
 | 35 | 3:11.6 | towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm | Pembetulan 16: gaya 'spam gambar' — gambar dihempas masuk satu-satu (flash putih + goncang) | ok |
 | 36 | 3:12.9 | towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm | Pembetulan 16: timbunan gambar makin banyak (11 gambar, semua saiz sama 4:3) | ok |
 | 37 | 3:14.6 | towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm | Pembetulan 16: timbunan penuh 11 gambar sebelum terangkat keluar | ok |
-| 38 | 3:16.0 | And this year we have expanded / Dan tahun ini kami berkembang | Panel 90–100 farms muncul selepas dinding gambar | ok |
-| 39 | 3:25.8 | (muzik) | Aceh: 20+ farm / 420 kolam | ok |
-| 40 | 3:30.8 | nationwide and in Indonesia. / di seluruh negara dan di Indonesia. | Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY') | ok |
-| 41 | 3:40.1 | (muzik) | Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran) | ok |
+| 38 | 3:16.0 | in Malaysia. / di Malaysia. | Panel 90–100 farms muncul selepas dinding gambar | ok |
+| 39 | 3:20.8 | to Indonesia, in Aceh, / ke Indonesia, di Aceh, | Pembetulan 19: peta dot minimalis Malaysia + Indonesia muncul (sapuan kiri ke kanan) | diubah |
+| 40 | 3:21.7 | to Indonesia, in Aceh, / ke Indonesia, di Aceh, | Pembetulan 19: garisan melengkung terbang Malaysia → Aceh, pin jatuh dan berdenyut | diubah |
+| 41 | 3:25.1 | over there / di sana | Pembetulan 19: kad Aceh — '20+ farms' mengira naik | diubah |
+| 42 | 3:27.2 | and across 420 ponds. / merangkumi 420 kolam. | Pembetulan 19: '420 ponds' mengira naik (subtitle '420 ponds' kini muncul betul) | diubah |
+| 43 | 3:30.8 | nationwide and in Indonesia. / di seluruh negara dan di Indonesia. | Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY') | ok |
+| 44 | 3:40.1 | (muzik) | Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran) | ok |

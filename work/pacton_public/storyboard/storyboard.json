@@ -1,6 +1,6 @@
 {
  "title": "FishSpeak · Cinematic Interview 16:9 (versi umum)",
- "version": 15,
+ "version": 16,
  "frames": [
   {
    "t": 1.8,
@@ -140,7 +140,7 @@
    "visual": "panel 'Simple enough' (ganti panel 24 jam yang ada MPC)",
    "changed": false,
    "n": 20,
-   "line": "it's measuring water quality / iaitu mengukur kualiti air"
+   "line": "In this case, / Dalam hal ini,"
   },
   {
    "t": 119.0,
@@ -201,7 +201,7 @@
   {
    "t": 169.3,
    "visual": "Pembetulan 18: 'in-situ AI system' kini atas kotak sensor FishSpeak di tepi kolam (ganti drone)",
-   "changed": true,
+   "changed": false,
    "tag": "insitu",
    "n": 29,
    "line": "and also an in-situ AI system / dan juga sistem AI in-situ"
@@ -271,27 +271,48 @@
    "changed": false,
    "tag": "team",
    "n": 38,
-   "line": "And this year we have expanded / Dan tahun ini kami berkembang"
+   "line": "in Malaysia. / di Malaysia."
   },
   {
-   "t": 205.85,
-   "visual": "Aceh: 20+ farm / 420 kolam",
-   "changed": false,
+   "t": 200.75,
+   "visual": "Pembetulan 19: peta dot minimalis Malaysia + Indonesia muncul (sapuan kiri ke kanan)",
+   "changed": true,
    "n": 39,
-   "line": "(muzik)"
+   "line": "to Indonesia, in Aceh, / ke Indonesia, di Aceh,"
+  },
+  {
+   "t": 201.65,
+   "visual": "Pembetulan 19: garisan melengkung terbang Malaysia → Aceh, pin jatuh dan berdenyut",
+   "changed": true,
+   "n": 40,
+   "line": "to Indonesia, in Aceh, / ke Indonesia, di Aceh,"
+  },
+  {
+   "t": 205.05,
+   "visual": "Pembetulan 19: kad Aceh — '20+ farms' mengira naik",
+   "changed": true,
+   "n": 41,
+   "line": "over there / di sana"
+  },
+  {
+   "t": 207.21,
+   "visual": "Pembetulan 19: '420 ponds' mengira naik (subtitle '420 ponds' kini muncul betul)",
+   "changed": true,
+   "n": 42,
+   "line": "and across 420 ponds. / merangkumi 420 kolam."
   },
   {
    "t": 210.75,
    "visual": "Penutup: '100+ FARMS · Malaysia · Indonesia' (ganti 'PRODUCTIVITY')",
    "changed": false,
-   "n": 40,
+   "n": 43,
    "line": "nationwide and in Indonesia. / di seluruh negara dan di Indonesia."
   },
   {
    "t": 220.14,
    "visual": "Outro: logo FishSpeak + Powered by Pacton asal (tiada teks geran)",
    "changed": false,
-   "n": 41,
+   "n": 44,
    "line": "(muzik)"
   }
  ]

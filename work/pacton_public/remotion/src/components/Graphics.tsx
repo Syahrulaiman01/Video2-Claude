@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { Q } from "../cues";
 import { M } from "../timeline";
+import { ACEH, DOTS, LBL_ID, LBL_MY, MALAYSIA, MAP_H, MAP_W } from "../mapdots";
 import { C, EASE_IN_OUT, FONT_BODY, FONT_DISPLAY, FPS, FS_GRAD, fadeWin, tween } from "../theme";
 
 const useT = () => useCurrentFrame() / FPS;
@@ -160,11 +161,6 @@ export const DataCards: React.FC = () => {
         <Big at={Q.farms90 + 3.2}>90–100 farms</Big>
         <Sub at={Q.farms90 + 3.5}>Replicated across Malaysia · Di seluruh Malaysia</Sub>
       </Panel>
-      <Panel a={Q.indonesia - 0.3} b={M.impact_end + 0.2}>
-        <Kicker>Aceh, Indonesia · Shrimp farms</Kicker>
-        <Big at={Q.farms20}>20+ farms</Big>
-        <Big at={Q.ponds} size={76}>420 ponds</Big>
-      </Panel>
       <Panel a={Q.nanobubble - 0.4} b={M.nano_end + 0.2}>
         <Kicker>Built in-house · Dibangunkan sendiri</Kicker>
         <Item at={Q.nanobubble}>Nanobubble system</Item>
@@ -262,6 +258,61 @@ export const TeamWall: React.FC = () => {
           );
         })}
       </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/** Minimal dot-matrix map: Malaysia + Indonesia sweep in, an arc flies from Malaysia to Aceh, the pin drops and the Aceh numbers count up. */
+export const MapAceh: React.FC = () => {
+  const t = useT(); const a = Q.indonesia - 0.5, b = M.impact_end + 0.2, tA = Q.indonesia + 1.0;
+  if (t < a - 0.05 || t > b + 0.05) return null;
+  const o = fadeWin(t, a, b, 0.5, 0.45);
+  const X0 = 380, Y0 = 190;
+  const [ax, ay] = ACEH, [mx, my] = MALAYSIA;
+  const lit = tween(t, [tA, tA + 0.6], [0, 1]);
+  const arc = tween(t, [tA - 0.9, tA], [0, 1], EASE_IN_OUT);
+  const cx = (ax + mx) / 2, cy = Math.min(ay, my) - 120;
+  const L = 260; // approx arc length for the dash draw
+  const drop = tween(t, [tA, tA + 0.45], [0, 1]);
+  const ring = ((t - tA) % 1.4) / 1.4;
+  const n20 = Math.round(20 * tween(t, [Q.farms20 - 0.2, Q.farms20 + 0.7], [0, 1], EASE_IN_OUT));
+  const n420 = Math.round(420 * tween(t, [Q.ponds - 0.2, Q.ponds + 0.8], [0, 1], EASE_IN_OUT));
+  const card = tween(t, [tA + 0.2, tA + 0.8], [0, 1]);
+  const lead = tween(t, [tA + 0.1, tA + 0.6], [0, 1]);
+  const colour = (c: number) => c === 3 ? `rgba(25,227,227,${0.55 + 0.45 * lit})` : c === 1 ? "rgba(25,227,227,0.5)" : c === 2 ? "rgba(229,245,255,0.55)" : "rgba(229,245,255,0.14)";
+  const label: React.CSSProperties = { position: "absolute", fontFamily: FONT_BODY, fontWeight: 600, fontSize: 18, letterSpacing: 7, textTransform: "uppercase", transform: "translate(-50%, -50%)" };
+  return (
+    <AbsoluteFill style={{ opacity: o }}>
+      <AbsoluteFill style={{ background: "rgba(3,14,26,0.84)", backdropFilter: "blur(10px)" }} />
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <linearGradient id="fsg" x1="0" x2="1"><stop offset="0" stopColor="#19E3E3" /><stop offset="0.5" stopColor="#2C7BFF" /><stop offset="1" stopColor="#D25CF2" /></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="g" /><feMerge><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        </defs>
+        <g transform={`translate(${X0},${Y0})`}>
+          {DOTS.map(([x, y, c], i) => {
+            const d = tween(t, [a + 0.15 + (x / MAP_W) * 0.9, a + 0.5 + (x / MAP_W) * 0.9], [0, 1]);
+            return <circle key={i} cx={x} cy={y} r={(c === 3 ? 3.6 + 1.6 * lit : 3.4) * d} fill={colour(c)} filter={c === 3 && lit > 0 ? "url(#glow)" : undefined} />;
+          })}
+          <path d={`M ${mx} ${my} Q ${cx} ${cy} ${ax} ${ay}`} fill="none" stroke="url(#fsg)" strokeWidth={3} strokeLinecap="round" strokeDasharray={`${L * arc} ${L}`} opacity={arc > 0 ? 1 : 0} />
+          <circle cx={mx} cy={my} r={6 * tween(t, [tA - 1.1, tA - 0.8], [0, 1])} fill="#E5F5FF" />
+          {t >= tA && <circle cx={ax} cy={ay} r={10 + 46 * ring} fill="none" stroke="#19E3E3" strokeWidth={2} opacity={(1 - ring) * 0.8} />}
+          <g transform={`translate(${ax},${ay - 30 * (1 - drop)})`} opacity={drop}>
+            <circle r={9} fill="#19E3E3" filter="url(#glow)" /><circle r={4} fill="#031A2A" />
+          </g>
+          <line x1={ax - 18} y1={ay} x2={ax - 18 - 120 * lead} y2={ay + 90 * lead} stroke="rgba(229,245,255,0.6)" strokeWidth={1.5} />
+        </g>
+      </svg>
+      <div style={{ ...label, left: X0 + LBL_MY[0], top: Y0 + LBL_MY[1], color: "rgba(229,245,255,0.7)", opacity: tween(t, [a + 0.8, a + 1.3], [0, 1]) }}>Malaysia</div>
+      <div style={{ ...label, left: X0 + LBL_ID[0], top: Y0 + LBL_ID[1], color: "rgba(25,227,227,0.8)", opacity: tween(t, [a + 1.0, a + 1.5], [0, 1]) }}>Indonesia</div>
+      <div style={{ position: "absolute", left: 80, top: Y0 + ay + 100, width: 360, opacity: card, transform: `translateY(${(1 - card) * 16}px)` }}>
+        <div style={{ padding: "22px 28px 24px", background: "rgba(3,14,26,0.7)", borderRadius: 10, borderTop: "2px solid", borderImage: `${FS_GRAD} 1` }}>
+          <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: 18, letterSpacing: 5, color: C.cyan, textTransform: "uppercase" }}>Aceh · Shrimp farms</div>
+          <div style={{ marginTop: 4, fontFamily: FONT_BODY, fontWeight: 500, fontSize: 16, letterSpacing: 3, color: "rgba(229,245,255,0.7)", textTransform: "uppercase" }}>Ladang udang</div>
+          <div style={{ marginTop: 12, fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 72, lineHeight: 1, ...gradText, opacity: tween(t, [Q.farms20 - 0.3, Q.farms20], [0, 1]) }}>{n20}+ <span style={{ fontSize: 40 }}>farms</span></div>
+          <div style={{ marginTop: 8, fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 52, lineHeight: 1.05, color: C.white, opacity: tween(t, [Q.ponds - 0.3, Q.ponds], [0, 1]) }}>{n420} <span style={{ fontSize: 30, fontWeight: 500 }}>ponds · kolam</span></div>
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };
