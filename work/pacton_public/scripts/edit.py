@@ -25,7 +25,7 @@ EDL = [
  dict(key="sol", clip="103502", lang="en", a=0.0, b=15.92,
       vis=[(None, 4.6, "A"), (4.6, 8.6, "broll/100724@1.5x0.6"), (8.6, 12.0, "broll/100616@3.0x0.6"), (12.0, None, "broll/110317@4.5x0.6")]),
  dict(key="born", clip="103151", lang="en", a=0.0, b=15.26, vis=[(None, 4.2, "AM"), (4.2, 8.3, "broll/drone_product_pullback@0.3x0.8"), (8.3, 10.3, "drone/103052@0x0.6"), (10.3, None, "broll/tablet_dashboard@9.5x0.55")]),
- dict(gap=2.6, mark="ch3", vis=[(0, 2.6, "drone/095606@0x0.7")]),
+ dict(gap=2.6, mark="ch3", vis=[(0, 2.6, "broll/tech_wiring@1.5x0.8")]),
  dict(key="tech", clip="103626", lang="en", a=0.0, b=13.6, vis=[(None, 1.95, "A"), (1.95, 4.3, "broll/solar_panel@0.4x0.8"), (4.3, 6.55, "broll/100724@0x0.6"), (6.55, 10.3, "A"), (10.3, None, "broll/105340@0x0.6")]),
  dict(key="twin", clip="103720", lang="en", a=16.82, b=30.6, vis=[(None, 20.8, "A"), (20.8, 24.0, "broll/105116@0x0.6"), (24.0, 27.7, "broll/105340@4.0x0.6"), (27.7, None, "A")]),
  dict(key="wa", clip="103803", lang="en", a=0.70, b=3.78, vis=[(None, 1.9, "A"), (1.9, None, "broll/whatsapp_bot@2.9x0.7")]),

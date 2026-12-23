@@ -1,9 +1,9 @@
-# FishSpeak · Cinematic Interview 16:9 (versi umum) (v10)
+# FishSpeak · Cinematic Interview 16:9 (versi umum) (v11)
 
-![storyboard](storyboard_v10_p1.jpg)
-![storyboard](storyboard_v10_p2.jpg)
-![storyboard](storyboard_v10_p3.jpg)
-![storyboard](storyboard_v10_p4.jpg)
+![storyboard](storyboard_v11_p1.jpg)
+![storyboard](storyboard_v11_p2.jpg)
+![storyboard](storyboard_v11_p3.jpg)
+![storyboard](storyboard_v11_p4.jpg)
 
 | # | Masa | Ayat VO | Visual | Status |
 |---|---|---|---|---|
@@ -27,10 +27,10 @@
 | 18 | 1:31.4 | to understand technology, / untuk faham teknologi, | 'so that technology will fail.' — on-cam | ok |
 | 19 | 1:35.0 | (muzik) | Kad bab 02 · The Solution | ok |
 | 20 | 1:46.4 | it's measuring water quality / iaitu mengukur kualiti air | panel 'Simple enough' (ganti panel 24 jam yang ada MPC) | ok |
-| 21 | 1:59.0 | and it has helped the farm / dan ia telah membantu farm | Pembetulan 13: drone baru (klip awak) menjauh dari pelantar produk FishSpeak — 'and it has helped the farm' | diubah |
+| 21 | 1:59.0 | and it has helped the farm / dan ia telah membantu farm | Pembetulan 13: drone baru (klip awak) menjauh dari pelantar produk FishSpeak — 'and it has helped the farm' | ok |
 | 22 | 2:02.6 | by reducing mortality / dengan mengurangkan kematian | Ikan berebut makan — kini 2 s sahaja (dipendekkan) | ok |
 | 23 | 2:05.6 | because of automation / hasil daripada automasi | Pembetulan 8: dashboard tablet tunjuk bacaan parameter (Fish/Water Analysis) + 17% → 1% | ok |
-| 24 | 2:10.0 | (muzik) | Kad bab 03 · The Technology | ok |
+| 24 | 2:10.0 | (muzik) | Pembetulan 14: kad bab 03 · The Technology atas klip juruteknik pasang wayar kotak FishSpeak (klip awak) | diubah |
 | 25 | 2:14.4 | solar-powered farm management, / pengurusan farm berkuasa solar, | Pembetulan 6: klip panel solar sebenar (klip awak) semasa 'solar-powered farm management' | ok |
 | 26 | 2:16.9 | and also auto-feeding machine. / dan juga mesin auto-feeding. | Pembetulan 7: feeder ditunjuk penuh (atas hingga pelantar) semasa 'auto-feeding machine' + panel sistem | ok |
 | 27 | 2:33.6 | whereby a farmer can manage their farm / di mana farmer boleh urus farm mereka | Digital twin — tablet dashboard | ok |

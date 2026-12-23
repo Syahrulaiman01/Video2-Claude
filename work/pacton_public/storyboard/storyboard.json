@@ -1,6 +1,6 @@
 {
  "title": "FishSpeak · Cinematic Interview 16:9 (versi umum)",
- "version": 10,
+ "version": 11,
  "frames": [
   {
    "t": 1.8,
@@ -145,7 +145,7 @@
   {
    "t": 119.0,
    "visual": "Pembetulan 13: drone baru (klip awak) menjauh dari pelantar produk FishSpeak — 'and it has helped the farm'",
-   "changed": true,
+   "changed": false,
    "n": 21,
    "line": "and it has helped the farm / dan ia telah membantu farm"
   },
@@ -165,8 +165,8 @@
   },
   {
    "t": 129.97,
-   "visual": "Kad bab 03 · The Technology",
-   "changed": false,
+   "visual": "Pembetulan 14: kad bab 03 · The Technology atas klip juruteknik pasang wayar kotak FishSpeak (klip awak)",
+   "changed": true,
    "n": 24,
    "line": "(muzik)"
   },
