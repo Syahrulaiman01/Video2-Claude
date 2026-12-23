@@ -1,6 +1,6 @@
 {
  "title": "FishSpeak · Cinematic Interview 16:9 (versi umum)",
- "version": 13,
+ "version": 14,
  "frames": [
   {
    "t": 1.8,
@@ -109,8 +109,8 @@
   },
   {
    "t": 54.0,
-   "visual": "Pembetulan 12: farmer tolak troli (klip awak) semasa 'automation in terms of worker' — babak beri makan tak berulang",
-   "changed": false,
+   "visual": "Pembetulan 17: farmer tolak troli, shot lebih jauh — badan penuh dan troli nampak",
+   "changed": true,
    "n": 16,
    "line": "in terms of worker. / dari segi pekerja."
   },
@@ -236,7 +236,7 @@
   {
    "t": 191.55,
    "visual": "Pembetulan 16: gaya 'spam gambar' — gambar dihempas masuk satu-satu (flash putih + goncang)",
-   "changed": true,
+   "changed": false,
    "tag": "team",
    "n": 34,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
@@ -244,7 +244,7 @@
   {
    "t": 192.9,
    "visual": "Pembetulan 16: timbunan gambar makin banyak (11 gambar, semua saiz sama 4:3)",
-   "changed": true,
+   "changed": false,
    "tag": "team",
    "n": 35,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
@@ -252,7 +252,7 @@
   {
    "t": 194.55,
    "visual": "Pembetulan 16: timbunan penuh 11 gambar sebelum terangkat keluar",
-   "changed": true,
+   "changed": false,
    "tag": "team",
    "n": 36,
    "line": "towards around 90 to 100 farms / ke sekitar 90 hingga 100 farm"
