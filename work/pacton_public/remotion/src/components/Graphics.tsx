@@ -62,7 +62,7 @@ export const Chapters: React.FC = () => {
 
 /** Name super for Encik Faisal. */
 export const LowerThird: React.FC = () => {
-  const t = useT(); const a = Q.name - 0.2, b = M.intro2_end - 0.2;
+  const t = useT(); const a = Q.name - 0.2, b = M.intro_end - 1.6;
   if (t < a || t > b) return null;
   const o = fadeWin(t, a, b, 0.4, 0.4); const w = tween(t, [a, a + 0.7], [0, 1]);
   return (
