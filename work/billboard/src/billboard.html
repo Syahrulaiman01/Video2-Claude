@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Jakarta; font-weight: 500; src: url(fonts/jakarta-500.woff2); }
+@font-face { font-family: Jakarta; font-weight: 700; src: url(fonts/jakarta-700.woff2); }
+@font-face { font-family: Jakarta; font-weight: 800; src: url(fonts/jakarta-800.woff2); }
+/* artboard: 1200 x 2400 css px = 10 ft x 20 ft (rendered at 3x = 3600 x 7200 px, 30 px/inch at full size) */
+html, body { margin: 0; padding: 0; background: #000; }
+#board { position: relative; width: 1200px; height: 2400px; overflow: hidden; font-family: Jakarta, sans-serif;
+  background: radial-gradient(90% 45% at 50% 46%, #7a45d0 0%, #4a1d93 45%, #2a0d5c 80%, #1d0846 100%); }
+.pattern { position: absolute; inset: 0; opacity: 0.07; }
+.logo { position: absolute; left: 50%; top: 120px; width: 330px; height: 330px; margin-left: -165px; border-radius: 56px; overflow: hidden;
+  border: 8px solid rgba(255,255,255,0.9); box-shadow: 0 30px 80px rgba(10,0,30,0.55), 0 0 90px rgba(255,211,78,0.25); }
+.logo img { width: 100%; height: 100%; display: block; }
+.h1 { position: absolute; left: 0; right: 0; top: 520px; text-align: center; color: #fff; font-weight: 800; font-size: 112px; line-height: 1; letter-spacing: -1px; }
+.h2 { position: absolute; left: 0; right: 0; top: 640px; text-align: center; color: #ffd34e; font-weight: 800; font-size: 150px; line-height: 1; letter-spacing: -2px;
+  text-shadow: 0 0 60px rgba(255,211,78,0.35); }
+.arch { position: absolute; left: 0; top: 0; }
+.amina { position: absolute; left: 230px; top: 960px; width: 640px; filter: drop-shadow(0 40px 60px rgba(10,0,30,0.5)); }
+.noori { position: absolute; left: 790px; top: 1570px; width: 330px; transform: rotate(6deg); filter: drop-shadow(0 30px 40px rgba(10,0,30,0.45)); }
+.base { position: absolute; left: 0; right: 0; bottom: 0; height: 430px; background: #fff; }
+.base::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; background: linear-gradient(90deg, #f2b93a, #ffd34e, #f2b93a); }
+.tag { position: absolute; left: 0; right: 0; top: 64px; text-align: center; color: #3a1670; font-weight: 700; font-size: 50px; }
+.cta { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); white-space: nowrap; padding: 26px 56px; border-radius: 999px; background: #4a1d93; color: #fff; font-weight: 800; font-size: 56px; letter-spacing: 1px; box-shadow: 0 12px 30px rgba(74,29,147,0.35); }
+.badges { position: absolute; left: 0; right: 0; top: 296px; display: flex; justify-content: center; gap: 36px; }
+.badges img { height: 92px; display: block; }
+</style></head>
+<body><div id="board">
+  <svg class="pattern" width="1200" height="2400"><defs><pattern id="p" width="120" height="120" patternUnits="userSpaceOnUse">
+    <path d="M60 10 L74 46 L110 60 L74 74 L60 110 L46 74 L10 60 L46 46Z" fill="none" stroke="#fff" stroke-width="2"/></pattern></defs>
+    <rect width="1200" height="2400" fill="url(#p)"/></svg>
+  <div class="logo"><img src="img/logo_new.png"></div>
+  <div class="h1">KUKUHKAN ASAS</div>
+  <div class="h2">ILMU AGAMA</div>
+  <!-- signature: a gold arch; Cikgu Amina steps out of it (her head and tablet break the frame) -->
+  <svg class="arch" width="1200" height="2400">
+    <defs>
+      <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#c8891e"/><stop offset="0.5" stop-color="#ffe08a"/><stop offset="1" stop-color="#c8891e"/></linearGradient>
+      <radialGradient id="in" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.45"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M250 1960 L250 1300 C250 1110 420 1000 600 920 C780 1000 950 1110 950 1300 L950 1960Z" fill="url(#in)"/>
+    <path d="M250 1960 L250 1300 C250 1110 420 1000 600 920 C780 1000 950 1110 950 1300 L950 1960" fill="none" stroke="url(#g)" stroke-width="22" stroke-linejoin="round"/>
+    <path d="M600 860 L612 892 L644 904 L612 916 L600 948 L588 916 L556 904 L588 892Z" fill="#ffe08a"/>
+  </svg>
+  <img class="amina" src="img/amina_model.png">
+  <img class="noori" src="img/noori_model.png">
+  <div class="base">
+    <div class="tag">Satu Aplikasi Islam Untuk Seisi Keluarga</div>
+    <div class="cta">MUAT TURUN AMINA SEKARANG</div>
+    <div class="badges"><img src="img/badge_gplay.png"><img src="img/badge_appstore.svg"></div>
+  </div>
+</div></body></html>
