@@ -7,3 +7,6 @@ work/**/storyboard/frames/
 work/training/assets/drive/v1*
 work/postmatch/assets/drive/
 work/postmatch/stems/
+work/jersey/assets/*.webp
+work/jersey/assets/cut_*_raw.png
+work/jersey/stems/
