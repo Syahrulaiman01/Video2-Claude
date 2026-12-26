@@ -1,89 +1,96 @@
 {
-  "title": "SANTUY Jersey Batch 4 · 3 Days Left (tanpa VO) 9:16",
-  "version": 1,
+  "title": "SANTUY Jersey Batch 4 · 3 Days Left (lagu Santuy) 9:16",
+  "version": 3,
   "frames": [
     {
       "n": 1,
-      "t": 1.4,
-      "line": "(muzik: hentakan pertama)",
-      "visual": "Nombor 3 emas slam, cincin kiraan tinggal 3 bahagian, 3 DAYS LEFT",
+      "t": 1.2,
+      "line": "♪ Santuy bising!",
+      "visual": "Nombor 3 emas slam ikut beat chorus, 3 DAYS LEFT",
       "changed": true
     },
     {
       "n": 2,
-      "t": 3.8,
-      "line": "(beat)",
-      "visual": "ORDER CLOSING SOON, SANTUY JERSEY, BATCH 04, jam berdetik",
+      "t": 3.4,
+      "line": "♪ Kita main santai",
+      "visual": "ORDER CLOSING SOON, SANTUY JERSEY, BATCH 04",
       "changed": true
     },
     {
       "n": 3,
-      "t": 5.3,
-      "line": "(beat ikut perkataan)",
-      "visual": "THE JERSEY / EVERYONE'S / WEARING keluar satu-satu ikut beat",
+      "t": 5.0,
+      "line": "♪ Santuy bising!",
+      "visual": "THE JERSEY / EVERYONE'S / WEARING satu-satu ikut beat",
       "changed": true
     },
     {
       "n": 4,
-      "t": 7.6,
-      "line": "(hentakan + gegar)",
-      "visual": "Jersey depan slam masuk dengan gelombang kejutan, tag BATCH 04 · FINAL DAYS",
+      "t": 6.9,
+      "line": "♪ Kita enjoy ramai-ramai",
+      "visual": "Jersey depan slam masuk + gegar, tag BATCH 04 · FINAL DAYS",
       "changed": true
     },
     {
       "n": 5,
-      "t": 9.4,
-      "line": "(footage potong ikut beat)",
-      "visual": "Footage player berjersey, LOOK GOOD.",
+      "t": 8.2,
+      "line": "♪ Pakai jersey Santuy",
+      "visual": "Footage potong ikut beat: LOOK GOOD.",
       "changed": true
     },
     {
       "n": 6,
-      "t": 11.3,
-      "line": "(footage potong ikut beat)",
+      "t": 9.6,
+      "line": "♪ dapat lagi jimat",
       "visual": "PLAY BETTER. (emas)",
       "changed": true
     },
     {
       "n": 7,
-      "t": 13.2,
-      "line": "(beat)",
-      "visual": "YOUR NAME. YOUR JERSEY. / ADD YOUR NAME, Design A menyala",
+      "t": 12.0,
+      "line": "♪ Sebab dapat",
+      "visual": "BONUS PERK / WEAR IT & SAVE, WEAR IT TO SOCIAL",
       "changed": true
     },
     {
       "n": 8,
-      "t": 15.4,
-      "line": "(bunyi syiling)",
-      "visual": "Design B menyala, kad RM35 WITH NAME",
+      "t": 14.6,
+      "line": "♪ Potong dua ringgit",
+      "visual": "RM2 OFF jatuh tepat pada lirik, EVERY SESSION YOU PLAY",
       "changed": true
     },
     {
       "n": 9,
-      "t": 18.3,
-      "line": "(bunyi syiling)",
-      "visual": "NO NAME? / KEEP IT CLEAN: Design C, kad RM30 WITHOUT NAME",
+      "t": 17.0,
+      "line": "♪ Santuy bising! Kita main tiap minggu",
+      "visual": "YOUR NAME. YOUR JERSEY. Design A menyala",
       "changed": true
     },
     {
       "n": 10,
-      "t": 21.2,
-      "line": "(bunyi syiling)",
-      "visual": "BONUS PERK / WEAR IT & SAVE, WEAR IT TO SOCIAL, RM2 OFF, EVERY SESSION YOU PLAY",
+      "t": 19.5,
+      "line": "♪ tiap minggu",
+      "visual": "Design B menyala + kad RM35 WITH NAME",
       "changed": true
     },
     {
       "n": 11,
-      "t": 25.9,
-      "line": "(snare build → hentakan)",
-      "visual": "3 DAYS. / THEN IT'S GONE., 3 jersey, RM35/RM30, ORDER NOW, santuybc.com",
+      "t": 22.2,
+      "line": "♪ Santuy bising!",
+      "visual": "NO NAME? KEEP IT CLEAN, Design C + RM30",
       "changed": true
     },
     {
       "n": 12,
-      "t": 29.6,
-      "line": "(signature muzik)",
-      "visual": "Outro: logo SANTUY, SANTUY BADMINTON CLUB, santuybc.com",
+      "t": 26.5,
+      "line": "♪ Datang tak pernah jemu",
+      "visual": "3 DAYS. THEN IT'S GONE., ORDER NOW, santuybc.com",
+      "changed": true
+    },
+    {
+      "n": 13,
+      "t": 30.2,
+      "line": "♪ (lagu fade out)",
+      "visual": "Outro: logo SANTUY, santuybc.com",
       "changed": true
     }
   ]

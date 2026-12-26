@@ -20,10 +20,10 @@ export const Video: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
         <Background t={t} pinkAmt={0.7} court={t < TT.S8 ? 1 : 0} glowY={40} />
         {inn(0, TT.S2) && <S1 t={t} />}
         {inn(TT.S2, TT.S3) && <S2 t={t} />}
-        {inn(TT.S3, TT.S4) && <S3 t={t} />}
+        {inn(TT.S3, TT.S6) && <S3 t={t} />}
+        {inn(TT.S6, TT.S4) && <S6 t={t} />}
         {inn(TT.S4, TT.S5) && <S4 t={t} />}
-        {inn(TT.S5, TT.S6) && <S5 t={t} />}
-        {inn(TT.S6, TT.S7) && <S6 t={t} />}
+        {inn(TT.S5, TT.S7) && <S5 t={t} />}
         {inn(TT.S7, TT.S8 + 0.1) && <Fade o={s7out}><S7 t={t} /></Fade>}
         {inn(TT.S8 - 0.1, TT.END) && <Fade o={s8in}><S8 t={t} /></Fade>}
         {TT.CUTS.map((w) => <Wipe key={w} t={t} at={w} />)}

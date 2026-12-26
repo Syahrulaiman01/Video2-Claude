@@ -1,4 +1,5 @@
-# SANTUY BC jersey batch 4 promo (3 days left, no VO): original synthesised sports score (120 BPM, D minor) + synced SFX + the supplied VO.
+# SANTUY BC jersey batch 4 promo (3 days left, no VO): the club's own song (chorus from SONG_IN) + SFX synced to the graphics.
+# The synth parts below are still generated but no longer mixed; only the sfx bus is layered over the song.
 # Every hit/whoosh is placed from rm/src/timing.json so audio and graphics stay frame-locked.
 import numpy as np, wave, os, subprocess, json
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -231,10 +232,16 @@ ir = np.stack([lp(rng.normal(0, 1, irn), 6000) * np.exp(-ir_t / 0.55) for _ in r
 send = verb_send.x + 0.25 * music.x + 0.15 * sfx.x + 0.08 * drums.x
 wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:N] for c in range(2)], 1)
 bed = drums.x * db(-1) + bas * db(0) + mus * db(0) + wet * db(-6)
-# ---- no voice-over: music + SFX at full level ----
-mix = bed + sfx.x * 0.9
+# ---- Santuy song chorus as the bed; SFX sit under the vocal ----
+w = wave.open(f"{P}/assets/song.wav"); assert w.getframerate() == SR
+w.setpos(int(TT["SONG_IN"] * SR)); song = np.frombuffer(w.readframes(N), np.int16).reshape(-1, 2).astype(np.float32) / 32768
+song = np.pad(song, ((0, N - len(song)), (0, 0)))
+fi = int(0.02 * SR); song[:fi] *= np.linspace(0, 1, fi)[:, None]
+fo2 = int((END - TT["S8"] - 0.6) * SR); song[-fo2:] *= np.linspace(1, 0, fo2)[:, None] ** 1.3   # fade under the outro logo
+sfx_l = sfx.x + wet * 0.0
+g = np.sqrt(np.mean(song ** 2)) / (np.sqrt(np.mean(sfx.x ** 2)) + 1e-9)
+mix = song + sfx.x * g * db(-10)
 mix[:, 0] = hp(mix[:, 0], 28); mix[:, 1] = hp(mix[:, 1], 28)
-fo = int(0.9 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
 
 def wr(p, x):
     w = wave.open(p, "w"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
@@ -250,3 +257,10 @@ af = (f"acompressor=threshold=-14dB:ratio=2.5:attack=8:release=120:makeup=1,"
 subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", pre, "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", OUT], check=True)
 r = subprocess.run(["ffmpeg", "-hide_banner", "-i", OUT, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 print([l.strip() for l in r.splitlines() if l.strip().startswith(("I:", "Peak:"))][-2:])
+# trim: if the measured loudness is off target, nudge the gain (limiter keeps the ceiling)
+Ival = float([l for l in r.splitlines() if l.strip().startswith("I:")][-1].split()[1])
+if abs(Ival + 14) > 0.3:
+    tmp = OUT + ".tmp.wav"; os.replace(OUT, tmp)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", tmp, "-af", f"volume={-14 - Ival:.2f}dB,alimiter=limit=0.84:level=false", "-c:a", "pcm_s16le", OUT], check=True); os.remove(tmp)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", OUT, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    print("trimmed:", [l.strip() for l in r.splitlines() if l.strip().startswith(("I:", "Peak:"))][-2:])

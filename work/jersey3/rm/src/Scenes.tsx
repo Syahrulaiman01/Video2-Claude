@@ -140,9 +140,9 @@ export const S2: React.FC<P> = ({ t }) => {
 };
 
 // ===================== SCENE 3: LOOK GOOD. PLAY BETTER. (footage on the beat) =====================
-const CUTS3 = ["m5", "m3", "r1", "m1"];
+const CUTS3 = ["m5", "m3", "r1"];
 export const S3: React.FC<P> = ({ t }) => {
-  const a = TT.S3, b = TT.S4;
+  const a = TT.S3, b = TT.S6;
   const len = (b - a) / CUTS3.length;
   const big = (at: number, top: string, bottom: string, gold?: boolean) => {
     const k = sp(t, at, { damping: 12, stiffness: 200 });
@@ -216,7 +216,7 @@ export const S4: React.FC<P> = ({ t }) => {
 export const S5: React.FC<P> = ({ t }) => {
   const a = TT.S5;
   return (
-    <Cam t={t} a={a} b={TT.S6} zoom={0.035}>
+    <Cam t={t} a={a} b={TT.S7} zoom={0.035}>
       <Abs y={120}>
         <Reveal t={t} at={a + 0.05}><Kicker size={32} color={C.white}>No Name?</Kicker></Reveal>
         <div style={{ height: 8 }} />
@@ -241,10 +241,10 @@ export const S6: React.FC<P> = ({ t }) => {
   return (
     <AbsoluteFill>
       <Sequence from={Math.round(a * FPS)} layout="none">
-        <OffthreadVideo src={staticFile("clips/r2.mp4")} muted style={{ position: "absolute", inset: 0, width: W, height: H, objectFit: "cover", transform: `scale(${1.05 + 0.06 * lin(t, a, TT.S7, 0, 1)})` }} />
+        <OffthreadVideo src={staticFile("clips/r2.mp4")} muted style={{ position: "absolute", inset: 0, width: W, height: H, objectFit: "cover", transform: `scale(${1.05 + 0.06 * lin(t, a, TT.S4, 0, 1)})` }} />
       </Sequence>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(16,16,20,0.82) 0%, rgba(28,10,51,0.55) 40%, rgba(28,10,51,0.6) 65%, rgba(16,16,20,0.9) 100%)" }} />
-      <Cam t={t} a={a} b={TT.S7} zoom={0.03}>
+      <Cam t={t} a={a} b={TT.S4} zoom={0.03}>
         <Abs y={130}>
           <Reveal t={t} at={TT.tahu}><Kicker size={34} color={C.white}>Bonus Perk</Kicker></Reveal>
           <div style={{ height: 10 }} />
