@@ -6,7 +6,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TT = json.load(open(f"{P}/rm/src/timing.json"))
 SR = 48000; END = TT["END"]; N = int(SR * END)
-BEAT = 60 / TT["BPM"]; BAR = 4 * BEAT
+BEAT = 60 / TT["BPM"]; BAR = 4 * BEAT  # grid starts at TT["OFF"]
 rng = np.random.default_rng(27)
 db = lambda v: 10 ** (v / 20)
 mtof = lambda m: 440 * 2 ** ((m - 69) / 12)
@@ -113,43 +113,71 @@ def tick():
 
 # ---------------- harmony ----------------
 PROG = [(38, [62, 65, 69]), (34, [62, 65, 70]), (41, [60, 65, 69]), (36, [60, 64, 67])]  # Dm Bb F C
-def chord_at(t): return PROG[int(t // BAR) % 4]
+def chord_at(t): return PROG[int(max(0, t - TT['OFF']) // BAR) % 4]
 
 # sections: (start, end) spans for each layer
 def active(t, spans): return any(a <= t < b for a, b in spans)
-FILLS = [(c - 0.5, c) for c in TT["CUTS"][1:]] + [(TT["url"] - 0.5, TT["url"])]
-GO = TT["four"]; STOP = TT["S8"] - 0.5
-KICK = [(GO, STOP)]; SNARE = [(TT["S2"], STOP)]; HATS = [(GO, STOP)]; BASS = [(GO, STOP)]; ARP = [(TT["S2"], STOP)]
+# Upbeat arrangement (no VO to sit under): four-on-the-floor, offbeat bass and open hats, 16th shakers,
+# supersaw offbeat stabs and a lead hook. Two "drops": LOOK GOOD. (S3) and the CTA (S7).
+def supersaw(m, d, cut=4800, n=7, spread=22):
+    t = tt(d); x = np.zeros(len(t))
+    for j in range(n):
+        c = (j - (n - 1) / 2) / ((n - 1) / 2) * spread
+        x += saw(mtof(m) * 2 ** (c / 1200), t, rng.random())
+    return lp(x / n, cut)
+def lead(m, d):
+    t = tt(d); x = supersaw(m, d, 5200, 5, 14) + 0.35 * supersaw(m + 12, d, 6500, 3, 10)
+    return x * adsr(len(t), 0.004, 0.05) * (0.7 + 0.3 * np.exp(-t / 0.12))
+def stabchord(ch, d=0.17):
+    t = tt(d); x = sum(supersaw(m, d, 4200, 5, 18) for m in ch) / len(ch)
+    return x * adsr(len(t), 0.003, 0.06)
+def shaker():
+    t = tt(0.05); return bp(rng.normal(0, 1, len(t)), 6000, 14000) * np.exp(-t / 0.012)
+
+FILLS = [(c - 0.25, c) for c in TT["CUTS"][1:]]
+GO = TT["four"]; STOP = TT["S8"] - 0.25
+DROP = [(TT["S3"], TT["S4"]), (TT["S7"], STOP)]                  # full-energy sections
+MID = [(TT["S2"], TT["S3"]), (TT["S4"], TT["S7"])]
 in_fill = lambda t: any(a <= t < b for a, b in FILLS)
-ROLL = (TT["orderNow"] + 0.3, TT["url"])  # snare build into the URL
+ROLL = (TT["orderNow"], TT["url"])                               # snare build into the URL
+def drop(t): return active(t, DROP)
+RIFF = [0, 1, 2, 1, 3, 2, 1, 2]                                  # chord-tone hook, one bar of 8ths
+ACC = [1.0, 0.65, 0.9, 0.6, 1.0, 0.7, 0.85, 0.6]
 
 for k in range(int(END / (BEAT / 4))):
-    tm = k * BEAT / 4; sub = k % 4; beat = (k // 4) % 4
+    tm = TT['OFF'] + k * BEAT / 4; sub = k % 4; beat = (k // 4) % 4
+    if tm < GO - 0.01 or tm >= STOP: continue
+    root, ch = chord_at(tm)
     if ROLL[0] <= tm < ROLL[1]:
         x = (tm - ROLL[0]) / (ROLL[1] - ROLL[0])
-        if sub % 2 == 0 or x > 0.5: drums.add(snare(), tm, -18 + 12 * x, rng.uniform(-.15, .15))
-        if sub == 0: drums.add(kick(), tm, -4)
+        drums.add(snare(), tm, -17 + 12 * x, rng.uniform(-.15, .15))
+        if sub == 0: drums.add(kick(), tm, -3)
+        if sub % 2 == 0: music.add(stabchord([c + 12 for c in ch], 0.1), tm, -20 + 8 * x)
         continue
     if in_fill(tm):
-        if sub % 2 == 0: drums.add(snare() * (0.5 + 0.5 * ((tm % 0.5) / 0.5)), tm, -9, rng.uniform(-.2, .2))
-        continue
-    if sub == 0 and active(tm, KICK): drums.add(kick(), tm, -2)
-    if sub == 0 and beat in (1, 3) and active(tm, SNARE): drums.add(snare(), tm, -7); drums.add(clap(), tm, -9)
-    if active(tm, HATS):
-        if sub == 2 and tm >= TT["S3"]: drums.add(hat(True), tm, -21, 0.25)
-        else: drums.add(hat(), tm, -24 if sub % 2 else -20, -0.2 if sub % 2 else 0.2)
-    if sub % 2 == 0 and active(tm, BASS):
-        root, _ = chord_at(tm); m = root + (12 if (sub == 2 and beat % 2) else 0)
-        bass.add(bass_note(m, BEAT / 2 * 0.92), tm, -4)
-    if active(tm, ARP):
-        _, ch = chord_at(tm)
-        m = [ch[0], ch[2], ch[1], ch[2], ch[0] + 12, ch[2], ch[1], ch[2]][k % 8]
-        music.add(pluck(m), tm, -19 + (2 if sub == 0 else 0), 0.35 if k % 2 else -0.35)
+        drums.add(snare(), tm, -12 + 4 * ((tm % 0.25) / 0.25), rng.uniform(-.2, .2)); continue
+    full = drop(tm)
+    if sub == 0: drums.add(kick(), tm, -1 if full else -2)
+    if sub == 0 and beat in (1, 3): drums.add(clap(), tm, -6); drums.add(snare(), tm, -10 if full else -12)
+    if sub == 2: drums.add(hat(True), tm, -15 if full else -19, 0.2)
+    else: drums.add(hat(), tm, -22, -0.25)
+    drums.add(shaker(), tm, (-22 if full else -27) - (0 if sub % 2 else 3), 0.4)
+    # offbeat rolling bass: rest on the kick, notes on the 16ths after it
+    if sub != 0:
+        m = root + (12 if sub == 2 else 0)
+        bass.add(bass_note(m, BEAT / 4 * 0.85), tm, -3 if full else -5)
+    # supersaw pump on the offbeat 8th
+    if sub == 2: music.add(stabchord([c for c in ch] + [ch[0] + 12]), tm, -12 if full else -17, 0.0)
+    # lead hook on 8ths (drops loud, mid sections lighter)
+    if sub % 2 == 0 and (full or active(tm, MID)):
+        i8 = (k // 2) % 8; note = ([ch[0], ch[1], ch[2], ch[0] + 12][RIFF[i8]]) + 12
+        music.add(lead(note, BEAT / 2 * 0.9) * ACC[i8], tm, -11 if full else -18, 0.15 if i8 % 2 else -0.15)
+    elif sub % 2 == 1 and tm < TT["S2"]:
+        music.add(pluck(ch[(k // 2) % 3] + 12), tm, -20, 0.3)
 
 for b in range(int(END / BAR) + 1):
-    tm = b * BAR; root, ch = chord_at(tm)
-    if tm < STOP: music.add(pad([c - 12 for c in ch], BAR + 0.4), tm, -17)
-    if TT["S3"] <= tm < STOP: music.add(strings(ch, BAR + 0.3), tm, -17)
+    tm = TT['OFF'] + b * BAR; root, ch = chord_at(tm)
+    if GO - 0.01 <= tm < STOP: music.add(pad([c - 12 for c in ch], BAR + 0.4), tm, -18)
 
 def stab(at, g=-8, d=0.7):
     _, ch = chord_at(at + 0.01); music.add(brass([c - 12 for c in ch] + [ch[0] - 24], d), at, g); verb_send.add(brass(ch, d), at, g - 8)
@@ -189,8 +217,8 @@ sfx.add(swish(0.5), TT["outroLogo"] - 0.1, -16)
 # sidechain pump on music/bass from the kick grid
 duck = np.ones(N)
 for k in range(int(END / BEAT)):
-    tm = k * BEAT
-    if active(tm, KICK) and not in_fill(tm):
+    tm = TT['OFF'] + k * BEAT
+    if GO <= tm < STOP and not in_fill(tm):
         i = int(tm * SR); n = min(int(0.3 * SR), N - i); x = np.arange(n) / SR
         duck[i:i + n] = np.minimum(duck[i:i + n], 1 - 0.45 * np.exp(-x / 0.09))
 def stereo_widen(x, ms=12):
